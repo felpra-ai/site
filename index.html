@@ -1226,9 +1226,10 @@ if (!REDUCED_MOTION) document.querySelectorAll('.stat-value[data-target]').forEa
 
 // ═══ Characters — shared by the Team grid (here) and the chat (module below).
 //     Kept in the classic script so the grid still renders if the chat's CDN import fails.
-//     Names follow the character registry (llm_factory/characters/registry.py); EN names are breed nicknames.
+//     Names follow the character registry (llm_factory/characters/registry.py); EN names are breed nicknames,
+//     except the tiger chair and the crow, whose EN names are their KO names romanized (범/Beom, 까우/Kkau — renamed 2026-11-25).
 const CHARS = {
-  orchestrator: { nick:{en:'!QAZ',ko:'!QAZ'},        color:'#ef4444', role:{en:'Orchestrator',ko:'오케스트레이터'},        img:'images/opt/agents/qaz.webp', avatar:'images/opt/avatars/qaz.webp' },
+  orchestrator: { nick:{en:'Beom',ko:'범'},          color:'#ef4444', role:{en:'Orchestrator',ko:'오케스트레이터'},        img:'images/opt/agents/qaz.webp', avatar:'images/opt/avatars/qaz.webp' },
   crypto:       { nick:{en:'Bengal',ko:'벵갈'},      color:'#F59E0B', role:{en:'Crypto',ko:'코인'},                       img:'images/opt/agents/bengal.webp', avatar:'images/opt/avatars/bengal.webp' },
   kr_stock:     { nick:{en:'Kosho',ko:'코숏'},     color:'#FB923C', role:{en:'KR Stocks',ko:'국내 주식'},               img:'images/opt/agents/kosot.webp', avatar:'images/opt/avatars/kosot.webp' },
   us_stock:     { nick:{en:'Maine',ko:'멘쿤'},       color:'#3B82F6', role:{en:'US Stocks',ko:'미국 주식'},               img:'images/opt/agents/mecoon.webp', avatar:'images/opt/avatars/mecoon.webp' },
@@ -1236,7 +1237,7 @@ const CHARS = {
   forex:        { nick:{en:'Siam',ko:'샤암'},        color:'#06B6D4', role:{en:'Forex / Liquidity',ko:'외환/유동성'},     img:'images/opt/agents/siam.webp', avatar:'images/opt/avatars/siam.webp' },
   bond:         { nick:{en:'Brit',ko:'브숏'},        color:'#64748B', role:{en:'Bond / Credit',ko:'채권/신용'},           img:'images/opt/agents/bsot.webp', avatar:'images/opt/avatars/bsot.webp' },
   news:         { nick:{en:'Ruble',ko:'러블'},       color:'#8B5CF6', role:{en:'News & Events',ko:'뉴스/이벤트'},         img:'images/opt/agents/ruble.webp', avatar:'images/opt/avatars/ruble.webp' },
-  crow:         { nick:{en:'Crow',ko:'까마귀'},      color:'#4338CA', role:{en:'Pattern Watch',ko:'패턴 탐지'},          img:'images/opt/agents/kkamagwi.webp', avatar:'images/opt/avatars/kkamagwi.webp' },
+  crow:         { nick:{en:'Kkau',ko:'까우'},        color:'#4338CA', role:{en:'Pattern Watch',ko:'패턴 탐지'},          img:'images/opt/agents/kkamagwi.webp', avatar:'images/opt/avatars/kkamagwi.webp' },
 };
 window.OQZ_CHARS = CHARS;
 
