@@ -333,7 +333,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-changes">
       <h2><span class="num">11</span>Changes</h2>
-      <p>These Terms take effect on 2026-11-27. Change on 2026-11-27: the service is renamed from OneQAZ to FELPRA (펠프라) and moves to felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous addresses (oneqaz.com, api.oneqaz.com, blog.oneqaz.com) keep working for a transition period and redirect or are served under this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
+      <p>These Terms take effect on 2026-11-27. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
       the tools available now depend on the tier — section 05 (the Free tier keeps the core tools and every track-record verification
       tool, with trade history delayed 24 hours after the close; Pro adds operational data). Change on 2026-10-19: clarified that signal scores are computed from live market prices
       and that only trade, position and P&amp;L figures are paper trading — sections 01–03 (no change to your rights or
@@ -489,7 +489,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-changes">
       <h2><span class="num">11</span>약관 변경</h2>
-      <p>본 약관은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 OneQAZ 에서 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 주소(oneqaz.com·api.oneqaz.com·blog.oneqaz.com)는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
+      <p>본 약관은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
       쓸 수 있는 툴이 등급에 따라 달라집니다 — 05조(Free 등급은 핵심 툴과 모든 기록 검증 툴을 유지하며 체결 이력은 청산 후 24시간 뒤부터 보이고,
       Pro는 운영 데이터를 더함). 2026-10-19 변경: 신호 점수는 실시간 시세로 계산하며 매매 내역·포지션·손익만
       가상매매임을 명확히 함 — 01~03조(이용자의 권리·의무 변경 없음). 변경 사항은 상단의 날짜를 갱신하여 알리며,
@@ -641,7 +641,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     if (link.hasAttribute('data-anchor') || link.target === '_blank') continue;
     try {
       var u = new URL(link.getAttribute('data-href') || link.href, location.href);
-      var sameSite = /(^|[.])(felpra[.]ai|oneqaz[.]com)$/.test(u.hostname) || u.hostname === location.hostname;
+      var sameSite = /(^|[.])felpra[.]ai$/.test(u.hostname) || u.hostname === location.hostname;
       if (sameSite && u.hostname.indexOf('blog.') !== 0 && norm(u.pathname) === here && here !== '/') link.setAttribute('aria-current', 'page');
     } catch (err) {}
   }

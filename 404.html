@@ -359,7 +359,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     if (link.hasAttribute('data-anchor') || link.target === '_blank') continue;
     try {
       var u = new URL(link.getAttribute('data-href') || link.href, location.href);
-      var sameSite = /(^|[.])(felpra[.]ai|oneqaz[.]com)$/.test(u.hostname) || u.hostname === location.hostname;
+      var sameSite = /(^|[.])felpra[.]ai$/.test(u.hostname) || u.hostname === location.hostname;
       if (sameSite && u.hostname.indexOf('blog.') !== 0 && norm(u.pathname) === here && here !== '/') link.setAttribute('aria-current', 'page');
     } catch (err) {}
   }

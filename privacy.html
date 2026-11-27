@@ -491,7 +491,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-changes">
       <h2><span class="num">14</span>Changes</h2>
-      <p>This policy takes effect on 2026-11-27. Change on 2026-11-27: the service is renamed from OneQAZ to FELPRA (펠프라) and moves to felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous addresses (oneqaz.com, api.oneqaz.com, blog.oneqaz.com) keep working for a transition period and redirect or are served under this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
+      <p>This policy takes effect on 2026-11-27. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
       (IP address and session key: 12 months to 90 days; user-agent, protocol session ID, API-key fingerprint, account
       identifier and search keyword now have the same limit), server logs mask IP addresses and are emptied within 90
       days, API keys are stored only as hashes, and incident notification is described — sections 02, 03 and 07
@@ -754,7 +754,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-changes">
       <h2><span class="num">14</span>개인정보 처리방침의 변경</h2>
-      <p>본 방침은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 OneQAZ 에서 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 주소(oneqaz.com·api.oneqaz.com·blog.oneqaz.com)는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
+      <p>본 방침은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
       12개월 → 90일, User-agent·프로토콜 세션 ID·API 키 지문·계정 식별자·검색어도 같은 기한), 서버 로그의 IP 주소 가림과
       90일 안 비움, API 키 해시 보관, 사고 통지 절차 — 02·03·07절(12절 예시 추가). 2026-11-04 변경: 요청 기록에 응답의 <code>request_id</code> 를
       함께 남기고, 신고된 문제 확인을 위해 보낸 응답 내용을 최대 90일 보관(자유 입력 인자는 가림) — 01~04·07절. 2026-10-19 변경: 서비스 설명 정정 — 실시간 시세로 계산한 시장 정보이며 매매 내역·
@@ -896,7 +896,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     if (link.hasAttribute('data-anchor') || link.target === '_blank') continue;
     try {
       var u = new URL(link.getAttribute('data-href') || link.href, location.href);
-      var sameSite = /(^|[.])(felpra[.]ai|oneqaz[.]com)$/.test(u.hostname) || u.hostname === location.hostname;
+      var sameSite = /(^|[.])felpra[.]ai$/.test(u.hostname) || u.hostname === location.hostname;
       if (sameSite && u.hostname.indexOf('blog.') !== 0 && norm(u.pathname) === here && here !== '/') link.setAttribute('aria-current', 'page');
     } catch (err) {}
   }
