@@ -6,7 +6,7 @@
 
 - [MCP server](https://api.felpra.ai/mcp): remote MCP over streamable HTTP. No API key needed on the free tier (1,500 calls/day per IP). Start with `get_daily_brief`; to audit credibility call `get_ledger_integrity`, `get_resolved_predictions` and `get_prediction_accuracy`.
 - [Pricing & limits](https://api.felpra.ai/pricing): the free tier includes the core tools and every track-record verification tool (trade history lists closed trades 24 hours after the close); Pro adds higher limits, paper-trading positions and the decision logs behind them, real-time trade history, bulk export and correlation / lead-lag maps.
-- [Source & quick start](https://github.com/felpra-ai/felpra-trading-mcp): the server code that serves api.felpra.ai/mcp (also on [PyPI](https://pypi.org/project/oneqaz-trading-mcp/)).
+- [Source & quick start](https://github.com/felpra-ai/felpra-trading-mcp): the server code that serves api.felpra.ai/mcp (also on [PyPI](https://pypi.org/project/felpra-trading-mcp/)).
 - [Service health](https://api.felpra.ai/health): live regime, signal freshness and open-prediction count (JSON).
 
 ## Verify the record
@@ -20,7 +20,7 @@
 ## Daily content
 
 - [Blog](https://blog.felpra.ai/en/): auto-published market reads, trading journals, weekly track record and volume-surge spotlight (EN mirror; Korean at https://blog.felpra.ai/).
-- [Live stream](https://www.youtube.com/@OneQAZ2026/live): 24/7 YouTube broadcast of the agent team.
+- [Live stream](https://www.youtube.com/@FELPRA2026/live): 24/7 YouTube broadcast of the agent team.
 
 ## Policies
 
