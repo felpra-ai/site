@@ -103,7 +103,7 @@
   /* ── Letter-spacing (brand uses wide tracking) ── */
   --track-wide:     1.5px;  /* nav, caption */
   --track-xwide:    3px;    /* section labels, eyebrows */
-  --track-brand:    4px;    /* "ONE QUORUM ALPHA ZERO" */
+  --track-brand:    4px;    /* brand wordmark */
 }
 
 /* ============================================================
@@ -196,7 +196,7 @@
   letter-spacing: var(--track-xwide);
   text-transform: uppercase;
 }
-.oqz-brand {                  /* "ONE QUORUM ALPHA ZERO" lockup subtitle */
+.oqz-brand {                  /* brand lockup subtitle */
   font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
