@@ -2,7 +2,7 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "urn:air:oneqaz.com:mcp:oneqaz-trading-mcp",
+      "identifier": "urn:air:felpra.ai:mcp:felpra-trading-mcp",
       "type": "application/mcp-server-card+json",
       "url": "https://api.felpra.ai/mcp/server-card"
     }
