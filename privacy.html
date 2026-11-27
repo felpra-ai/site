@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — OneQAZ</title>
-<meta name="description" content="OneQAZ privacy policy (MCP server, API, website) — items, purposes and legal basis, retention, destruction, outsourcing and overseas transfer, rights, privacy officer. 개인정보 처리방침.">
+<title>Privacy Policy — FELPRA</title>
+<meta name="description" content="FELPRA privacy policy (MCP server, API, website) — items, purposes and legal basis, retention, destruction, outsourcing and overseas transfer, rights, privacy officer. 개인정보 처리방침.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://oneqaz.com/privacy">
-<link rel="icon" href="https://oneqaz.com/images/opt/favicon-64.png" type="image/png">
-<link rel="apple-touch-icon" href="https://oneqaz.com/images/opt/apple-touch-icon.png">
+<link rel="canonical" href="https://felpra.ai/privacy">
+<link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <!--
-  ONE SOURCE, TWO URLS — this exact file is served at https://oneqaz.com/privacy (landing repo)
-  and https://api.oneqaz.com/privacy (monorepo mcps/health_route.py::_PRIVACY_HTML, mirrored into
+  ONE SOURCE, TWO URLS — this exact file is served at https://felpra.ai/privacy (landing repo)
+  and https://api.felpra.ai/privacy (monorepo mcps/health_route.py::_PRIVACY_HTML, mirrored into
   the public package). Keep them byte-identical: links and assets are absolute for that reason.
   No backslashes and no triple quotes anywhere — the MCP copy lives inside a Python string.
 -->
@@ -100,15 +100,15 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   .field{grid-template-columns:1fr;gap:4px;padding:12px 14px}
   .policy p,.policy ul li{font-size:14px}
 }
-/* oqz:chrome-css v1 — shared header + footer for every oneqaz.com / api.oneqaz.com page.
+/* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
    Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
-   No backslashes, no triple quotes: the api.oneqaz.com copies live inside Python strings. */
+   No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
 .oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;transition:background-color .3s,box-shadow .3s,transform .25s ease}
 .oqz-header.scrolled,.oqz-header.open{background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
 .oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--amber);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
-.oqz-brand img{width:26px;height:28px;filter:drop-shadow(0 0 6px rgba(212,168,83,0.3))}
+.oqz-brand img{width:31px;height:28px;filter:drop-shadow(0 0 6px rgba(212,168,83,0.3))}
 [data-theme="light"] .oqz-brand img{filter:brightness(0.3)}
 .oqz-menu{display:flex;align-items:center;gap:4px}
 .oqz-menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s,background-color .2s}
@@ -184,17 +184,17 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 <body>
 
 <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
-<!-- oqz:chrome-header v1 — identical on every oneqaz.com / api.oneqaz.com page -->
+<!-- oqz:chrome-header v1 — identical on every felpra.ai / api.felpra.ai page -->
 <header class="oqz-header" id="oqzHeader">
-  <a class="oqz-brand" href="https://oneqaz.com/" data-anchor="hero" data-xlang><img src="https://oneqaz.com/images/opt/logo-128.webp" alt="" width="26" height="28"><span>OneQAZ</span></a>
+  <a class="oqz-brand" href="https://felpra.ai/" data-anchor="hero" data-xlang><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28"><span>FELPRA</span></a>
   <button class="oqz-menu-btn" type="button" aria-expanded="false" aria-controls="oqzMenu"><span class="oqz-menu-icon" aria-hidden="true"></span><span data-l="en" class="oqz-sr">Menu</span><span data-l="ko" class="oqz-sr">메뉴</span></button>
-  <nav class="oqz-menu" id="oqzMenu" aria-label="OneQAZ">
-    <a href="https://oneqaz.com/#team" data-anchor="team" data-xlang><span data-l="en">Agents</span><span data-l="ko">에이전트</span></a>
-    <a href="https://oneqaz.com/#flow" data-anchor="flow" data-xlang><span data-l="en">How it works</span><span data-l="ko">작동 방식</span></a>
-    <a href="https://oneqaz.com/#verify" data-anchor="verify" data-xlang><span data-l="en">Verify</span><span data-l="ko">검증</span></a>
-    <a href="https://oneqaz.com/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect</span><span data-l="ko">연결</span></a>
-    <a href="https://oneqaz.com/#status" data-anchor="status" data-xlang><span data-l="en">Status</span><span data-l="ko">상태</span></a>
-    <a class="oqz-cta" href="https://blog.oneqaz.com/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a>
+  <nav class="oqz-menu" id="oqzMenu" aria-label="FELPRA">
+    <a href="https://felpra.ai/#team" data-anchor="team" data-xlang><span data-l="en">Agents</span><span data-l="ko">에이전트</span></a>
+    <a href="https://felpra.ai/#flow" data-anchor="flow" data-xlang><span data-l="en">How it works</span><span data-l="ko">작동 방식</span></a>
+    <a href="https://felpra.ai/#verify" data-anchor="verify" data-xlang><span data-l="en">Verify</span><span data-l="ko">검증</span></a>
+    <a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect</span><span data-l="ko">연결</span></a>
+    <a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">Status</span><span data-l="ko">상태</span></a>
+    <a class="oqz-cta" href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a>
     <div class="oqz-lang" role="group" aria-label="Language"><button id="langEn" type="button" onclick="setLang('en')">EN</button><button id="langKo" type="button" onclick="setLang('ko')">KO</button></div>
   </nav>
 </header>
@@ -211,8 +211,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 <article data-l="en" lang="en">
   <div class="section-label">Legal</div>
   <h1 class="section-title">Privacy Policy</h1>
-  <p class="section-desc">OneQAZ Trading Intelligence — MCP Server, API &amp; Website</p>
-  <div class="doc-meta">Last updated 2026-11-11 · Effective 2026-11-11</div>
+  <p class="section-desc">FELPRA Trading Intelligence — MCP Server, API &amp; Website</p>
+  <div class="doc-meta">Last updated 2026-11-27 · Effective 2026-11-27</div>
 
   <div class="toc">
     <a href="#en-purpose">Purpose</a><a href="#en-items">Items</a><a href="#en-retention">Retention</a>
@@ -222,13 +222,13 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     <a href="#en-na">Not applicable</a><a href="#en-changes">Changes</a>
   </div>
 
-  <p class="lead">OneQAZ ("we") provides a market-information service that exposes live market intelligence (crypto,
+  <p class="lead">FELPRA ("we") provides a market-information service that exposes live market intelligence (crypto,
   Korean stocks, US stocks) to AI clients over the Model Context Protocol (MCP) and an HTTP API. This policy explains how
-  we process personal information when you (or an AI client acting on your behalf) use <code>api.oneqaz.com</code>, and
-  when you visit <code>oneqaz.com</code>. It is written to meet Korea's Personal Information Protection Act (PIPA) and to
+  we process personal information when you (or an AI client acting on your behalf) use <code>api.felpra.ai</code>, and
+  when you visit <code>felpra.ai</code>. It is written to meet Korea's Personal Information Protection Act (PIPA) and to
   inform users elsewhere, including in the EU/EEA and the UK. Our own servers are located in the Republic of Korea.</p>
 
-  <div class="note"><strong>Not investment advice.</strong> OneQAZ provides market information computed from live market
+  <div class="note"><strong>Not investment advice.</strong> FELPRA provides market information computed from live market
   prices; the trades, positions and P&amp;L it shows are paper trading. It does not make buy or sell recommendations.
   We do not execute trades, hold funds, or accept financial transactions.</div>
 
@@ -242,7 +242,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         exactly what you received.</li>
         <li>Measure aggregate usage (which tools are called, by which client type) to improve the product.</li>
         <li>Enforce access tiers, attribute usage to API keys, and issue and manage the API keys you request.</li>
-        <li>If you choose to connect an AI app to a OneQAZ account (OAuth): create a free account when you choose
+        <li>If you choose to connect an AI app to a FELPRA account (OAuth): create a free account when you choose
         <strong>Connect free</strong>, authenticate the account, issue, refresh and revoke the app's access tokens, and apply
         limits per account.</li>
       </ul>
@@ -258,7 +258,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     <section id="en-items">
       <h2><span class="num">02</span>Personal information we process</h2>
       <p>Anonymous use does <strong>not</strong> require an account, and we do not collect names or payment details. The
-      following is generated automatically for each request to <code>api.oneqaz.com</code>:</p>
+      following is generated automatically for each request to <code>api.felpra.ai</code>:</p>
       <dl class="fields">
         <div class="field"><dt>IP address</dt><dd>Rate limiting, abuse prevention, and regional routing. For requests routed
         through Cloudflare this is the client address Cloudflare reports.</dd></div>
@@ -299,7 +299,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         keep aggregate usage statistics honest.</dd></div>
         <div class="field"><dt>Contact email (API-key holders only)</dt><dd>Provided by you when you ask for an API key.</dd></div>
       </dl>
-      <p>If you connect an AI app to a OneQAZ account (optional), we also process:</p>
+      <p>If you connect an AI app to a FELPRA account (optional), we also process:</p>
       <dl class="fields">
         <div class="field"><dt>Account identifier</dt><dd>A random identifier we generate (not derived from your email or key).
         If you sign in with an API key, it is linked to that key; if you choose <strong>Connect free</strong>, it is not linked
@@ -318,7 +318,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       </dl>
       <p>Of these, the IP address, the derived session key, the API-key fingerprint, the contact email and the account
       identifier are personal information or can identify you in combination; the other fields describe the request, not you. Stored response contents
-      describe market data, not you, but are linked to the request that received them. Visiting <code>oneqaz.com</code> does not send us any personal information (see
+      describe market data, not you, but are linked to the request that received them. Visiting <code>felpra.ai</code> does not send us any personal information (see
       sections 06 and 08).</p>
     </section>
 
@@ -377,12 +377,12 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       which involves transfer outside Korea. We disclose the details here under PIPA Art. 28-8(1)(3).</p>
       <dl class="fields">
         <div class="field"><dt>Cloudflare, Inc.</dt><dd><strong>Task</strong> CDN, DDoS protection and secure tunnel (TLS
-        termination) for <code>api.oneqaz.com</code> · <strong>Country</strong> United States, and the countries of Cloudflare's
+        termination) for <code>api.felpra.ai</code> · <strong>Country</strong> United States, and the countries of Cloudflare's
         global data-center network · <strong>Items</strong> IP address, request headers (incl. user-agent) and request contents
         in transit (including what you enter on the account sign-in screen) · <strong>When &amp; how</strong> over the network, each time you call the API · <strong>Retention</strong>
         per Cloudflare's processing terms · <strong>Contact</strong> privacyquestions@cloudflare.com, 101 Townsend St.,
         San Francisco, CA 94107, USA</dd></div>
-        <div class="field"><dt>GitHub, Inc.</dt><dd><strong>Task</strong> hosting the <code>oneqaz.com</code> website
+        <div class="field"><dt>GitHub, Inc.</dt><dd><strong>Task</strong> hosting the <code>felpra.ai</code> website
         (GitHub Pages) · <strong>Country</strong> United States · <strong>Items</strong> IP address and browser information of
         website visitors · <strong>When &amp; how</strong> over the network, each time you visit the website ·
         <strong>Retention</strong> per GitHub's policies · <strong>Contact</strong> privacy@github.com, 88 Colin P. Kelly Jr.
@@ -396,8 +396,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <p><strong>How to refuse.</strong> These transfers are needed to deliver the API and the website over the internet, so
       to refuse them you need to stop using the API or visiting the website; neither can be provided without them. If your
       browser blocks web fonts, the pages still work with system fonts.</p>
-      <p>When you reach OneQAZ through an AI client, the AI platform you chose handles your request under its own policy;
-      that is not a transfer made by OneQAZ.</p>
+      <p>When you reach FELPRA through an AI client, the AI platform you chose handles your request under its own policy;
+      that is not a transfer made by FELPRA.</p>
     </section>
 
     <section id="en-security">
@@ -415,7 +415,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         <li><strong>Physical</strong> — servers and storage are kept at a location managed directly by the operator.</li>
         <li><strong>Incidents</strong> — if we learn of a leak, alteration, damage or loss of personal information, or that
         one is likely, we notify affected users within 72 hours (where we cannot reach them, by a notice on this page and on
-        oneqaz.com for at least 30 days) and report to the Personal Information Protection Commission or KISA where the law
+        felpra.ai for at least 30 days) and report to the Personal Information Protection Commission or KISA where the law
         requires.</li>
       </ul>
     </section>
@@ -436,7 +436,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         <li>You may request access to, correction or deletion of, or suspension of processing of your personal information
         (PIPA Arts. 35–37). Where the GDPR applies, you may also object to processing and request restriction or
         portability.</li>
-        <li>Send requests to <a href="mailto:contact@oneqaz.com">contact@oneqaz.com</a>. A legal representative or an
+        <li>Send requests to <a href="mailto:contact@felpra.ai">contact@felpra.ai</a>. A legal representative or an
         authorised agent may act for you with a power of attorney.</li>
         <li>Requests made without a connected account are not tied to an account, so please include the IP address and
         approximate time of your requests, or the API key concerned (you may send its SHA-256 fingerprint instead of the key
@@ -453,15 +453,15 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     <section id="en-officer">
       <h2><span class="num">10</span>Privacy officer</h2>
       <dl class="fields">
-        <div class="field"><dt>Department</dt><dd>OneQAZ Privacy Office — responsible for personal information protection,
+        <div class="field"><dt>Department</dt><dd>FELPRA Privacy Office — responsible for personal information protection,
         access requests and complaints</dd></div>
-        <div class="field"><dt>Contact</dt><dd><a href="mailto:contact@oneqaz.com">contact@oneqaz.com</a></dd></div>
+        <div class="field"><dt>Contact</dt><dd><a href="mailto:contact@felpra.ai">contact@felpra.ai</a></dd></div>
       </dl>
     </section>
 
     <section id="en-remedies">
       <h2><span class="num">11</span>Remedies for infringement</h2>
-      <p>You can seek dispute mediation or advice from the following Korean bodies, which are independent of OneQAZ:</p>
+      <p>You can seek dispute mediation or advice from the following Korean bodies, which are independent of FELPRA:</p>
       <ul>
         <li>Personal Information Dispute Mediation Committee — 1833-6972 · <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
         <li>Personal Information Infringement Report Center (KISA) — 118 · <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
@@ -472,10 +472,10 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-ai">
       <h2><span class="num">12</span>AI client disclosure</h2>
-      <p>When an AI client (such as Claude, ChatGPT, Gemini, Grok or Meta Muse) calls OneQAZ on your behalf, your request reaches us through
+      <p>When an AI client (such as Claude, ChatGPT, Gemini, Grok or Meta Muse) calls FELPRA on your behalf, your request reaches us through
       that client's platform. Every response carries <code>disclaimer</code>, <code>is_investment_advice=false</code>, and
       <code>data_classification=research_information_only</code>.</p>
-      <p>If you connect an AI app to your OneQAZ account, we issue access tokens to that app at your direction. The AI
+      <p>If you connect an AI app to your FELPRA account, we issue access tokens to that app at your direction. The AI
       platform stores and uses those tokens under its own policy. You can disconnect at any time (see section 09).</p>
     </section>
 
@@ -491,7 +491,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-changes">
       <h2><span class="num">14</span>Changes</h2>
-      <p>This policy takes effect on 2026-11-11. Change on 2026-11-11: identifying request fields are kept up to 90 days
+      <p>This policy takes effect on 2026-11-27. Change on 2026-11-27: the service is renamed from OneQAZ to FELPRA (펠프라) and moves to felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous addresses (oneqaz.com, api.oneqaz.com, blog.oneqaz.com) keep working for a transition period and redirect or are served under this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
       (IP address and session key: 12 months to 90 days; user-agent, protocol session ID, API-key fingerprint, account
       identifier and search keyword now have the same limit), server logs mask IP addresses and are emptied within 90
       days, API keys are stored only as hashes, and incident notification is described — sections 02, 03 and 07
@@ -509,16 +509,16 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">This policy is published identically at <a href="https://oneqaz.com/privacy">oneqaz.com/privacy</a>
-  and <a href="https://api.oneqaz.com/privacy">api.oneqaz.com/privacy</a>.</p>
+  <p class="doc-foot">This policy is published identically at <a href="https://felpra.ai/privacy">felpra.ai/privacy</a>
+  and <a href="https://api.felpra.ai/privacy">api.felpra.ai/privacy</a>.</p>
 </article>
 
 <!-- ═══════════════════════════ KO ═══════════════════════════ -->
 <article data-l="ko" lang="ko">
   <div class="section-label">법적 고지</div>
   <h1 class="section-title">개인정보 처리방침</h1>
-  <p class="section-desc">OneQAZ 트레이딩 인텔리전스 — MCP 서버, API 및 웹사이트</p>
-  <div class="doc-meta">최종 수정 2026-11-11 · 시행 2026-11-11</div>
+  <p class="section-desc">FELPRA 트레이딩 인텔리전스 — MCP 서버, API 및 웹사이트</p>
+  <div class="doc-meta">최종 수정 2026-11-27 · 시행 2026-11-27</div>
 
   <div class="toc">
     <a href="#ko-purpose">처리 목적</a><a href="#ko-items">처리 항목</a><a href="#ko-retention">보유 기간</a>
@@ -528,12 +528,12 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     <a href="#ko-na">해당 없음</a><a href="#ko-changes">변경</a>
   </div>
 
-  <p class="lead">OneQAZ(이하 "OneQAZ")는 Model Context Protocol(MCP)과 HTTP API를 통해 AI 클라이언트에게 라이브 시장 정보
+  <p class="lead">FELPRA(이하 "FELPRA")는 Model Context Protocol(MCP)과 HTTP API를 통해 AI 클라이언트에게 라이브 시장 정보
   (암호화폐·국내주식·미국주식)를 제공하는 시장 정보 서비스입니다. 본 방침은 이용자(또는 이용자를 대신하는 AI 클라이언트)가
-  <code>api.oneqaz.com</code>을 이용하거나 <code>oneqaz.com</code>을 방문할 때 개인정보를 어떻게 처리하는지 설명하며,
-  「개인정보 보호법」에 따라 작성되었습니다. OneQAZ의 자체 서버는 대한민국에 있습니다.</p>
+  <code>api.felpra.ai</code>을 이용하거나 <code>felpra.ai</code>을 방문할 때 개인정보를 어떻게 처리하는지 설명하며,
+  「개인정보 보호법」에 따라 작성되었습니다. FELPRA의 자체 서버는 대한민국에 있습니다.</p>
 
-  <div class="note"><strong>투자 권유가 아닙니다.</strong> OneQAZ는 실시간 시세로 계산한 시장 정보를 제공하며, OneQAZ가 보여 주는
+  <div class="note"><strong>투자 권유가 아닙니다.</strong> FELPRA는 실시간 시세로 계산한 시장 정보를 제공하며, FELPRA가 보여 주는
   매매 내역·포지션·손익은 가상매매(페이퍼 트레이딩) 결과입니다. 매수·매도를 권유하지 않으며, 매매를 실행하거나 자금을
   보관하거나 금융 거래를 받지 않습니다.</div>
 
@@ -547,7 +547,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         봅니다.</li>
         <li>제품 개선을 위한 집계 사용량 측정(어떤 tool 이 어떤 클라이언트에서 호출되는지).</li>
         <li>접근 등급 적용, API 키별 사용량 집계, 이용자가 요청한 API 키의 발급·관리.</li>
-        <li>이용자가 선택한 경우 AI 앱과 OneQAZ 계정의 연결(OAuth): <strong>무료로 연결</strong>을 선택하면 무료 계정 생성, 계정 인증,
+        <li>이용자가 선택한 경우 AI 앱과 FELPRA 계정의 연결(OAuth): <strong>무료로 연결</strong>을 선택하면 무료 계정 생성, 계정 인증,
         앱 접근 토큰의 발급·갱신·폐기, 계정 단위 이용 한도 적용.</li>
       </ul>
       <p>익명 이용에는 회원가입이나 동의 절차가 필요하지 않습니다. 요청 로그와 보관한 응답은 서비스 운영·보안이라는 정당한 이익을 달성하기 위해
@@ -560,7 +560,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-items">
       <h2><span class="num">02</span>처리하는 개인정보 항목</h2>
-      <p>익명 이용에는 계정이 필요하지 <strong>않으며</strong>, 이름·결제 정보를 수집하지 않습니다. <code>api.oneqaz.com</code>에 대한
+      <p>익명 이용에는 계정이 필요하지 <strong>않으며</strong>, 이름·결제 정보를 수집하지 않습니다. <code>api.felpra.ai</code>에 대한
       요청마다 다음 정보가 자동으로 생성·기록됩니다.</p>
       <dl class="fields">
         <div class="field"><dt>IP 주소</dt><dd>요청 수 제한, 남용 방지, 지역 라우팅. Cloudflare를 거친 요청은 Cloudflare가 전달한 클라이언트
@@ -570,8 +570,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         <div class="field"><dt>결과 메타데이터</dt><dd>성공·실패, HTTP 상태, JSON-RPC 오류 코드, 짧은 오류 설명(최대 200자 — 검증 오류가 되돌려
         보낸 입력값은 가림), 응답 시간(ms), 결과 형태(반환 행 수, 전체 건수, 잘림·빈 결과 여부).</dd></div>
         <div class="field"><dt>응답 식별자</dt><dd>모든 tool·resource 응답에 실리는 무작위 값 <code>request_id</code>. 이용자가
-        신고한 응답을 해당 요청 기록과 맞춰 보기 위해 요청과 함께 기록합니다. OneQAZ가 만드는 값이며 이용자에 관한 정보가 아닙니다.</dd></div>
-        <div class="field"><dt>응답 내용</dt><dd>OneQAZ가 보낸 응답 — tool·resource 응답과 도구 목록 같은 프로토콜 응답. 응답마다
+        신고한 응답을 해당 요청 기록과 맞춰 보기 위해 요청과 함께 기록합니다. FELPRA가 만드는 값이며 이용자에 관한 정보가 아닙니다.</dd></div>
+        <div class="field"><dt>응답 내용</dt><dd>FELPRA가 보낸 응답 — tool·resource 응답과 도구 목록 같은 프로토콜 응답. 응답마다
         바뀌는 부분(식별자·시각)은 빼고, 같은 응답은 한 번만 저장합니다. 응답이 아래 허용 목록 밖에서 이용자가 보낸 자유 입력 값(예: 질문,
         뉴스 키워드)이나 60자를 넘는 허용 목록 값을 되풀이하면, 저장 전에 <code>[arg:question len=12]</code> 같은 표시로 바꿉니다.
         정해진 선택지에서 고른 값은 그대로 둡니다.</dd></div>
@@ -591,9 +591,9 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         <div class="field"><dt>트래픽 분류</dt><dd>집계 통계를 정직하게 유지하기 위한 파생 라벨(크롤러 / 운영자 자체 점검 / 외부).</dd></div>
         <div class="field"><dt>연락 이메일(API 키 보유자만)</dt><dd>API 키를 신청할 때 이용자가 제공합니다.</dd></div>
       </dl>
-      <p>AI 앱을 OneQAZ 계정에 연결하는 경우(선택)에는 다음 정보도 처리합니다.</p>
+      <p>AI 앱을 FELPRA 계정에 연결하는 경우(선택)에는 다음 정보도 처리합니다.</p>
       <dl class="fields">
-        <div class="field"><dt>계정 식별자</dt><dd>OneQAZ가 무작위로 생성하는 값(이메일이나 키에서 만들지 않음)입니다. API 키로 로그인하면 그
+        <div class="field"><dt>계정 식별자</dt><dd>FELPRA가 무작위로 생성하는 값(이메일이나 키에서 만들지 않음)입니다. API 키로 로그인하면 그
         키와 연결되고, <strong>무료로 연결</strong>을 선택하면 어떤 키·이메일·이용자 정보와도 연결되지 않습니다. 연결된 앱을 통한 요청에는
         이 식별자를 기록합니다.</dd></div>
         <div class="field"><dt>연결된 앱 식별자</dt><dd>AI 앱이 공개한 메타데이터 문서 주소(예: <code>claude.ai</code>·<code>chatgpt.com</code>
@@ -605,8 +605,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         등록된 키와 대조하는 데에만 쓰며 <strong>저장하거나 기록하지 않습니다</strong>.</dd></div>
       </dl>
       <p>이 중 IP 주소, 파생 세션 키, API 키 지문, 연락 이메일, 계정 식별자는 개인정보이거나 다른 정보와 결합하여 이용자를 식별할 수 있는 정보이며,
-      나머지는 이용자가 아니라 요청을 설명하는 정보입니다. 보관한 응답 내용은 이용자가 아니라 시장 데이터를 담지만, 그 응답을 받은 요청 기록과 연결됩니다. <code>oneqaz.com</code>
-      방문만으로 OneQAZ에 전달되는 개인정보는 없습니다(06·08 참조).</p>
+      나머지는 이용자가 아니라 요청을 설명하는 정보입니다. 보관한 응답 내용은 이용자가 아니라 시장 데이터를 담지만, 그 응답을 받은 요청 기록과 연결됩니다. <code>felpra.ai</code>
+      방문만으로 FELPRA에 전달되는 개인정보는 없습니다(06·08 참조).</p>
     </section>
 
     <section id="ko-retention">
@@ -645,21 +645,21 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-thirdparty">
       <h2><span class="num">05</span>개인정보의 제3자 제공</h2>
-      <p>OneQAZ는 개인정보를 제3자에게 제공하지 않습니다. 다만 수사기관이 영장 등 법령에 따른 절차로 요청하는 경우처럼 법률에 특별한 규정이
+      <p>FELPRA는 개인정보를 제3자에게 제공하지 않습니다. 다만 수사기관이 영장 등 법령에 따른 절차로 요청하는 경우처럼 법률에 특별한 규정이
       있는 경우는 예외로 합니다(「개인정보 보호법」 제17조·제18조).</p>
     </section>
 
     <section id="ko-transfer">
       <h2><span class="num">06</span>개인정보 처리의 위탁 및 국외 이전</h2>
-      <p>OneQAZ는 인터넷으로 서비스를 제공하는 데 필요한 처리를 아래 업체에 위탁하며, 이 과정에서 개인정보가 국외로 이전됩니다.
+      <p>FELPRA는 인터넷으로 서비스를 제공하는 데 필요한 처리를 아래 업체에 위탁하며, 이 과정에서 개인정보가 국외로 이전됩니다.
       「개인정보 보호법」 제28조의8 제1항 제3호에 따라 그 내용을 여기에 공개합니다.</p>
       <dl class="fields">
-        <div class="field"><dt>Cloudflare, Inc.</dt><dd><strong>위탁 업무</strong> <code>api.oneqaz.com</code>의 CDN, DDoS 방어,
+        <div class="field"><dt>Cloudflare, Inc.</dt><dd><strong>위탁 업무</strong> <code>api.felpra.ai</code>의 CDN, DDoS 방어,
         보안 터널(TLS 종단) · <strong>이전 국가</strong> 미국 및 Cloudflare 글로벌 데이터센터 소재 국가 · <strong>이전 항목</strong> IP 주소,
         요청 헤더(user-agent 포함), 전송 중인 요청 내용(계정 로그인 화면 입력값 포함) · <strong>이전 시기·방법</strong> API 호출 시마다 네트워크로 전송 ·
         <strong>보유 기간</strong> Cloudflare 처리 약관에 따름 · <strong>연락처</strong> privacyquestions@cloudflare.com, 101 Townsend
         St., San Francisco, CA 94107, USA</dd></div>
-        <div class="field"><dt>GitHub, Inc.</dt><dd><strong>위탁 업무</strong> <code>oneqaz.com</code> 웹사이트 호스팅(GitHub Pages) ·
+        <div class="field"><dt>GitHub, Inc.</dt><dd><strong>위탁 업무</strong> <code>felpra.ai</code> 웹사이트 호스팅(GitHub Pages) ·
         <strong>이전 국가</strong> 미국 · <strong>이전 항목</strong> 웹사이트 방문자의 IP 주소와 브라우저 정보 · <strong>이전 시기·방법</strong>
         웹사이트 방문 시마다 네트워크로 전송 · <strong>보유 기간</strong> GitHub 정책에 따름 · <strong>연락처</strong> privacy@github.com,
         88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA</dd></div>
@@ -670,7 +670,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       </dl>
       <p><strong>거부 방법과 효과.</strong> 위 이전은 API와 웹사이트를 인터넷으로 제공하는 데 필요하므로, 거부하려면 API 이용이나 웹사이트
       방문을 중단해야 하며 이 경우 서비스를 이용할 수 없습니다. 브라우저에서 웹 글꼴을 차단해도 페이지는 기본 글꼴로 정상 이용할 수 있습니다.</p>
-      <p>AI 클라이언트를 통해 OneQAZ를 이용하는 경우, 이용자가 선택한 AI 플랫폼이 자체 방침에 따라 요청을 처리하며 이는 OneQAZ가 하는 국외
+      <p>AI 클라이언트를 통해 FELPRA를 이용하는 경우, 이용자가 선택한 AI 플랫폼이 자체 방침에 따라 요청을 처리하며 이는 FELPRA가 하는 국외
       이전이 아닙니다.</p>
     </section>
 
@@ -684,7 +684,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
         PKCE, 돌아갈 주소를 표시하고 다른 사이트에 삽입할 수 없는 로그인 화면을 적용합니다.</li>
         <li><strong>물리적 조치</strong> — 서버와 저장장치는 운영자가 직접 관리하는 장소에 둡니다.</li>
         <li><strong>사고 대응</strong> — 개인정보의 유출·위조·변조·훼손 등이 생겼거나 그럴 가능성을 알게 되면 72시간 이내에
-        이용자에게 알리고(연락처를 알 수 없으면 이 페이지와 oneqaz.com 에 30일 이상 게시), 법령이 정한 경우
+        이용자에게 알리고(연락처를 알 수 없으면 이 페이지와 felpra.ai 에 30일 이상 게시), 법령이 정한 경우
         개인정보보호위원회 또는 한국인터넷진흥원에 신고합니다.</li>
       </ul>
     </section>
@@ -694,7 +694,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <ul>
         <li>쿠키, 방문 분석, 광고·추적 스크립트를 사용하지 않으며, 맞춤형 광고를 위한 행태정보를 수집하지 않습니다. 계정 로그인 화면도 쿠키를
         사용하지 않습니다.</li>
-        <li>웹사이트는 언어 선택(<code>oqz-lang</code>)을 이용자 브라우저의 로컬 저장소에만 기억하며 OneQAZ로 전송하지 않습니다. 브라우저에서
+        <li>웹사이트는 언어 선택(<code>oqz-lang</code>)을 이용자 브라우저의 로컬 저장소에만 기억하며 FELPRA로 전송하지 않습니다. 브라우저에서
         이 사이트의 데이터를 지우면 삭제됩니다.</li>
       </ul>
     </section>
@@ -703,11 +703,11 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <h2><span class="num">09</span>정보주체의 권리·의무 및 행사 방법</h2>
       <ul>
         <li>이용자는 언제든지 개인정보의 열람, 정정·삭제, 처리정지를 요구할 수 있습니다(「개인정보 보호법」 제35조~제37조).</li>
-        <li>요구는 <a href="mailto:contact@oneqaz.com">contact@oneqaz.com</a>으로 보내 주십시오. 법정대리인이나 위임을 받은 대리인을 통해서도
+        <li>요구는 <a href="mailto:contact@felpra.ai">contact@felpra.ai</a>으로 보내 주십시오. 법정대리인이나 위임을 받은 대리인을 통해서도
         할 수 있으며, 이 경우 위임장을 제출해야 합니다.</li>
         <li>계정을 연결하지 않고 한 요청은 계정과 연결되어 있지 않으므로, 기록을 찾을 수 있도록 요청에 사용한 IP 주소와 대략적인 이용 시간, 또는
         해당 API 키(키 대신 SHA-256 지문을 보내도 됩니다)를 함께 알려 주십시오.</li>
-        <li>AI 앱을 연결한 경우 해당 앱에서 연결을 해제하거나, OneQAZ에 연결 철회 또는 계정 삭제를 요청할 수 있습니다. 철회하면 그 앱의 토큰은
+        <li>AI 앱을 연결한 경우 해당 앱에서 연결을 해제하거나, FELPRA에 연결 철회 또는 계정 삭제를 요청할 수 있습니다. 철회하면 그 앱의 토큰은
         즉시 효력을 잃습니다. 연결된 계정에 관한 요구에는 계정 식별자를 함께 알려 주십시오 — AI 앱에서 <code>get_account_status</code>
         도구를 호출하면 확인할 수 있습니다.</li>
         <li>요구를 받은 날부터 10일 이내에 처리 결과를 알려 드립니다. 다른 법령에 따라 보존해야 하거나 다른 사람의 권리를 침해할 우려가 있는 등
@@ -718,14 +718,14 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     <section id="ko-officer">
       <h2><span class="num">10</span>개인정보 보호책임자</h2>
       <dl class="fields">
-        <div class="field"><dt>담당 부서</dt><dd>OneQAZ 개인정보 보호 담당 — 개인정보 보호 업무, 열람 청구 접수·처리, 고충 처리</dd></div>
-        <div class="field"><dt>연락처</dt><dd><a href="mailto:contact@oneqaz.com">contact@oneqaz.com</a></dd></div>
+        <div class="field"><dt>담당 부서</dt><dd>FELPRA 개인정보 보호 담당 — 개인정보 보호 업무, 열람 청구 접수·처리, 고충 처리</dd></div>
+        <div class="field"><dt>연락처</dt><dd><a href="mailto:contact@felpra.ai">contact@felpra.ai</a></dd></div>
       </dl>
     </section>
 
     <section id="ko-remedies">
       <h2><span class="num">11</span>권익침해 구제 방법</h2>
-      <p>개인정보 침해로 인한 구제를 받기 위해 아래 기관에 분쟁 조정이나 상담을 신청할 수 있습니다. 이 기관들은 OneQAZ와 별개의 기관입니다.</p>
+      <p>개인정보 침해로 인한 구제를 받기 위해 아래 기관에 분쟁 조정이나 상담을 신청할 수 있습니다. 이 기관들은 FELPRA와 별개의 기관입니다.</p>
       <ul>
         <li>개인정보분쟁조정위원회 — 1833-6972 · <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
         <li>개인정보침해신고센터(한국인터넷진흥원) — (국번 없이) 118 · <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
@@ -736,10 +736,10 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-ai">
       <h2><span class="num">12</span>AI 클라이언트 고지</h2>
-      <p>AI 클라이언트(Claude, ChatGPT, Gemini, Grok, Meta Muse 등)가 이용자를 대신해 OneQAZ를 호출하면, 요청은 해당 클라이언트의 플랫폼을 거쳐 도달합니다.
+      <p>AI 클라이언트(Claude, ChatGPT, Gemini, Grok, Meta Muse 등)가 이용자를 대신해 FELPRA를 호출하면, 요청은 해당 클라이언트의 플랫폼을 거쳐 도달합니다.
       모든 응답에는 <code>disclaimer</code>, <code>is_investment_advice=false</code>,
       <code>data_classification=research_information_only</code> 가 포함됩니다.</p>
-      <p>AI 앱을 OneQAZ 계정에 연결하면 OneQAZ는 이용자의 지시에 따라 그 앱에 접근 토큰을 발급합니다. AI 플랫폼은 자체 방침에 따라 이 토큰을
+      <p>AI 앱을 FELPRA 계정에 연결하면 FELPRA는 이용자의 지시에 따라 그 앱에 접근 토큰을 발급합니다. AI 플랫폼은 자체 방침에 따라 이 토큰을
       보관·사용합니다. 연결은 언제든지 해제할 수 있습니다(09 참조).</p>
     </section>
 
@@ -754,7 +754,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-changes">
       <h2><span class="num">14</span>개인정보 처리방침의 변경</h2>
-      <p>본 방침은 2026년 11월 11일부터 시행합니다. 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
+      <p>본 방침은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 OneQAZ 에서 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 주소(oneqaz.com·api.oneqaz.com·blog.oneqaz.com)는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
       12개월 → 90일, User-agent·프로토콜 세션 ID·API 키 지문·계정 식별자·검색어도 같은 기한), 서버 로그의 IP 주소 가림과
       90일 안 비움, API 키 해시 보관, 사고 통지 절차 — 02·03·07절(12절 예시 추가). 2026-11-04 변경: 요청 기록에 응답의 <code>request_id</code> 를
       함께 남기고, 신고된 문제 확인을 위해 보낸 응답 내용을 최대 90일 보관(자유 입력 인자는 가림) — 01~04·07절. 2026-10-19 변경: 서비스 설명 정정 — 실시간 시세로 계산한 시장 정보이며 매매 내역·
@@ -767,39 +767,39 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">본 방침은 <a href="https://oneqaz.com/privacy">oneqaz.com/privacy</a> 와
-  <a href="https://api.oneqaz.com/privacy">api.oneqaz.com/privacy</a> 에 동일하게 게시됩니다.</p>
+  <p class="doc-foot">본 방침은 <a href="https://felpra.ai/privacy">felpra.ai/privacy</a> 와
+  <a href="https://api.felpra.ai/privacy">api.felpra.ai/privacy</a> 에 동일하게 게시됩니다.</p>
 </article>
 
 </div>
 </main>
 
-<!-- oqz:chrome-footer v1 — identical on every oneqaz.com / api.oneqaz.com page -->
+<!-- oqz:chrome-footer v1 — identical on every felpra.ai / api.felpra.ai page -->
 <footer class="oqz-footer">
   <div class="oqz-footer-grid">
     <div>
       <p class="oqz-footer-h"><span data-l="en">Product</span><span data-l="ko">제품</span></p>
       <ul>
-        <li><a href="https://oneqaz.com/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
-        <li><a href="https://api.oneqaz.com/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://api.oneqaz.com/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
-        <li><a href="https://oneqaz.com/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
+        <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
+        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>
     <div>
       <p class="oqz-footer-h"><span data-l="en">Evidence</span><span data-l="ko">근거</span></p>
       <ul>
-        <li><a href="https://blog.oneqaz.com/en/track-record/all-time/" data-blog-path="track-record/all-time/"><span data-l="en">All-time record</span><span data-l="ko">전체 기간 성적</span></a></li>
-        <li><a href="https://blog.oneqaz.com/en/methodology/" data-blog-path="methodology/"><span data-l="en">Methodology</span><span data-l="ko">방법론</span></a></li>
-        <li><a href="https://blog.oneqaz.com/en/corrections/" data-blog-path="corrections/"><span data-l="en">Corrections</span><span data-l="ko">정정 기록</span></a></li>
-        <li><a href="https://blog.oneqaz.com/en/anchors/" data-blog-path="anchors/"><span data-l="en">Ledger anchors</span><span data-l="ko">원장 앵커</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/track-record/all-time/" data-blog-path="track-record/all-time/"><span data-l="en">All-time record</span><span data-l="ko">전체 기간 성적</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/"><span data-l="en">Methodology</span><span data-l="ko">방법론</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/corrections/" data-blog-path="corrections/"><span data-l="en">Corrections</span><span data-l="ko">정정 기록</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/anchors/" data-blog-path="anchors/"><span data-l="en">Ledger anchors</span><span data-l="ko">원장 앵커</span></a></li>
       </ul>
     </div>
     <div>
       <p class="oqz-footer-h"><span data-l="en">Read &amp; watch</span><span data-l="ko">읽기·보기</span></p>
       <ul>
-        <li><a href="https://blog.oneqaz.com/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a></li>
-        <li><a href="https://blog.oneqaz.com/en/rss.xml" data-blog-path="rss.xml">RSS</a></li>
+        <li><a href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/rss.xml" data-blog-path="rss.xml">RSS</a></li>
         <li><a href="https://www.youtube.com/@OneQAZ2026/live" target="_blank" rel="noopener"><span data-l="en">YouTube live ↗</span><span data-l="ko">유튜브 라이브 ↗</span></a></li>
       </ul>
     </div>
@@ -808,14 +808,14 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <ul>
         <li><a href="https://github.com/oneqaz-trading/oneqaz-trading-mcp" target="_blank" rel="noopener">GitHub ↗</a></li>
         <li><a href="https://pypi.org/project/oneqaz-trading-mcp/" target="_blank" rel="noopener">PyPI ↗</a></li>
-        <li><a href="https://oneqaz.com/privacy" data-xlang><span data-l="en">Privacy</span><span data-l="ko">개인정보처리방침</span></a></li>
-        <li><a href="https://oneqaz.com/terms" data-xlang><span data-l="en">Terms</span><span data-l="ko">이용약관</span></a></li>
-        <li><a href="mailto:contact@oneqaz.com"><span data-l="en">Contact</span><span data-l="ko">문의</span></a></li>
+        <li><a href="https://felpra.ai/privacy" data-xlang><span data-l="en">Privacy</span><span data-l="ko">개인정보처리방침</span></a></li>
+        <li><a href="https://felpra.ai/terms" data-xlang><span data-l="en">Terms</span><span data-l="ko">이용약관</span></a></li>
+        <li><a href="mailto:contact@felpra.ai"><span data-l="en">Contact</span><span data-l="ko">문의</span></a></li>
       </ul>
     </div>
   </div>
   <p class="oqz-footer-disc"><span data-l="en">Public beta · Computed from live market prices and recalculated every 5–15 minutes. Not investment advice or a recommendation to buy or sell. Past hit rates and results do not guarantee future outcomes.</span><span data-l="ko">공개 베타 · 실시간 시세로 5~15분마다 다시 계산합니다. 투자 자문이 아니며 매수·매도를 권유하지 않습니다. 과거 적중률과 성과는 미래 결과를 보장하지 않습니다.</span></p>
-  <p class="oqz-footer-copy">&copy; 2026 OneQAZ. All rights reserved.</p>
+  <p class="oqz-footer-copy">&copy; 2026 FELPRA. All rights reserved.</p>
 </footer>
 <!-- /oqz:chrome-footer -->
 <!--/email_off-->
@@ -827,7 +827,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   var header = doc.getElementById('oqzHeader');
   if (!header) return;
   var btn = header.querySelector('.oqz-menu-btn');
-  var BLOG = 'https://blog.oneqaz.com/';
+  var BLOG = 'https://blog.felpra.ai/';
   var onHome = !!doc.getElementById('hero');
 
   function setOpen(open) {
@@ -846,7 +846,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
   function lang() { return root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en'; }
 
-  // Links to other OneQAZ pages carry the language (?lang=); blog links follow its /en/ mirror.
+  // Links to other FELPRA pages carry the language (?lang=); blog links follow its /en/ mirror.
   function syncLinks() {
     var l = lang(), i, a, base, cut, path, hash;
     var xs = doc.querySelectorAll('a[data-xlang]');
@@ -938,8 +938,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 </script>
 
 <script>
-var BLOG_BASE = 'https://blog.oneqaz.com/';
-var TITLES = { en: 'Privacy Policy — OneQAZ', ko: '개인정보 처리방침 — OneQAZ' };
+var BLOG_BASE = 'https://blog.felpra.ai/';
+var TITLES = { en: 'Privacy Policy — FELPRA', ko: '개인정보 처리방침 — FELPRA' };
 
 function setLang(lang) {
   var root = document.documentElement;

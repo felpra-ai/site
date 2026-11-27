@@ -1,4 +1,4 @@
-# OneQAZ crawler policy (2026-11-06)
+# FELPRA crawler policy (2026-11-06)
 # - Search crawlers and user-initiated AI fetchers: allowed.
 # - Crawlers that collect only for AI model training: disallowed.
 # - Google-Extended: allowed on purpose. Google uses this one token for both Gemini
@@ -24,4 +24,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-Sitemap: https://oneqaz.com/sitemap.xml
+Sitemap: https://felpra.ai/sitemap.xml

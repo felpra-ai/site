@@ -1,29 +1,29 @@
-# OneQAZ
+# FELPRA
 
-> OneQAZ (One Quorum Alpha Zero) is a 24/7 market-reading system for crypto (Bithumb), Korean (KOSPI 200 + KOSDAQ 150) and US (S&P 500) markets — about 1,300 symbols plus 40+ macro instruments. Its purpose is to be a verifiable record of judgment: predictions are written to a timestamped ledger before outcomes are known, hash-chained daily (SHA-256) and anchored publicly, then scored after the fact. Signal scores are computed from live market prices and recalculated every 5–15 minutes; trade and P&L figures come from paper trading. Not investment advice.
+> FELPRA (One Quorum Alpha Zero) is a 24/7 market-reading system for crypto (Bithumb), Korean (KOSPI 200 + KOSDAQ 150) and US (S&P 500) markets — about 1,300 symbols plus 40+ macro instruments. Its purpose is to be a verifiable record of judgment: predictions are written to a timestamped ledger before outcomes are known, hash-chained daily (SHA-256) and anchored publicly, then scored after the fact. Signal scores are computed from live market prices and recalculated every 5–15 minutes; trade and P&L figures come from paper trading. Not investment advice.
 
 ## Connect (AI agents)
 
-- [MCP server](https://api.oneqaz.com/mcp): remote MCP over streamable HTTP. No API key needed on the free tier (1,500 calls/day per IP). Start with `get_daily_brief`; to audit credibility call `get_ledger_integrity`, `get_resolved_predictions` and `get_prediction_accuracy`.
-- [Pricing & limits](https://api.oneqaz.com/pricing): the free tier includes the core tools and every track-record verification tool (trade history lists closed trades 24 hours after the close); Pro adds higher limits, paper-trading positions and the decision logs behind them, real-time trade history, bulk export and correlation / lead-lag maps.
-- [Source & quick start](https://github.com/oneqaz-trading/oneqaz-trading-mcp): the server code that serves api.oneqaz.com/mcp (also on [PyPI](https://pypi.org/project/oneqaz-trading-mcp/)).
-- [Service health](https://api.oneqaz.com/health): live regime, signal freshness and open-prediction count (JSON).
+- [MCP server](https://api.felpra.ai/mcp): remote MCP over streamable HTTP. No API key needed on the free tier (1,500 calls/day per IP). Start with `get_daily_brief`; to audit credibility call `get_ledger_integrity`, `get_resolved_predictions` and `get_prediction_accuracy`.
+- [Pricing & limits](https://api.felpra.ai/pricing): the free tier includes the core tools and every track-record verification tool (trade history lists closed trades 24 hours after the close); Pro adds higher limits, paper-trading positions and the decision logs behind them, real-time trade history, bulk export and correlation / lead-lag maps.
+- [Source & quick start](https://github.com/oneqaz-trading/oneqaz-trading-mcp): the server code that serves api.felpra.ai/mcp (also on [PyPI](https://pypi.org/project/oneqaz-trading-mcp/)).
+- [Service health](https://api.felpra.ai/health): live regime, signal freshness and open-prediction count (JSON).
 
 ## Verify the record
 
-- [Prediction ledger hash chain](https://api.oneqaz.com/ledger): daily SHA-256 chain with the canonical recipe, recomputable by third parties (JSON).
-- [Ledger anchors](https://blog.oneqaz.com/en/anchors/): public anchors timestamped to the Bitcoin blockchain with OpenTimestamps.
-- [All-time track record](https://blog.oneqaz.com/en/track-record/all-time/): every closed paper trade since public attestation began (2026-06-16).
-- [Methodology](https://blog.oneqaz.com/en/methodology/): fill model, fees, reporting windows and known biases.
-- [Corrections](https://blog.oneqaz.com/en/corrections/): defects found in the record and how they were fixed.
+- [Prediction ledger hash chain](https://api.felpra.ai/ledger): daily SHA-256 chain with the canonical recipe, recomputable by third parties (JSON).
+- [Ledger anchors](https://blog.felpra.ai/en/anchors/): public anchors timestamped to the Bitcoin blockchain with OpenTimestamps.
+- [All-time track record](https://blog.felpra.ai/en/track-record/all-time/): every closed paper trade since public attestation began (2026-06-16).
+- [Methodology](https://blog.felpra.ai/en/methodology/): fill model, fees, reporting windows and known biases.
+- [Corrections](https://blog.felpra.ai/en/corrections/): defects found in the record and how they were fixed.
 
 ## Daily content
 
-- [Blog](https://blog.oneqaz.com/en/): auto-published market reads, trading journals, weekly track record and volume-surge spotlight (EN mirror; Korean at https://blog.oneqaz.com/).
+- [Blog](https://blog.felpra.ai/en/): auto-published market reads, trading journals, weekly track record and volume-surge spotlight (EN mirror; Korean at https://blog.felpra.ai/).
 - [Live stream](https://www.youtube.com/@OneQAZ2026/live): 24/7 YouTube broadcast of the agent team.
 
 ## Policies
 
-- [Privacy](https://oneqaz.com/privacy)
-- [Terms](https://oneqaz.com/terms)
-- Contact: contact@oneqaz.com
+- [Privacy](https://felpra.ai/privacy)
+- [Terms](https://felpra.ai/terms)
+- Contact: contact@felpra.ai
