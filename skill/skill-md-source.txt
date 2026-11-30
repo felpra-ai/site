@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # FELPRA Trading Intelligence
@@ -54,13 +54,15 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 4. **A hit rate travels with its baseline.** Regimes are sticky, so always guessing the common
    outcome already scores high; a bare "65% accurate" can be worse than that. Any hit rate you repeat
    carries baseline, sample size and status — "hit {x} vs majority baseline {y}, n={n}, `no_skill`".
-   If you cannot give the baseline, drop the number. Cell counts come in two grains: the system card
-   counts (market, interval) cells, `meta.skill_cells` in the brief counts (market, interval, regime)
-   cells — say which one "0 of N" refers to.
-5. **Stamp numbers with the data time.** Use `meta.data_as_of`, a headline's `as_of`, or the
-   section's own `as_of`, plus `meta.basis`. `meta.computed_at` is often just when the response was
-   assembled (`computed_at_basis: response_assembled`). One stamp per block of numbers that share it
-   is enough. A closed market (`market_data: last_session_close`) is "as of the {date} session", not
+   If you cannot give the baseline, drop the number. Cell counts come in two grains, and each
+   response names its own in `cell_grain`: the system card counts (market, interval) cells,
+   `meta.skill_cells` in the brief counts (market, interval, regime) cells — say which one "0 of N"
+   refers to.
+5. **Stamp numbers with the data time.** Use `meta.data_as_of` (`meta.data_as_of_by_market` on a
+   multi-market brief), a headline's `as_of`, or the section's own `as_of`, plus `meta.basis`.
+   `meta.computed_at` is often just when the response was assembled
+   (`computed_at_basis: response_assembled`). One stamp per block of numbers that share it is
+   enough. A closed market (`market_data: last_session_close`) is "as of the {date} session", not
    "now"; `bar_state: forming` means the bar is still open and the reading is provisional.
 6. **Empty is an answer.** Empty rankings, `[]` sections and `gaps[]` are the system declining to
    assert. Report the gap; do not fill it with your own ranking or another model's view, and never
@@ -84,7 +86,7 @@ calls re-serve the same cache, spend a quota shared per IP, and dilute the answe
 | "Which sectors are rotating?" | `get_group_context` → `get_market_context` | 2 |
 | "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context` | 1–2 |
 | "What does this news mean?" | `get_news_context` | 1–2 |
-| "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ 3–4 `get_resolved_predictions` pages to recompute one day, when proof is asked for and you can run code) | 2–3 (+3–4) |
+| "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ two `get_resolved_predictions` calls with `format: "canonical"` to recompute one day, three if that day passes 500 rows, when proof is asked for and you can run code) | 2–3 (+2–3) |
 | "How did the paper book do? Where did it lose?" | `get_performance_metrics` → `get_trade_history` | 2 |
 
 Recipes with reading order and answer skeletons: `references/workflows.md`.
@@ -95,7 +97,7 @@ looks degraded. A quick brief or single-symbol answer does not need it: both res
 skill status, session state and gaps. Read `freshness.degraded_components`, `track_record` cells
 (worst first, none hidden) and `corrections[]`.
 
-Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–300 s), and the engine
+Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 s), and the engine
 recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
 cannot contain anything new. Limits and degradation: `references/x402-and-limits.md`.
 
@@ -132,9 +134,10 @@ response:
 
 ## Shape of the answer
 
-- Reply in the user's language. Server prose (`ai_summary`, `narrative`, `rationale`) arrives in
-  Korean or English depending on the tool: restate it, do not paste it. Keep enum labels but gloss
-  them — "`sideways_bearish` (a relative-position stage, not a trend call)".
+- Reply in the user's language. Server prose comes in two languages: `ai_summary` and
+  `_next_actions[].rationale` in English; `summary_for_user`, `_followup_questions_for_user` and the
+  brief's `narrative` in Korean. Restate it, do not paste it. Keep enum labels but gloss them —
+  "`sideways_bearish` (a relative-position stage, not a trend call)".
 - Lead with the state in one or two sentences. Then one sentence of measurement: hit rate vs
   baseline, n, status. Then only the caveats that apply here (conflict, gap, closed market,
   correction). Then the disclaimer.
@@ -178,5 +181,6 @@ response:
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (21 tools), 2026-11-29. If the live tool list or a response disagrees
-with these files, the live server is right — follow it and say what differed.
+Written against server `2.0.0` (21 tools) as updated on 2026-11-30 (`resolved_day`, `format`,
+`bias_filter`). If the live tool list or a response disagrees with these files, the live server is
+right — follow it and say what differed.
