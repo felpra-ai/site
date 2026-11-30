@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FELPRA skill for Claude — FELPRA</title>
-<meta name="description" content="Install the FELPRA plugin and skill for Claude: market regime, signal bias and a self-measured track record, quoted honestly. No prices, no buy/sell advice. Claude용 FELPRA 스킬·플러그인 설치.">
+<title>FELPRA agent skill — FELPRA</title>
+<meta name="description" content="The FELPRA agent skill in the open Agent Skills format (SKILL.md): how an AI agent reads FELPRA market regime, signal bias and a self-measured track record and quotes them honestly. For any agent that supports skills; one plugin in Claude. No prices, no buy/sell advice. AI 에이전트용 FELPRA 스킬.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://felpra.ai/skill/">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <!--
-  felpra.ai/skill: install page for the FELPRA plugin and skill for Claude (source: github.com/felpra-ai/felpra-skills).
+  felpra.ai/skill: install page for the FELPRA agent skill and its Claude plugin (source: github.com/felpra-ai/felpra-skills).
   Shares the oqz:tokens / oqz:boot / oqz:chrome blocks with every page (tests/validation/test_site_chrome_sync.py).
   Release values (version, date, SHA-256, tag, pinned ZIP) sit in data-skill elements: felpra-skills tools/stage_site.py
   rewrites them together with the files in this folder. /skill/SKILL.md is built from skill-md-source.txt (Jekyll permalink).
@@ -233,9 +233,9 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
 <div class="doc">
 
 <article data-l="en" lang="en">
-  <div class="section-label">Claude skill · v<span data-skill="version">1.1.1</span></div>
-  <h1 class="section-title">FELPRA for Claude</h1>
-  <p class="lead">One plugin adds the FELPRA connector and a skill that teaches Claude to read FELPRA’s market regime, signal bias and lead-lag context, together with its self-measured track record, and to quote them honestly.</p>
+  <div class="section-label">Agent skill · v<span data-skill="version">1.1.1</span></div>
+  <h1 class="section-title">FELPRA skill for AI agents</h1>
+  <p class="lead">A skill in the open Agent Skills format (a folder with a <code>SKILL.md</code>) that teaches an AI agent to read FELPRA’s market regime, signal bias and lead-lag context, together with its self-measured track record, and to quote them honestly. Use it with the FELPRA connector in any agent that supports skills; in Claude, one plugin installs both.</p>
   <p class="nope"><b>Not provided:</b>absolute prices · buy or sell advice · order placement</p>
   <div class="cta-row">
     <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>Download the skill (ZIP)</a>
@@ -247,9 +247,19 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
     <h2><span class="num">01</span>Install</h2>
     <div class="tabs" data-tabs>
       <div class="tablist" role="tablist" aria-label="How to install">
+        <button type="button" role="tab" id="en-t0" aria-controls="en-p0">Any agent</button>
         <button type="button" role="tab" id="en-t1" aria-controls="en-p1">Claude — web, desktop, mobile</button>
         <button type="button" role="tab" id="en-t2" aria-controls="en-p2">Claude Code</button>
-        <button type="button" role="tab" id="en-t3" aria-controls="en-p3">Repository URL</button>
+        <button type="button" role="tab" id="en-t3" aria-controls="en-p3">Repository URL (Claude)</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="en-p0" aria-labelledby="en-t0">
+        <h3 class="tabpanel-h">Any agent that supports skills</h3>
+        <ol class="steps">
+          <li><strong>Connect the server.</strong> Add <code>https://api.felpra.ai/mcp</code> to your agent as a remote MCP server (Streamable HTTP). The free tier needs no key. If your agent only starts local MCP commands, bridge the URL as <a href="https://github.com/felpra-ai/felpra-skills/blob/main/skills/felpra-trading-intelligence/references/connect.md" target="_blank" rel="noopener">connect.md ↗</a> shows.</li>
+          <li><strong>Add the skill.</strong> <a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>Download the ZIP</a> and unzip it where your agent loads skills, keeping the <code>felpra-trading-intelligence/</code> folder with its <code>SKILL.md</code>. You can read the same <a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a> here first.</li>
+          <li><strong>Ask</strong> <span lang="ko">“오늘 장 어때?”</span> (“How’s the market today?”). The skill decides which FELPRA tool to call.</li>
+        </ol>
+        <p class="hint">The format is the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills specification ↗</a>; where your agent keeps skills is in its own documentation. An agent that supports only MCP can use the connector without the skill.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="en-p1" aria-labelledby="en-t1">
         <h3 class="tabpanel-h">Claude — web, desktop, mobile</h3>
@@ -276,7 +286,6 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
         <p class="hint">See Anthropic’s help: <a href="https://claude.com/docs/plugins/overview" target="_blank" rel="noopener">Plugins ↗</a></p>
       </div>
     </div>
-    <p><strong>Other clients.</strong> The skill uses the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills ↗</a> format, a folder with a <code>SKILL.md</code>, so clients that support the format can use the folder as it is. Clients that support only MCP can connect <code>https://api.felpra.ai/mcp</code> without the skill.</p>
   </section>
 
   <section id="en-ask">
@@ -322,9 +331,9 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
 </article>
 
 <article data-l="ko" lang="ko">
-  <div class="section-label">Claude 스킬 · v<span data-skill="version">1.1.1</span></div>
-  <h1 class="section-title">Claude용 FELPRA</h1>
-  <p class="lead">플러그인 하나로 FELPRA 커넥터와, Claude가 FELPRA의 시장 레짐·시그널 방향·선후행 맥락과 자체 측정 성적을 읽고 정직하게 인용하도록 돕는 스킬이 함께 설치됩니다.</p>
+  <div class="section-label">에이전트 스킬 · v<span data-skill="version">1.1.1</span></div>
+  <h1 class="section-title">AI 에이전트용 FELPRA 스킬</h1>
+  <p class="lead">공개 Agent Skills 형식(<code>SKILL.md</code>가 든 폴더)의 스킬입니다. AI 에이전트가 FELPRA의 시장 레짐·시그널 방향·선후행 맥락과 자체 측정 성적을 읽고 정직하게 인용하도록 알려 줍니다. 스킬을 지원하는 에이전트라면 FELPRA 커넥터와 함께 쓸 수 있고, Claude에서는 플러그인 하나로 둘 다 설치됩니다.</p>
   <p class="nope"><b>제공하지 않는 것:</b>절대 가격 · 매수·매도 조언 · 주문 실행</p>
   <div class="cta-row">
     <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>스킬 내려받기 (ZIP)</a>
@@ -336,9 +345,19 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <h2><span class="num">01</span>설치</h2>
     <div class="tabs" data-tabs>
       <div class="tablist" role="tablist" aria-label="설치 방법">
+        <button type="button" role="tab" id="ko-t0" aria-controls="ko-p0">모든 에이전트</button>
         <button type="button" role="tab" id="ko-t1" aria-controls="ko-p1">Claude (웹·데스크톱·모바일)</button>
         <button type="button" role="tab" id="ko-t2" aria-controls="ko-p2">Claude Code</button>
-        <button type="button" role="tab" id="ko-t3" aria-controls="ko-p3">저장소 URL로 추가</button>
+        <button type="button" role="tab" id="ko-t3" aria-controls="ko-p3">저장소 URL로 추가 (Claude)</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ko-p0" aria-labelledby="ko-t0">
+        <h3 class="tabpanel-h">스킬을 지원하는 모든 에이전트</h3>
+        <ol class="steps">
+          <li><strong>서버 연결.</strong> <code>https://api.felpra.ai/mcp</code>를 원격 MCP 서버(Streamable HTTP)로 추가합니다. 무료 등급은 키가 필요 없습니다. 로컬 명령으로만 MCP를 띄우는 에이전트라면 <a href="https://github.com/felpra-ai/felpra-skills/blob/main/skills/felpra-trading-intelligence/references/connect.md" target="_blank" rel="noopener">connect.md ↗</a>의 방법으로 연결합니다.</li>
+          <li><strong>스킬 추가.</strong> <a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>ZIP을 내려받아</a> 에이전트가 스킬을 읽는 곳에 풉니다. <code>SKILL.md</code>가 든 <code>felpra-trading-intelligence/</code> 폴더를 그대로 둡니다. 같은 <a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a>를 여기서 먼저 읽어 볼 수 있습니다.</li>
+          <li><strong>물어보기.</strong> “오늘 장 어때?”라고 물어봅니다. 어떤 FELPRA 도구를 부를지는 스킬이 정합니다.</li>
+        </ol>
+        <p class="hint">형식은 공개 <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills 규격 ↗</a>입니다. 스킬을 어디에 두는지는 각 에이전트의 문서에 있습니다. MCP만 지원하는 에이전트는 스킬 없이 커넥터만 써도 됩니다.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="ko-p1" aria-labelledby="ko-t1">
         <h3 class="tabpanel-h">Claude (웹·데스크톱·모바일)</h3>
@@ -365,7 +384,6 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
         <p class="hint">Anthropic 도움말: <a href="https://claude.com/docs/plugins/overview" target="_blank" rel="noopener">Plugins ↗</a></p>
       </div>
     </div>
-    <p><strong>그 외 클라이언트.</strong> 스킬은 공개 규격인 <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills ↗</a> 형식(<code>SKILL.md</code>가 든 폴더)이라, 이 규격을 지원하는 클라이언트는 폴더를 그대로 쓸 수 있습니다. MCP만 지원하는 클라이언트는 <code>https://api.felpra.ai/mcp</code> 커넥터만 연결하면 됩니다.</p>
   </section>
 
   <section id="ko-ask">
@@ -578,7 +596,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
 
 <script>
 var BLOG_BASE = 'https://blog.felpra.ai/';
-var TITLES = { en: 'FELPRA skill for Claude — FELPRA', ko: 'Claude용 FELPRA 스킬 — FELPRA' };
+var TITLES = { en: 'FELPRA agent skill — FELPRA', ko: 'AI 에이전트용 FELPRA 스킬 — FELPRA' };
 
 function setLang(lang) {
   var root = document.documentElement;
