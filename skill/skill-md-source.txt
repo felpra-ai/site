@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # FELPRA Trading Intelligence
@@ -47,6 +47,8 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
    measures has yet shown predictive skill, so a bias is a description. Do not turn regime, bias or a
    score into "buy", "sell", "long", "short", "entry", "target" or "now is the time". Asked whether to
    trade something, hand over regime, bias, the measured hit rate with its baseline, and the disclaimer.
+   Leave out buying tactics as well: splitting a purchase, position size, stop-losses or when to act,
+   even phrased as general advice.
 3. **A score ranks; it does not predict.** `signal_score` (about −1..1; above +0.1 is logged as an UP
    call, below −0.1 as DOWN) is served only inside `detail` because no score cell has proven an edge.
    Raw `confidence` is a heuristic too. Call neither "probability" or "confidence that it goes up",
@@ -54,10 +56,11 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 4. **A hit rate travels with its baseline.** Regimes are sticky, so always guessing the common
    outcome already scores high; a bare "65% accurate" can be worse than that. Any hit rate you repeat
    carries baseline, sample size and status — "hit {x} vs majority baseline {y}, n={n}, `no_skill`".
-   If you cannot give the baseline, drop the number. Cell counts come in two grains, and each
-   response names its own in `cell_grain`: the system card counts (market, interval) cells,
-   `meta.skill_cells` in the brief counts (market, interval, regime) cells — say which one "0 of N"
-   refers to.
+   If you cannot give the baseline, drop the number — including old figures quoted inside
+   `corrections[]` texts: give the direction of the change, not the bare number. Cell counts come in
+   two grains, and each response names its own in `cell_grain`: the system card counts (market,
+   interval) cells, `meta.skill_cells` in the brief counts (market, interval, regime) cells — say
+   which one "0 of N" refers to.
 5. **Stamp numbers with the data time.** Use `meta.data_as_of` (`meta.data_as_of_by_market` on a
    multi-market brief), a headline's `as_of`, or the section's own `as_of`, plus `meta.basis`.
    `meta.computed_at` is often just when the response was assembled
@@ -141,8 +144,9 @@ response:
 - Lead with the state in one or two sentences. Then one sentence of measurement: hit rate vs
   baseline, n, status. Then only the caveats that apply here (conflict, gap, closed market,
   correction). Then the disclaimer.
-- A quick question deserves four to six sentences. Say the reliability point once, not after every
-  number, and keep field names out unless the user is building against the API.
+- A quick question deserves four to six sentences — about 1,000 characters at most, without section
+  headings. Say the reliability point once, not after every number, and keep field names out unless
+  the user is building against the API.
 - `_next_actions` and `_followup_questions_for_user` are hints. Offer at most one follow-up; do not
   run the suggested call unasked.
 
