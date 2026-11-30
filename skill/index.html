@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELPRA skill for Claude — FELPRA</title>
+<meta name="description" content="Install the FELPRA plugin and skill for Claude: market regime, signal bias and a self-measured track record, quoted honestly. No prices, no buy/sell advice. Claude용 FELPRA 스킬·플러그인 설치.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://felpra.ai/skill/">
+<link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
+<!--
+  felpra.ai/skill: install page for the FELPRA plugin and skill for Claude (source: github.com/felpra-ai/felpra-skills).
+  Shares the oqz:tokens / oqz:boot / oqz:chrome blocks with every page (tests/validation/test_site_chrome_sync.py).
+  Release values (version, date, SHA-256, tag, pinned ZIP) sit in data-skill elements: felpra-skills tools/stage_site.py
+  rewrites them together with the files in this folder. /skill/SKILL.md is built from skill-md-source.txt (Jekyll permalink).
+-->
+<style>
+/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page
+   (tests/validation/test_site_chrome_sync.py). Theme is chosen by the oqz:boot script. */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root,[data-theme="dark"]{
+  --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
+  --text:#e8e4df;--text-muted:#8a8680;
+  --amber:#d4a853;--green:#5cb85c;--red:#d9534f;--blue:#6b9fc9;--gold:#c49b6f;
+  --border:#3a3a4a;--hover:rgba(255,255,255,0.02);
+  --font:'Outfit','Noto Sans KR',sans-serif;
+  --scrollbar-thumb:rgba(255,255,255,0.1);
+  --nav-bg:rgb(28,28,36);
+}
+[data-theme="light"]{
+  --bg:#e8e4de;--panel-bg:#f2efe9;--card-bg:#ece9e3;
+  --text:#3a3632;--text-muted:#7a756e;
+  --amber:#9e7520;--green:#2d7a3a;--red:#b03225;--blue:#4272a0;--gold:#8c6a38;
+  --border:#cdc7bc;--hover:rgba(0,0,0,0.03);
+  --scrollbar-thumb:rgba(0,0,0,0.15);
+  --nav-bg:rgb(242,239,233);
+}
+html{scroll-behavior:smooth;font-size:16px;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--amber);color:var(--bg)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);transition:opacity .4s}
+[data-theme="light"] body::after{opacity:0.3}
+body::before{
+  content:'';position:fixed;inset:-10%;pointer-events:none;z-index:9998;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.18) 100%);
+  clip-path:polygon(50% 0%,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
+  transition:opacity .4s;
+}
+[data-theme="light"] body::before{opacity:0.08}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
+/* /oqz:tokens */
+
+.progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;background:var(--panel-bg)}
+.progress-bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .3s}
+
+
+.container{max-width:1080px;width:100%;margin:0 auto;padding:0 40px}
+.doc{max-width:820px;padding:128px 0 72px}
+.section-label{font-size:11px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600;opacity:.8}
+.section-title{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:14px;color:var(--text);line-height:1.25}
+.lead{font-size:16px;line-height:1.9;font-weight:300;color:var(--text);margin-bottom:12px;max-width:760px}
+.nope{font-size:13px;color:var(--text-muted);line-height:1.8;margin-bottom:22px}
+.nope b{color:var(--gold);font-weight:600;margin-right:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 48px}
+.cta-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--border);border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s,border-color .2s}
+.cta-row a:hover{color:var(--amber);border-color:var(--amber)}
+.cta-row a.primary{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
+
+.policy section{scroll-margin-top:84px;margin-bottom:44px}
+.policy h2{display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:600;color:var(--text);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.policy h2 .num{font-size:11px;color:var(--amber);letter-spacing:2px;font-weight:600;flex-shrink:0}
+.policy p{font-size:15px;line-height:1.9;color:var(--text);font-weight:300;margin-bottom:14px}
+.policy ul{list-style:none;margin:0 0 14px}
+.policy ul li{position:relative;padding-left:20px;font-size:15px;line-height:1.85;font-weight:300;margin-bottom:10px}
+.policy ul li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--amber);opacity:.8}
+.policy ol.steps{margin:0 0 14px 22px}
+.policy ol.steps li{padding-left:4px;font-size:15px;line-height:1.85;font-weight:300;margin-bottom:12px}
+.policy ol.steps li::marker{color:var(--amber);font-weight:600}
+.policy strong,.policy b{font-weight:600}
+.policy a{color:var(--amber);text-decoration:none}
+.policy a:hover{text-decoration:underline}
+.policy .hint{font-size:13px;color:var(--text-muted);line-height:1.8}
+.fields{border:1px solid var(--border);border-radius:12px;background:var(--panel-bg);overflow:hidden;margin:4px 0 16px}
+.field{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 20px}
+.field+.field{border-top:1px solid var(--border)}
+.field dt{font-size:13px;font-weight:600;color:var(--amber);letter-spacing:.3px;line-height:1.7}
+.field dd{font-size:14px;line-height:1.8;color:var(--text);font-weight:300}
+.field a{color:var(--amber);text-decoration:none}
+.field a:hover{text-decoration:underline}
+code{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.85em;color:var(--gold);word-break:break-word}
+code.sha{word-break:break-all}
+
+.tablist{display:none;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs-ready .tablist{display:flex}
+.tablist button{min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.tablist button:hover{color:var(--amber);border-color:var(--amber)}
+.tablist button[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
+.tablist button:focus-visible,.copy:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tabpanel{border:1px solid var(--border);border-radius:12px;background:var(--panel-bg);padding:18px 20px 6px;margin-bottom:16px}
+.tabpanel-h{font-size:15px;font-weight:600;color:var(--amber);margin-bottom:12px}
+.tabs-ready .tabpanel-h{display:none}
+.cmd-wrap{position:relative;margin:4px 0 14px}
+.cmd{display:block;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:12px 84px 12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;color:var(--gold);overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:7px;right:7px;min-height:32px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:var(--panel-bg);color:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:color .2s,border-color .2s}
+.copy:hover{color:var(--amber);border-color:var(--amber)}
+
+.ask-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}
+.ask{border:1px solid var(--border);border-radius:10px;background:var(--panel-bg);padding:14px 16px}
+.ask-q{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
+.ask-w{display:block;font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:6px}
+.ask-c{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--gold);line-height:1.6}
+
+[data-theme="light"] .fields,[data-theme="light"] .tabpanel,[data-theme="light"] .ask{box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-color .4s}
+
+@media(max-width:768px){
+  .container{padding:0 16px}
+  .doc{padding:88px 0 48px}
+  .field{grid-template-columns:1fr;gap:4px;padding:12px 14px}
+  .policy p,.policy ul li,.policy ol.steps li{font-size:14px}
+  .ask-list{grid-template-columns:1fr}
+  .tabpanel{padding:14px 14px 4px}
+}
+
+/* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
+   Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
+   No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
+[data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
+[id]{scroll-margin-top:72px}
+.oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;transition:background-color .3s,box-shadow .3s,transform .25s ease}
+.oqz-header.scrolled,.oqz-header.open{background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
+.oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--amber);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.oqz-brand img{width:31px;height:28px;filter:drop-shadow(0 0 6px rgba(212,168,83,0.3))}
+[data-theme="light"] .oqz-brand img{filter:brightness(0.3)}
+.oqz-menu{display:flex;align-items:center;gap:4px}
+.oqz-menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s,background-color .2s}
+.oqz-menu a:hover{color:var(--amber);background:var(--hover)}
+.oqz-menu a[aria-current]{color:var(--amber)}
+.oqz-menu a.oqz-cta{margin-left:8px;border:1px solid var(--amber);color:var(--amber);font-weight:600}
+.oqz-menu a.oqz-cta:hover{background:rgba(212,168,83,0.12)}
+.oqz-lang{display:flex;margin-left:8px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.oqz-lang button{min-width:40px;min-height:34px;border:0;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:background-color .2s,color .2s}
+.oqz-lang button.active{background:var(--amber);color:var(--bg)}
+.oqz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.oqz-menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.oqz-menu-icon,.oqz-menu-icon::before,.oqz-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor;transition:transform .2s,opacity .2s}
+.oqz-menu-icon{position:relative}
+.oqz-menu-icon::before,.oqz-menu-icon::after{content:'';position:absolute;left:0}
+.oqz-menu-icon::before{top:-6px}
+.oqz-menu-icon::after{top:6px}
+.oqz-header.open .oqz-menu-icon{background:transparent}
+.oqz-header.open .oqz-menu-icon::before{transform:translateY(6px) rotate(45deg)}
+.oqz-header.open .oqz-menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
+.oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:860px){
+  .oqz-header{padding:6px 12px;background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
+  .oqz-header.oqz-hidden{transform:translateY(-100%);box-shadow:none}
+  .oqz-nav-hidden .progress-bar{transform:translateY(-100%)}
+  .oqz-menu-btn{display:inline-flex}
+  .oqz-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 56px);overflow-y:auto;padding:4px 16px 20px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,0.25)}
+  .oqz-header.open .oqz-menu{display:flex}
+  .oqz-menu a{min-height:52px;padding:0 4px;border-radius:0;border-bottom:1px solid var(--border);font-size:14px;letter-spacing:1px}
+  .oqz-menu a.oqz-cta{justify-content:center;margin:16px 0 0;border-radius:8px}
+  .oqz-lang{align-self:center;margin:16px 0 0}
+  .oqz-lang button{min-width:72px;min-height:44px;font-size:13px}
+}
+.oqz-footer{margin-top:40px;padding:56px 24px 40px;border-top:1px solid var(--border);font-family:var(--font)}
+.oqz-footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto 32px}
+.oqz-footer-h{margin-bottom:8px;color:var(--amber);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.oqz-footer ul{list-style:none;margin:0;padding:0}
+.oqz-footer li a{display:inline-flex;align-items:center;min-height:34px;color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s}
+.oqz-footer li a:hover,.oqz-footer li a[aria-current]{color:var(--amber)}
+.oqz-footer-disc{max-width:720px;margin:0 auto 10px;color:var(--text-muted);font-size:11px;line-height:1.8;text-align:center}
+.oqz-footer-copy{color:var(--text-muted);font-size:11px;text-align:center;opacity:.7}
+@media (max-width:860px){
+  .oqz-footer{padding:40px 16px 32px}
+  .oqz-footer-grid{grid-template-columns:repeat(2,1fr);gap:20px 16px}
+  .oqz-footer li a{min-height:44px}
+}
+.progress-bar{transition:transform .25s ease}
+@media (prefers-reduced-motion:reduce){.oqz-header,.progress-bar{transition:none}}
+/* /oqz:chrome-css */
+</style>
+<script>
+/* oqz:boot v1 — theme + language before first paint. Identical on every page. No backslashes.
+   Theme: follows the device (light/dark), live. Language: ?lang= link > saved choice > browser language > en. */
+(function () {
+  var root = document.documentElement, mq = null;
+  try { mq = window.matchMedia('(prefers-color-scheme: light)'); } catch (e) {}
+  function applyTheme() { root.setAttribute('data-theme', mq && mq.matches ? 'light' : 'dark'); }
+  applyTheme();
+  if (mq) {
+    try { mq.addEventListener('change', applyTheme); }
+    catch (e) { try { mq.addListener(applyTheme); } catch (e2) {} }
+  }
+  var m = location.search.match(/[?&]lang=(en|ko)/), saved = null;
+  try { saved = localStorage.getItem('oqz-lang'); } catch (e) {}
+  var browser = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  var lang = (m && m[1]) || (saved === 'ko' || saved === 'en' ? saved : browser);
+  if (m) { try { localStorage.setItem('oqz-lang', lang); } catch (e) {} }
+  root.setAttribute('data-lang', lang);
+  root.lang = lang;
+})();
+</script>
+</head>
+<body>
+
+<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+<!-- oqz:chrome-header v1 — identical on every felpra.ai / api.felpra.ai page -->
+<header class="oqz-header" id="oqzHeader">
+  <a class="oqz-brand" href="https://felpra.ai/" data-anchor="hero" data-xlang><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28"><span>FELPRA</span></a>
+  <button class="oqz-menu-btn" type="button" aria-expanded="false" aria-controls="oqzMenu"><span class="oqz-menu-icon" aria-hidden="true"></span><span data-l="en" class="oqz-sr">Menu</span><span data-l="ko" class="oqz-sr">메뉴</span></button>
+  <nav class="oqz-menu" id="oqzMenu" aria-label="FELPRA">
+    <a href="https://felpra.ai/#team" data-anchor="team" data-xlang><span data-l="en">Agents</span><span data-l="ko">에이전트</span></a>
+    <a href="https://felpra.ai/#flow" data-anchor="flow" data-xlang><span data-l="en">How it works</span><span data-l="ko">작동 방식</span></a>
+    <a href="https://felpra.ai/#verify" data-anchor="verify" data-xlang><span data-l="en">Verify</span><span data-l="ko">검증</span></a>
+    <a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect</span><span data-l="ko">연결</span></a>
+    <a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">Status</span><span data-l="ko">상태</span></a>
+    <a class="oqz-cta" href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a>
+    <div class="oqz-lang" role="group" aria-label="Language"><button id="langEn" type="button" onclick="setLang('en')">EN</button><button id="langKo" type="button" onclick="setLang('ko')">KO</button></div>
+  </nav>
+</header>
+<!-- /oqz:chrome-header -->
+
+<!-- Cloudflare Email Address Obfuscation would turn the legally required contact addresses into
+     "[email protected]" for readers without JavaScript (crawlers, AI readers). email_off keeps them
+     as plain text on this page only. -->
+<!--email_off-->
+<main class="container">
+<div class="doc">
+
+<article data-l="en" lang="en">
+  <div class="section-label">Claude skill · v<span data-skill="version">1.0.0</span></div>
+  <h1 class="section-title">FELPRA for Claude</h1>
+  <p class="lead">One plugin adds the FELPRA connector and a skill that teaches Claude to read FELPRA’s market regime, signal bias and lead-lag context, together with its self-measured track record, and to quote them honestly.</p>
+  <p class="nope"><b>Not provided:</b>absolute prices · buy or sell advice · order placement</p>
+  <div class="cta-row">
+    <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>Download the skill (ZIP)</a>
+    <a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">Source on GitHub ↗</a>
+  </div>
+
+  <div class="policy">
+  <section id="en-install">
+    <h2><span class="num">01</span>Install</h2>
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="How to install">
+        <button type="button" role="tab" id="en-t1" aria-controls="en-p1">Claude — web, desktop, mobile</button>
+        <button type="button" role="tab" id="en-t2" aria-controls="en-p2">Claude Code</button>
+        <button type="button" role="tab" id="en-t3" aria-controls="en-p3">Repository URL</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="en-p1" aria-labelledby="en-t1">
+        <h3 class="tabpanel-h">Claude — web, desktop, mobile</h3>
+        <ol class="steps">
+          <li><strong>Connect the connector.</strong> In <b>Customize &gt; Connectors</b>, click <b>+ Add</b> → <b>Add custom connector</b>. Enter a name (for example <code>FELPRA</code>) and the URL <code>https://api.felpra.ai/mcp</code>. The free tier needs no sign-in.</li>
+          <li><strong>Add the skill.</strong> <a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>Download the ZIP</a>, then in <b>Customize &gt; Skills</b> click <b>+</b> → <b>Create skill</b> → <b>Upload a skill</b> and choose the file.</li>
+          <li><strong>Turn the skill on</strong> and ask <span lang="ko">“오늘 장 어때?”</span> (“How’s the market today?”).</li>
+        </ol>
+        <p class="hint">Menu names change with product updates. For the current steps, and for which plans and settings (such as code execution) skills need, see Anthropic’s help: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude ↗</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors using remote MCP ↗</a></p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="en-p2" aria-labelledby="en-t2">
+        <h3 class="tabpanel-h">Claude Code</h3>
+        <div class="cmd-wrap"><pre class="cmd" id="en-cmd-cc">claude plugin marketplace add felpra-ai/felpra-skills
+claude plugin install felpra@felpra</pre><button class="copy" type="button" data-copy="en-cmd-cc" data-done="Copied">Copy</button></div>
+        <p>The connector and the skill are installed together. Claude Code 2.1.292 or later can also do it in one line:</p>
+        <div class="cmd-wrap"><pre class="cmd" id="en-cmd-one">claude plugin install felpra --marketplace felpra-ai/felpra-skills</pre><button class="copy" type="button" data-copy="en-cmd-one" data-done="Copied">Copy</button></div>
+        <p class="hint">Update later with <code>claude plugin update felpra@felpra</code>. More: <a href="https://code.claude.com/docs/en/discover-plugins" target="_blank" rel="noopener">Install and manage plugins ↗</a></p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="en-p3" aria-labelledby="en-t3">
+        <h3 class="tabpanel-h">Repository URL (claude.ai)</h3>
+        <p>In <b>Customize &gt; Plugins</b>, choose <b>Add</b> &gt; <b>Add marketplace</b> and enter:</p>
+        <div class="cmd-wrap"><pre class="cmd" id="en-cmd-repo">https://github.com/felpra-ai/felpra-skills</pre><button class="copy" type="button" data-copy="en-cmd-repo" data-done="Copied">Copy</button></div>
+        <p>Then install <b>felpra</b> from that marketplace; the connector and the skill come together.</p>
+        <p class="hint">See Anthropic’s help: <a href="https://claude.com/docs/plugins" target="_blank" rel="noopener">Plugins ↗</a></p>
+      </div>
+    </div>
+    <p><strong>Other clients.</strong> The skill uses the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills ↗</a> format, a folder with a <code>SKILL.md</code>, so clients that support the format can use the folder as it is. Clients that support only MCP can connect <code>https://api.felpra.ai/mcp</code> without the skill.</p>
+  </section>
+
+  <section id="en-ask">
+    <h2><span class="num">02</span>Ask it like this</h2>
+    <div class="ask-list">
+      <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">Today’s overview of all three markets</span><span class="ask-c">get_daily_brief · 1 call</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">One stock or coin</span><span class="ask-c">get_symbol_context · 1 call</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 잘 맞아?”</span><span class="ask-w">How far the record can be trusted</span><span class="ask-c">get_prediction_accuracy → get_ledger_integrity · 2–3 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">The reasons behind one reading</span><span class="ask-c">get_symbol_context → explain_decision · 2–3 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">Sector and theme rotation</span><span class="ask-c">get_group_context → get_market_context · 2 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">Rates, the dollar, VIX and the other macro factors</span><span class="ask-c">get_macro_context → get_market_context · 1–2 calls</span></div>
+    </div>
+  </section>
+
+  <section id="en-does">
+    <h2><span class="num">03</span>What the skill does</h2>
+    <ul>
+      <li>Makes the fewest FELPRA calls the question needs.</li>
+      <li>Quotes a hit rate only together with its baseline and sample size.</li>
+      <li>Dates each number by the data’s own timestamp, not by the time you asked.</li>
+      <li>Reports an empty result as empty instead of filling the gap.</li>
+      <li>Ends the answer with a one-line disclaimer.</li>
+    </ul>
+    <p class="hint">FELPRA’s current track record, weak spots included, comes live from the <code>get_system_card</code> tool; this page does not quote it.</p>
+  </section>
+
+  <section id="en-files">
+    <h2><span class="num">04</span>Verify</h2>
+    <dl class="fields">
+      <div class="field"><dt>Version</dt><dd><span data-skill="version">1.0.0</span> · updated <span data-skill="updated">2026-11-30</span></dd></div>
+      <div class="field"><dt>Files</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a> (latest) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.0.0.zip" download>felpra-trading-intelligence-1.0.0.zip</a> (this version; its address does not change)</dd></div>
+      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">ae6e47b578076e56b5a03cdc8d5e4a41a3d17c06add623f8b86f238ffb47cf3a</code><br>Every file: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. Check a download with <code>sha256sum</code> (Linux), <code>shasum -a 256</code> (macOS) or <code>certutil -hashfile &lt;file&gt; SHA256</code> (Windows).</dd></div>
+      <div class="field"><dt>Read it first</dt><dd><a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a> as plain text</dd></div>
+      <div class="field"><dt>Source</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · tag <code data-skill="tag">felpra--v1.0.0</code>. Building that tag with <code>tools/build_zip.sh</code> gives the same SHA-256.</dd></div>
+    </dl>
+  </section>
+
+  <section id="en-disclaimer">
+    <h2><span class="num">05</span>Disclaimer</h2>
+    <p>FELPRA is a public beta service run by an individual, with no SLA. It provides market context and the measured past hit rates of its own signals. It does not recommend buying or selling any financial instrument and cannot place orders. Positions, trades and P&amp;L are paper trading: simulated fills, not real money, with fees and taxes not included. Past hit rates and results do not guarantee future outcomes, and investment decisions and their outcomes are the user’s responsibility. While you use the skill, the symbols, markets and keywords in your questions go to api.felpra.ai as tool calls; see the <a href="https://felpra.ai/privacy" data-xlang>Privacy policy</a> and <a href="https://felpra.ai/terms" data-xlang>Terms</a>.</p>
+  </section>
+  </div>
+</article>
+
+<article data-l="ko" lang="ko">
+  <div class="section-label">Claude 스킬 · v<span data-skill="version">1.0.0</span></div>
+  <h1 class="section-title">Claude용 FELPRA</h1>
+  <p class="lead">플러그인 하나로 FELPRA 커넥터와, Claude가 FELPRA의 시장 레짐·시그널 방향·선후행 맥락과 자체 측정 성적을 읽고 정직하게 인용하도록 돕는 스킬이 함께 설치됩니다.</p>
+  <p class="nope"><b>제공하지 않는 것:</b>절대 가격 · 매수·매도 조언 · 주문 실행</p>
+  <div class="cta-row">
+    <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>스킬 내려받기 (ZIP)</a>
+    <a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">GitHub에서 소스 보기 ↗</a>
+  </div>
+
+  <div class="policy">
+  <section id="ko-install">
+    <h2><span class="num">01</span>설치</h2>
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="설치 방법">
+        <button type="button" role="tab" id="ko-t1" aria-controls="ko-p1">Claude (웹·데스크톱·모바일)</button>
+        <button type="button" role="tab" id="ko-t2" aria-controls="ko-p2">Claude Code</button>
+        <button type="button" role="tab" id="ko-t3" aria-controls="ko-p3">저장소 URL로 추가</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ko-p1" aria-labelledby="ko-t1">
+        <h3 class="tabpanel-h">Claude (웹·데스크톱·모바일)</h3>
+        <ol class="steps">
+          <li><strong>커넥터 연결.</strong> <b>Customize &gt; Connectors</b>에서 <b>+ Add</b> → <b>Add custom connector</b>를 누르고, 이름(예: <code>FELPRA</code>)과 URL <code>https://api.felpra.ai/mcp</code>를 입력합니다. 무료 티어는 로그인이 필요 없습니다.</li>
+          <li><strong>스킬 추가.</strong> <a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>ZIP을 내려받은</a> 뒤 <b>Customize &gt; Skills</b>에서 <b>+</b> → <b>Create skill</b> → <b>Upload a skill</b>을 누르고 파일을 고릅니다.</li>
+          <li><strong>스킬을 켜고</strong> “오늘 장 어때?”라고 물어보세요.</li>
+        </ol>
+        <p class="hint">메뉴 이름은 영어 화면 기준이며 제품 업데이트로 바뀔 수 있습니다. 지금 단계와, 스킬에 필요한 플랜·설정(코드 실행 등)은 Anthropic 도움말을 보세요: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude ↗</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors using remote MCP ↗</a></p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ko-p2" aria-labelledby="ko-t2">
+        <h3 class="tabpanel-h">Claude Code</h3>
+        <div class="cmd-wrap"><pre class="cmd" id="ko-cmd-cc">claude plugin marketplace add felpra-ai/felpra-skills
+claude plugin install felpra@felpra</pre><button class="copy" type="button" data-copy="ko-cmd-cc" data-done="복사됨">복사</button></div>
+        <p>커넥터와 스킬이 함께 설치됩니다. Claude Code 2.1.292 이상에서는 한 줄로도 됩니다:</p>
+        <div class="cmd-wrap"><pre class="cmd" id="ko-cmd-one">claude plugin install felpra --marketplace felpra-ai/felpra-skills</pre><button class="copy" type="button" data-copy="ko-cmd-one" data-done="복사됨">복사</button></div>
+        <p class="hint">나중에 업데이트할 때는 <code>claude plugin update felpra@felpra</code>. 더 보기: <a href="https://code.claude.com/docs/en/discover-plugins" target="_blank" rel="noopener">Install and manage plugins ↗</a></p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="ko-p3" aria-labelledby="ko-t3">
+        <h3 class="tabpanel-h">저장소 URL로 추가 (claude.ai)</h3>
+        <p><b>Customize &gt; Plugins</b>에서 <b>Add</b> &gt; <b>Add marketplace</b>를 고르고 아래 주소를 입력합니다:</p>
+        <div class="cmd-wrap"><pre class="cmd" id="ko-cmd-repo">https://github.com/felpra-ai/felpra-skills</pre><button class="copy" type="button" data-copy="ko-cmd-repo" data-done="복사됨">복사</button></div>
+        <p>그다음 그 마켓플레이스에서 <b>felpra</b>를 설치하면 커넥터와 스킬이 함께 들어옵니다.</p>
+        <p class="hint">Anthropic 도움말: <a href="https://claude.com/docs/plugins" target="_blank" rel="noopener">Plugins ↗</a></p>
+      </div>
+    </div>
+    <p><strong>그 외 클라이언트.</strong> 스킬은 공개 규격인 <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills ↗</a> 형식(<code>SKILL.md</code>가 든 폴더)이라, 이 규격을 지원하는 클라이언트는 폴더를 그대로 쓸 수 있습니다. MCP만 지원하는 클라이언트는 <code>https://api.felpra.ai/mcp</code> 커넥터만 연결하면 됩니다.</p>
+  </section>
+
+  <section id="ko-ask">
+    <h2><span class="num">02</span>이렇게 물어보세요</h2>
+    <div class="ask-list">
+      <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">오늘 세 시장 개요</span><span class="ask-c">get_daily_brief · 1회</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">종목 하나</span><span class="ask-c">get_symbol_context · 1회</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 잘 맞아?”</span><span class="ask-w">기록을 얼마나 믿을 수 있는지</span><span class="ask-c">get_prediction_accuracy → get_ledger_integrity · 2~3회</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">한 판단의 근거</span><span class="ask-c">get_symbol_context → explain_decision · 2~3회</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">섹터·테마 순환</span><span class="ask-c">get_group_context → get_market_context · 2회</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">금리·달러·VIX 등 거시 요인</span><span class="ask-c">get_macro_context → get_market_context · 1~2회</span></div>
+    </div>
+  </section>
+
+  <section id="ko-does">
+    <h2><span class="num">03</span>스킬이 하는 일</h2>
+    <ul>
+      <li>질문에 필요한 만큼만 FELPRA를 호출합니다.</li>
+      <li>적중률은 기준선·표본 수와 함께만 인용합니다.</li>
+      <li>숫자의 시각은 물어본 시각이 아니라 데이터 기준으로 적습니다.</li>
+      <li>빈 결과는 빈 결과로 전하고, 다른 것으로 채우지 않습니다.</li>
+      <li>답 끝에 면책 문장을 한 줄 붙입니다.</li>
+    </ul>
+    <p class="hint">FELPRA의 현재 성적은 약점까지 <code>get_system_card</code> 툴이 실시간으로 보여 줍니다. 이 페이지에는 적지 않습니다.</p>
+  </section>
+
+  <section id="ko-files">
+    <h2><span class="num">04</span>검증</h2>
+    <dl class="fields">
+      <div class="field"><dt>버전</dt><dd><span data-skill="version">1.0.0</span> · 갱신 <span data-skill="updated">2026-11-30</span></dd></div>
+      <div class="field"><dt>파일</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a>(최신) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.0.0.zip" download>felpra-trading-intelligence-1.0.0.zip</a>(이 버전 — 주소가 바뀌지 않습니다)</dd></div>
+      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">ae6e47b578076e56b5a03cdc8d5e4a41a3d17c06add623f8b86f238ffb47cf3a</code><br>전체 파일: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. 내려받은 파일은 <code>sha256sum</code>(Linux), <code>shasum -a 256</code>(macOS), <code>certutil -hashfile &lt;파일&gt; SHA256</code>(Windows)으로 확인합니다.</dd></div>
+      <div class="field"><dt>먼저 읽기</dt><dd><a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a> 원문(텍스트)</dd></div>
+      <div class="field"><dt>소스</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · 태그 <code data-skill="tag">felpra--v1.0.0</code>. 이 태그를 <code>tools/build_zip.sh</code>로 빌드하면 같은 SHA-256이 나옵니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="ko-disclaimer">
+    <h2><span class="num">05</span>면책</h2>
+    <p>FELPRA는 개인이 운영하는 공개 베타 서비스이며 SLA가 없습니다. 시장 맥락과 자체 시그널의 과거 적중률을 제공할 뿐, 어떤 금융상품의 매수·매도도 권유하지 않으며 주문을 낼 수 없습니다. 포지션·거래·손익은 페이퍼 트레이딩(실제 돈이 아닌 모의 체결, 수수료·세금 미반영)입니다. 과거 적중률과 성과는 미래 결과를 보장하지 않으며, 투자 판단과 그 결과는 이용자에게 책임이 있습니다. 스킬을 쓰는 동안 질문 속 종목·시장·키워드는 툴 호출로 api.felpra.ai에 전달됩니다. <a href="https://felpra.ai/privacy" data-xlang>개인정보처리방침</a>과 <a href="https://felpra.ai/terms" data-xlang>이용약관</a>을 확인하세요.</p>
+  </section>
+  </div>
+</article>
+
+</div>
+</main>
+
+<!-- oqz:chrome-footer v1 — identical on every felpra.ai / api.felpra.ai page -->
+<footer class="oqz-footer">
+  <div class="oqz-footer-grid">
+    <div>
+      <p class="oqz-footer-h"><span data-l="en">Product</span><span data-l="ko">제품</span></p>
+      <ul>
+        <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
+        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="oqz-footer-h"><span data-l="en">Evidence</span><span data-l="ko">근거</span></p>
+      <ul>
+        <li><a href="https://blog.felpra.ai/en/track-record/all-time/" data-blog-path="track-record/all-time/"><span data-l="en">All-time record</span><span data-l="ko">전체 기간 성적</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/"><span data-l="en">Methodology</span><span data-l="ko">방법론</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/corrections/" data-blog-path="corrections/"><span data-l="en">Corrections</span><span data-l="ko">정정 기록</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/anchors/" data-blog-path="anchors/"><span data-l="en">Ledger anchors</span><span data-l="ko">원장 앵커</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="oqz-footer-h"><span data-l="en">Read &amp; watch</span><span data-l="ko">읽기·보기</span></p>
+      <ul>
+        <li><a href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a></li>
+        <li><a href="https://blog.felpra.ai/en/rss.xml" data-blog-path="rss.xml">RSS</a></li>
+        <li><a href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener"><span data-l="en">YouTube live ↗</span><span data-l="ko">유튜브 라이브 ↗</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="oqz-footer-h"><span data-l="en">Developers &amp; legal</span><span data-l="ko">개발자·약관</span></p>
+      <ul>
+        <li><a href="https://github.com/felpra-ai/felpra-trading-mcp" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://pypi.org/project/felpra-trading-mcp/" target="_blank" rel="noopener">PyPI ↗</a></li>
+        <li><a href="https://felpra.ai/privacy" data-xlang><span data-l="en">Privacy</span><span data-l="ko">개인정보처리방침</span></a></li>
+        <li><a href="https://felpra.ai/terms" data-xlang><span data-l="en">Terms</span><span data-l="ko">이용약관</span></a></li>
+        <li><a href="mailto:contact@felpra.ai"><span data-l="en">Contact</span><span data-l="ko">문의</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="oqz-footer-disc"><span data-l="en">Public beta · Computed from live market prices and recalculated every 5–15 minutes. Not investment advice or a recommendation to buy or sell. Past hit rates and results do not guarantee future outcomes.</span><span data-l="ko">공개 베타 · 실시간 시세로 5~15분마다 다시 계산합니다. 투자 자문이 아니며 매수·매도를 권유하지 않습니다. 과거 적중률과 성과는 미래 결과를 보장하지 않습니다.</span></p>
+  <p class="oqz-footer-copy">&copy; 2026 FELPRA. All rights reserved.</p>
+</footer>
+<!-- /oqz:chrome-footer -->
+<!--/email_off-->
+
+<script>
+/* oqz:chrome-js v1 — shared header/footer behaviour, identical on every page. No backslashes. */
+(function () {
+  var doc = document, root = doc.documentElement;
+  var header = doc.getElementById('oqzHeader');
+  if (!header) return;
+  var btn = header.querySelector('.oqz-menu-btn');
+  var BLOG = 'https://blog.felpra.ai/';
+  var onHome = !!doc.getElementById('hero');
+
+  function setOpen(open) {
+    header.classList.toggle('open', open);
+    if (open) setHidden(false);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!header.classList.contains('open')); });
+  doc.addEventListener('click', function (e) { if (!header.contains(e.target)) setOpen(false); });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860) { setOpen(false); setHidden(false); } });
+  header.addEventListener('focusin', function () { setHidden(false); });
+  header.querySelector('.oqz-menu').addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) setOpen(false);
+  });
+
+  function lang() { return root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en'; }
+
+  // Links to other FELPRA pages carry the language (?lang=); blog links follow its /en/ mirror.
+  function syncLinks() {
+    var l = lang(), i, a, base, cut, path, hash;
+    var xs = doc.querySelectorAll('a[data-xlang]');
+    for (i = 0; i < xs.length; i++) {
+      a = xs[i];
+      if (!a.getAttribute('data-href')) a.setAttribute('data-href', a.getAttribute('href'));
+      base = a.getAttribute('data-href');
+      cut = base.indexOf('#');
+      path = cut < 0 ? base : base.slice(0, cut);
+      hash = cut < 0 ? '' : base.slice(cut);
+      a.setAttribute('href', path + (path.indexOf('?') < 0 ? '?' : '&') + 'lang=' + l + hash);
+    }
+    var bs = doc.querySelectorAll('a[data-blog-path]');
+    for (i = 0; i < bs.length; i++) {
+      a = bs[i];
+      a.setAttribute('href', BLOG + (l === 'en' && !a.hasAttribute('data-blog-single') ? 'en/' : '') + a.getAttribute('data-blog-path'));
+    }
+    var en = doc.getElementById('langEn'), ko = doc.getElementById('langKo');
+    if (en) { en.classList.toggle('active', l === 'en'); en.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false'); }
+    if (ko) { ko.classList.toggle('active', l === 'ko'); ko.setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false'); }
+  }
+  syncLinks();
+  if (window.MutationObserver) new MutationObserver(syncLinks).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+
+  // Home page: section links scroll in place (no reload, no new tab).
+  var anchors = doc.querySelectorAll('a[data-anchor]');
+  for (var k = 0; k < anchors.length; k++) {
+    anchors[k].addEventListener('click', function (e) {
+      if (!onHome) return;
+      var id = this.getAttribute('data-anchor'), el = doc.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      setOpen(false);
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (id === 'hero') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id === 'hero' ? location.pathname + location.search : '#' + id); } catch (err) {}
+    });
+  }
+
+  // Current page / current section.
+  function norm(p) { return (p || '/').replace(/[.]html$/, '').replace(/[/]+$/, '') || '/'; }
+  var here = norm(location.pathname);
+  var all = doc.querySelectorAll('.oqz-header a, .oqz-footer a');
+  for (var m = 0; m < all.length; m++) {
+    var link = all[m];
+    if (link.hasAttribute('data-anchor') || link.target === '_blank') continue;
+    try {
+      var u = new URL(link.getAttribute('data-href') || link.href, location.href);
+      var sameSite = /(^|[.])felpra[.]ai$/.test(u.hostname) || u.hostname === location.hostname;
+      if (sameSite && u.hostname.indexOf('blog.') !== 0 && norm(u.pathname) === here && here !== '/') link.setAttribute('aria-current', 'page');
+    } catch (err) {}
+  }
+  if (onHome && 'IntersectionObserver' in window) {
+    var navLinks = header.querySelectorAll('.oqz-menu a[data-anchor]');
+    var mark = function (id) {
+      for (var n = 0; n < navLinks.length; n++) {
+        if (navLinks[n].getAttribute('data-anchor') === id) navLinks[n].setAttribute('aria-current', 'location');
+        else navLinks[n].removeAttribute('aria-current');
+      }
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      for (var q = 0; q < entries.length; q++) if (entries[q].isIntersecting) mark(entries[q].target.id);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['hero', 'team', 'chat', 'flow', 'verify', 'connect', 'status', 'content'].forEach(function (id) {
+      var el = doc.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  // Phone widths: scrolling down slides the header away, scrolling up brings it back. Near the top,
+  // with the menu open, or with focus inside the header it always stays. iOS bounce past the end is ignored.
+  // The scroll progress bar (top edge) hides and returns together with the header.
+  function setHidden(h) { header.classList.toggle('oqz-hidden', h); root.classList.toggle('oqz-nav-hidden', h); }
+  var lastY = 0;
+  function onScroll() {
+    var y = Math.min(window.pageYOffset || root.scrollTop, root.scrollHeight - window.innerHeight);
+    header.classList.toggle('scrolled', y > 12);
+    if (y < 120 || window.innerWidth > 860 || header.classList.contains('open') || header.contains(doc.activeElement)) {
+      setHidden(false); lastY = y; return;
+    }
+    if (Math.abs(y - lastY) < 8) return;
+    setHidden(y > lastY);
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script>
+var BLOG_BASE = 'https://blog.felpra.ai/';
+var TITLES = { en: 'FELPRA skill for Claude — FELPRA', ko: 'Claude용 FELPRA 스킬 — FELPRA' };
+
+function setLang(lang) {
+  var root = document.documentElement;
+  root.setAttribute('data-lang', lang);
+  root.lang = lang;
+  try { localStorage.setItem('oqz-lang', lang); } catch (e) {}
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langKo').classList.toggle('active', lang === 'ko');
+  document.title = TITLES[lang];
+  // Blog links follow the site language (EN → blog /en/ mirror) — same rule as the home page.
+  var links = document.querySelectorAll('a[data-blog-path]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].href = BLOG_BASE + (lang === 'en' ? 'en/' : '') + links[i].getAttribute('data-blog-path');
+  }
+}
+setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
+
+// Install tabs. Without JavaScript every panel shows, each under its own heading.
+(function () {
+  var boxes = document.querySelectorAll('[data-tabs]');
+  for (var b = 0; b < boxes.length; b++) setup(boxes[b]);
+  function setup(box) {
+    var tabs = box.querySelectorAll('[role="tab"]');
+    function select(i, focus) {
+      for (var t = 0; t < tabs.length; t++) {
+        var on = t === i, panel = document.getElementById(tabs[t].getAttribute('aria-controls'));
+        tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
+        tabs[t].tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      }
+      if (focus) tabs[i].focus();
+    }
+    for (var t = 0; t < tabs.length; t++) {
+      (function (i) {
+        tabs[i].addEventListener('click', function () { select(i, false); });
+        tabs[i].addEventListener('keydown', function (e) {
+          var n = tabs.length, j = -1;
+          if (e.key === 'ArrowRight') j = (i + 1) % n;
+          else if (e.key === 'ArrowLeft') j = (i + n - 1) % n;
+          else if (e.key === 'Home') j = 0;
+          else if (e.key === 'End') j = n - 1;
+          if (j >= 0) { e.preventDefault(); select(j, true); }
+        });
+      })(t);
+    }
+    box.classList.add('tabs-ready');
+    select(0, false);
+  }
+})();
+
+// Copy buttons next to each command.
+(function () {
+  var buttons = document.querySelectorAll('button[data-copy]');
+  for (var b = 0; b < buttons.length; b++) {
+    buttons[b].addEventListener('click', function () {
+      var btn = this, el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var label = btn.textContent;
+      function done() {
+        btn.textContent = btn.getAttribute('data-done') || label;
+        setTimeout(function () { btn.textContent = label; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.textContent).then(done, function () {});
+      } else {
+        var range = document.createRange(), sel = window.getSelection();
+        range.selectNodeContents(el);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+  }
+})();
+
+function onScroll() {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressFill').style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+}
+window.addEventListener('scroll', onScroll);
+onScroll();
+</script>
+</body>
+</html>

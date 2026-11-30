@@ -1,0 +1,182 @@
+---
+# Jekyll writes the body below unchanged at /skill/SKILL.md (a .md file would become HTML).
+# The body is a byte copy of skills/felpra-trading-intelligence/SKILL.md from
+# github.com/felpra-ai/felpra-skills; tools/stage_site.py writes this file.
+permalink: /skill/SKILL.md
+layout: null
+---
+---
+name: felpra-trading-intelligence
+description: Market context and self-measured track record from FELPRA Trading Intelligence, a remote MCP server covering crypto, Korean stocks, US stocks and eight macro categories. Use this skill whenever FELPRA tools are connected and the user asks how a market, sector, coin or ticker is doing ("how's the market today", "오늘 장 어때", "비트코인 어때", "삼성전자 시그널", "why is X bullish", "which sectors are rotating", "is macro risk-on"), asks about rates, the dollar, VIX, credit or liquidity, or asks how far the forecasts can be trusted ("예측 잘 맞아?", "is the track record real or edited"). Also use it before quoting any FELPRA number, even in a casual follow-up - it explains how to read regime, bias, skill_status and hit rates against their baselines, how many calls a question deserves, and what FELPRA does not provide (no absolute prices, no buy/sell advice, no order placement).
+license: MIT
+metadata:
+  author: FELPRA
+  version: "1.0.0"
+---
+
+# FELPRA Trading Intelligence
+
+FELPRA is a remote MCP server that computes market regime, signal bias and lead-lag context from live
+prices, writes each forecast to a hash-chained ledger before the outcome is known, and reports how its
+own past calls scored against honest baselines. What it offers is measurement, not a claim of edge —
+this skill exists so that you pass that measurement on without inflating it.
+
+Public beta run by an individual: no SLA, paper trading only, `is_investment_advice: false`.
+Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/connect.md`.
+
+## Before the first call
+
+- The tools appear under whatever name the user gave the connector (`…get_daily_brief`,
+  `…get_symbol_context`, 21 in all). Match on the tool name, not the prefix.
+- If no FELPRA tool is available, say the connector is not connected and offer the steps in
+  `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
+  the web or from this skill.
+- Figures inside the reference files are dated examples that show shape and magnitude. Several were
+  out of date within hours of being written. Quote only what a live response returned in this
+  conversation.
+
+## Ground rules, and why they exist
+
+1. **No absolute prices.** FELPRA serves none — no OHLCV, quote, entry or exit price (source-data
+   licences; see `self.change_basis_note`). The only price-derived numbers are `change_pct` and
+   `profit_loss_pct` on paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still
+   answer the question: with a web or quote tool, look the price up separately and label it "not from
+   FELPRA" with its source and time; without one, name a quote source. Never back a price out of a
+   percent change.
+2. **Context, not a call.** FELPRA has no account access and cannot place orders, and nothing it
+   measures has yet shown predictive skill, so a bias is a description. Do not turn regime, bias or a
+   score into "buy", "sell", "long", "short", "entry", "target" or "now is the time". Asked whether to
+   trade something, hand over regime, bias, the measured hit rate with its baseline, and the disclaimer.
+3. **A score ranks; it does not predict.** `signal_score` (about −1..1; above +0.1 is logged as an UP
+   call, below −0.1 as DOWN) is served only inside `detail` because no score cell has proven an edge.
+   Raw `confidence` is a heuristic too. Call neither "probability" or "confidence that it goes up",
+   and do not rank symbols by score yourself.
+4. **A hit rate travels with its baseline.** Regimes are sticky, so always guessing the common
+   outcome already scores high; a bare "65% accurate" can be worse than that. Any hit rate you repeat
+   carries baseline, sample size and status — "hit {x} vs majority baseline {y}, n={n}, `no_skill`".
+   If you cannot give the baseline, drop the number. Cell counts come in two grains: the system card
+   counts (market, interval) cells, `meta.skill_cells` in the brief counts (market, interval, regime)
+   cells — say which one "0 of N" refers to.
+5. **Stamp numbers with the data time.** Use `meta.data_as_of`, a headline's `as_of`, or the
+   section's own `as_of`, plus `meta.basis`. `meta.computed_at` is often just when the response was
+   assembled (`computed_at_basis: response_assembled`). One stamp per block of numbers that share it
+   is enough. A closed market (`market_data: last_session_close`) is "as of the {date} session", not
+   "now"; `bar_state: forming` means the bar is still open and the reading is provisional.
+6. **Empty is an answer.** Empty rankings, `[]` sections and `gaps[]` are the system declining to
+   assert. Report the gap; do not fill it with your own ranking or another model's view, and never
+   present outside data as FELPRA's.
+7. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
+   Paper-trading figures are simulated fills without fees or taxes — say so when you quote them.
+
+## Pick the smallest chain
+
+The first call answers *what*. A further call is justified only by *why* or *how reliable* — extra
+calls re-serve the same cache, spend a quota shared per IP, and dilute the answer.
+
+| Question | Chain | Calls |
+|---|---|---|
+| "How's the market?" / "오늘 장 어때" | `get_daily_brief` | 1 |
+| "What about X?" / "X 시그널" | `get_symbol_context` | 1 |
+| "Should I buy X?" / "Will X go up?" | `get_symbol_context`, then rule 2 | 1 |
+| "What's X trading at?" | none from FELPRA — rule 1 (separate quote lookup if you have a tool) | 0 |
+| "Place an order" | none — FELPRA cannot; say so and stop | 0 |
+| "Why does X read bullish / bearish?" | `get_symbol_context` → `explain_decision(include=["roles"])` | 2–3 |
+| "Which sectors are rotating?" | `get_group_context` → `get_market_context` | 2 |
+| "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context` | 1–2 |
+| "What does this news mean?" | `get_news_context` | 1–2 |
+| "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ 3–4 `get_resolved_predictions` pages to recompute one day, when proof is asked for and you can run code) | 2–3 (+3–4) |
+| "How did the paper book do? Where did it lose?" | `get_performance_metrics` → `get_trade_history` | 2 |
+
+Recipes with reading order and answer skeletons: `references/workflows.md`.
+
+**`get_system_card`** is not part of a chain. Call it once per conversation when the question is
+about reliability or freshness, before a multi-call answer if you hold no card, or when a response
+looks degraded. A quick brief or single-symbol answer does not need it: both responses already carry
+skill status, session state and gaps. Read `freshness.degraded_components`, `track_record` cells
+(worst first, none hidden) and `corrections[]`.
+
+Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–300 s), and the engine
+recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
+cannot contain anything new. Limits and degradation: `references/x402-and-limits.md`.
+
+## Four things called "regime"
+
+They measure different things and routinely disagree for the same symbol. Name which one you mean.
+
+| Field | Where | What it is |
+|---|---|---|
+| `macro_regime.regime` / `global_macro_regime` | brief, context tools | engine-wide `risk_on` / `neutral` / `risk_off`; `regime_score` 0.5–1 is strength of label agreement, not a probability |
+| `structure_regime` / `market_regime` | market, symbol context | one market's structure stage, built from its groups' regime stages — not a price return |
+| `regime_label` | symbol signal | 7-stage relative position of a composite indicator within its own recent bars — "regime stage", not "trend" |
+| `hierarchy.engine_regime` | `explain_decision` roles | the engine's bull / bear / neutral label for the regime role — not a bias |
+
+Macro labels describe the instrument's own direction; `risk_implication` is the engine's mapping to
+risk assets. `upstream` macro links on a market are tuned priors (`evidence.kind: hypothesis`), not
+findings.
+
+## Check the other side before you answer
+
+A one-sided read is the most common way this data misleads. The counter-evidence ships in the same
+response:
+
+- `conflicts[]` on a signal — e.g. positive bias next to a bearish regime stage. State both; the note
+  usually says they measure different things and that this is not a reversal signal.
+- `gaps[]` — what is untracked, stale or withheld. "No link stored" is not "no relationship".
+- `skill_status` and `reliability.verdict` — if the cell is `no_skill` or `below_baseline`, that
+  sentence comes before any hit-rate figure, not after.
+- Timeframe disagreement (`self.signal.*`, or `included.roles`) — short interval positive while a
+  longer one is negative is worth saying plainly.
+- `explain_decision().overall_assessment.evidence_basis.historical_class` — if the pooled history is
+  `weak`, say weak, and say it is pooled across symbols.
+- Per-market splits — a blended paper win rate can hide one market losing while two win.
+
+## Shape of the answer
+
+- Reply in the user's language. Server prose (`ai_summary`, `narrative`, `rationale`) arrives in
+  Korean or English depending on the tool: restate it, do not paste it. Keep enum labels but gloss
+  them — "`sideways_bearish` (a relative-position stage, not a trend call)".
+- Lead with the state in one or two sentences. Then one sentence of measurement: hit rate vs
+  baseline, n, status. Then only the caveats that apply here (conflict, gap, closed market,
+  correction). Then the disclaimer.
+- A quick question deserves four to six sentences. Say the reliability point once, not after every
+  number, and keep field names out unless the user is building against the API.
+- `_next_actions` and `_followup_questions_for_user` are hints. Offer at most one follow-up; do not
+  run the suggested call unasked.
+
+## Vocabulary
+
+| Field | Values | Meaning |
+|---|---|---|
+| `bias` | `positive` / `neutral` / `negative` | sign of the score by the ±0.1 rule — never "buy"/"sell" |
+| `skill_status` | `skill_proven` / `no_skill` / `insufficient_sample` | cell beat the majority baseline beyond its CI, or not |
+| `reliability.verdict` | `skill` / `near_baseline` / `below_baseline` / `insufficient` | same-score-bucket 24 h outcome vs baseline |
+| `resolution.status` | `resolved` / `ambiguous` / `not_covered` | entity lookup; on `ambiguous` re-call once with a candidate or ask — never guess |
+| `meta.market_data` | `real_time` / `last_session_close` / `null` | price-layer state; `last_session_close` = market shut |
+| `meta.basis` | `intraday` / `last_session` / `delayed` / `always_open` / `per_market` / `not_applicable` / `intraday_unverified` | time basis of the number you quote |
+| `intervals[*].quality.status` | `ok` / `withheld` / `degenerate` / `non_monotone` | calibration cell usability |
+| `freshness.components.*` | `ok` `on_time` `pending` `market_closed` (healthy) / `stale` `late` `empty` `unknown` (degraded) | pipeline health |
+
+## Errors and recovery
+
+- **`account_required` (HTTP 401)** — only `get_account_status` without a connected account. Not a
+  data failure; skip that tool unless the user asks about their own plan or quota.
+- **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
+  hold with its time stamp, never loop.
+- **`truncated` / `payload_budget`** — the response hit a size budget. Narrow the query (`symbol`,
+  `interval`, smaller `limit`); raising `limit` pays again for the same trim.
+- **Empty result with a `note`** — a coverage gap, not an outage. Report "not tracked".
+- **Degraded pipeline** — quote the figures with their `data_age_seconds` and say freshness is
+  degraded; never substitute older or outside numbers silently.
+
+## References
+
+| File | Read it for |
+|---|---|
+| `references/workflows.md` | reading order and answer skeleton per question type |
+| `references/tools-catalog.md` | all 21 tools: parameters, defaults, returned fields, plan notes |
+| `references/calibration-and-integrity.md` | audits, calibration questions, hash-chain verification, or a figure that looks inconsistent — a quick brief or single-symbol answer does not need it |
+| `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
+| `references/connect.md` | connecting a client, or calling the endpoint without MCP |
+
+Written against server `2.0.0` (21 tools), 2026-11-29. If the live tool list or a response disagrees
+with these files, the live server is right — follow it and say what differed.
