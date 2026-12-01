@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # FELPRA Trading Intelligence
@@ -104,6 +104,12 @@ Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 
 recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
 cannot contain anything new. Limits and degradation: `references/x402-and-limits.md`.
 
+For a quick question, pass `view: "compact"` to `get_daily_brief` and the five context tools. It keeps
+the summaries, `headline`, `meta`, `self` with its `conflicts`, `gaps` and skill status, at most three
+links per section, and leaves out methodology text (`response_view.omitted` lists what). Read
+`headline`, `meta`, any `conflicts[]` on the signals and `gaps` first. Use `view: "full"`, the
+default, when the user asks how something is measured or wants every link.
+
 ## Four things called "regime"
 
 They measure different things and routinely disagree for the same symbol. Name which one you mean.
@@ -134,6 +140,10 @@ response:
 - `explain_decision().overall_assessment.evidence_basis.historical_class` — if the pooled history is
   `weak`, say weak, and say it is pooled across symbols.
 - Per-market splits — a blended paper win rate can hide one market losing while two win.
+- Paper win rate next to skill cells — the win rate is the share of simulated trades that closed with
+  a gain (fees not included), so it runs high in sessions when the whole market rose; a skill cell
+  asks whether 24 h direction calls beat the majority-class baseline. When both appear, say in one
+  line that they answer different questions.
 
 ## Shape of the answer
 
@@ -170,7 +180,8 @@ response:
 - **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
   hold with its time stamp, never loop.
 - **`truncated` / `payload_budget`** — the response hit a size budget. Narrow the query (`symbol`,
-  `interval`, smaller `limit`); raising `limit` pays again for the same trim.
+  `interval`, smaller `limit`, or `view: "compact"` on the brief and context tools); raising `limit`
+  pays again for the same trim.
 - **Empty result with a `note`** — a coverage gap, not an outage. Report "not tracked".
 - **Degraded pipeline** — quote the figures with their `data_age_seconds` and say freshness is
   degraded; never substitute older or outside numbers silently.
@@ -185,6 +196,6 @@ response:
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (21 tools) as updated on 2026-11-30 (`resolved_day`, `format`,
-`bias_filter`). If the live tool list or a response disagrees with these files, the live server is
-right — follow it and say what differed.
+Written against server `2.0.0` (21 tools) as updated on 2026-12-01 (`view` on the brief and
+context tools; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a
+response disagrees with these files, the live server is right — follow it and say what differed.
