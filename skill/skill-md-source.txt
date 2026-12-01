@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # FELPRA Trading Intelligence
@@ -60,17 +60,26 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
    `corrections[]` texts: give the direction of the change, not the bare number. Cell counts come in
    two grains, and each response names its own in `cell_grain`: the system card counts (market,
    interval) cells, `meta.skill_cells` in the brief counts (market, interval, regime) cells — say
-   which one "0 of N" refers to.
-5. **Stamp numbers with the data time.** Use `meta.data_as_of` (`meta.data_as_of_by_market` on a
+   which one "0 of N" refers to. A cell with `anti: true` is worse than its baseline beyond the
+   bound — say "below baseline", not just `no_skill`. These cells are descriptive; the one test fixed
+   before results is `track_record.signal_skill_prereg`: quote its `status` and `valid_days` per
+   market, and never compute or guess a skill figure between its checkpoints.
+5. **Track-record windows are fixed in advance; quote `all_time` first.** Where a response carries
+   windows (`full_data.windows`, `track_record.windows_summary`), they come in one order —
+   `all_time`, calendar years, `trailing_90d`, `trailing_30d` — never chosen or sorted by result.
+   Give `all_time` first and a recent window beside it, each with its dates and `n`, and name any
+   method change its `epochs_inside` lists. A window marked `insufficient_sample` or
+   `not_yet_available` is reported as such, not swapped for a better-looking one.
+6. **Stamp numbers with the data time.** Use `meta.data_as_of` (`meta.data_as_of_by_market` on a
    multi-market brief), a headline's `as_of`, or the section's own `as_of`, plus `meta.basis`.
    `meta.computed_at` is often just when the response was assembled
    (`computed_at_basis: response_assembled`). One stamp per block of numbers that share it is
    enough. A closed market (`market_data: last_session_close`) is "as of the {date} session", not
    "now"; `bar_state: forming` means the bar is still open and the reading is provisional.
-6. **Empty is an answer.** Empty rankings, `[]` sections and `gaps[]` are the system declining to
+7. **Empty is an answer.** Empty rankings, `[]` sections and `gaps[]` are the system declining to
    assert. Report the gap; do not fill it with your own ranking or another model's view, and never
    present outside data as FELPRA's.
-7. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
+8. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
    Paper-trading figures are simulated fills without fees or taxes — say so when you quote them.
 
 ## Pick the smallest chain
@@ -98,7 +107,7 @@ Recipes with reading order and answer skeletons: `references/workflows.md`.
 about reliability or freshness, before a multi-call answer if you hold no card, or when a response
 looks degraded. A quick brief or single-symbol answer does not need it: both responses already carry
 skill status, session state and gaps. Read `freshness.degraded_components`, `track_record` cells
-(worst first, none hidden) and `corrections[]`.
+(worst first, none hidden), `track_record.windows_summary` and `corrections[]`.
 
 Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 s), and the engine
 recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
@@ -166,6 +175,8 @@ response:
 |---|---|---|
 | `bias` | `positive` / `neutral` / `negative` | sign of the score by the ±0.1 rule — never "buy"/"sell" |
 | `skill_status` | `skill_proven` / `no_skill` / `insufficient_sample` | cell beat the majority baseline beyond its CI, or not |
+| `edge_ci_low` / `edge_ci_high`, `anti` | bounds / `true` / `false` / `null` | one-sided 95% bounds of `edge`; `anti` = upper bound below 0 (worse than baseline); `null` on snapshots before 2026-12-02 |
+| `signal_skill_prereg.cells[*].status` | `not_started` / `monitoring` / `proven` / `not_detected` / `anti` | pre-registered test; statistics only at the 60- and 120-valid-day checkpoints |
 | `reliability.verdict` | `skill` / `near_baseline` / `below_baseline` / `insufficient` | same-score-bucket 24 h outcome vs baseline |
 | `resolution.status` | `resolved` / `ambiguous` / `not_covered` | entity lookup; on `ambiguous` re-call once with a candidate or ask — never guess |
 | `meta.market_data` | `real_time` / `last_session_close` / `null` | price-layer state; `last_session_close` = market shut |
@@ -191,11 +202,12 @@ response:
 | File | Read it for |
 |---|---|
 | `references/workflows.md` | reading order and answer skeleton per question type |
-| `references/tools-catalog.md` | all 21 tools: parameters, defaults, returned fields, plan notes |
+| `references/tools-catalog.md` | all 22 tools: parameters, defaults, returned fields, plan notes |
 | `references/calibration-and-integrity.md` | audits, calibration questions, hash-chain verification, or a figure that looks inconsistent — a quick brief or single-symbol answer does not need it |
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (21 tools) as updated on 2026-12-01 (`view` on the brief and
-context tools; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a
-response disagrees with these files, the live server is right — follow it and say what differed.
+Written against server `2.0.0` (22 tools) as updated on 2026-12-01 (track-record windows,
+`get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`, `view` on the brief and
+context tools; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a response disagrees
+with these files, the live server is right — follow it and say what differed.
