@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # FELPRA Trading Intelligence
@@ -27,7 +27,7 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 ## Before the first call
 
 - The tools appear under whatever name the user gave the connector (`…get_daily_brief`,
-  `…get_symbol_context`, 21 in all). Match on the tool name, not the prefix.
+  `…get_symbol_context`, 22 in all). Match on the tool name, not the prefix.
 - If no FELPRA tool is available, say the connector is not connected and offer the steps in
   `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
   the web or from this skill.
