@@ -22,6 +22,7 @@ Allow: /
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /cdn-cgi/
 Allow: /
 
 Sitemap: https://felpra.ai/sitemap.xml
