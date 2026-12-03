@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # FELPRA Trading Intelligence
@@ -51,8 +51,10 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
    even phrased as general advice.
 3. **A score ranks; it does not predict.** `signal_score` (about −1..1; above +0.1 is logged as an UP
    call, below −0.1 as DOWN) is served only inside `detail` because no score cell has proven an edge.
-   Raw `confidence` is a heuristic too. Call neither "probability" or "confidence that it goes up",
-   and do not rank symbols by score yourself.
+   Raw `confidence` is an indicator-quality heuristic, and learned confidence (marked
+   `learned_data_sufficiency`) is data sufficiency — how many strategies matched — and sits near 1.0
+   on most rows. Call none of them "probability" or "confidence that it goes up", and do not rank
+   symbols by score yourself.
 4. **A hit rate travels with its baseline.** Regimes are sticky, so always guessing the common
    outcome already scores high; a bare "65% accurate" can be worse than that. Any hit rate you repeat
    carries baseline, sample size and status — "hit {x} vs majority baseline {y}, n={n}, `no_skill`".
@@ -207,7 +209,8 @@ response:
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (22 tools) as updated on 2026-12-01 (track-record windows,
-`get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`, `view` on the brief and
-context tools; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a response disagrees
+Written against server `2.0.0` (22 tools) as updated on 2026-12-03 (the signal judgment horizon,
+the two confidence definitions, frozen-input labels; 2026-12-01: track-record windows,
+`get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`, `view`; 2026-11-30:
+`resolved_day`, `format`, `bias_filter`). If the live tool list or a response disagrees
 with these files, the live server is right — follow it and say what differed.
