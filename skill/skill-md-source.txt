@@ -11,7 +11,7 @@ description: Market context and self-measured track record from FELPRA Trading I
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # FELPRA Trading Intelligence
@@ -31,6 +31,15 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 - If no FELPRA tool is available, say the connector is not connected and offer the steps in
   `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
   the web or from this skill.
+- The first FELPRA call of a conversation is `get_system_card`. The server's instructions say
+  "Start here: call `get_system_card` first"; the tool's description says to call it
+  "first, before any other FELPRA tool, or when asked how reliable FELPRA is". Make that call once
+  and reuse the card rather than calling it per question: it is current for
+  `ai_summary_ttl_seconds` (900 s) after `ai_summary_generated_at`, and a re-call inside that span
+  returns the same card. After that span, call it again only when the user asks how reliable FELPRA
+  is (its coverage, data freshness or track record). From the card, read
+  `freshness.degraded_components`, `track_record` cells (worst first, none hidden),
+  `track_record.windows_summary` and `corrections[]`.
 - Figures inside the reference files are dated examples that show shape and magnitude. Several were
   out of date within hours of being written. Quote only what a live response returned in this
   conversation.
@@ -86,8 +95,10 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 
 ## Pick the smallest chain
 
-The first call answers *what*. A further call is justified only by *why* or *how reliable* — extra
-calls re-serve the same cache, spend a quota shared per IP, and dilute the answer.
+The first call of a chain answers *what*. A further call is justified only by *why* or *how
+reliable* — extra calls re-serve the same cache, spend a quota shared per IP, and dilute the answer.
+The counts below exclude the conversation's opening `get_system_card` call ("Before the first
+call"); a row of 0 calls needs no card.
 
 | Question | Chain | Calls |
 |---|---|---|
@@ -99,17 +110,13 @@ calls re-serve the same cache, spend a quota shared per IP, and dilute the answe
 | "Why does X read bullish / bearish?" | `get_symbol_context` → `explain_decision(include=["roles"])` | 2–3 |
 | "Which sectors are rotating?" | `get_group_context` → `get_market_context` | 2 |
 | "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context` | 1–2 |
+| "Why is the global backdrop risk-off?" | `fetch("resource:market://global/summary")` (W5) | 1 |
+| "Does copper lead X?" / "구리가 삼성전자에 영향 줘?" | `get_symbol_context` in the full view → `get_macro_context` with `instrument` only if asked what else copper leads (W5b) | 1 (+1) |
 | "What does this news mean?" | `get_news_context` | 1–2 |
 | "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ two `get_resolved_predictions` calls with `format: "canonical"` to recompute one day, three if that day passes 500 rows, when proof is asked for and you can run code) | 2–3 (+2–3) |
 | "How did the paper book do? Where did it lose?" | `get_performance_metrics` → `get_trade_history` | 2 |
 
 Recipes with reading order and answer skeletons: `references/workflows.md`.
-
-**`get_system_card`** is not part of a chain. Call it once per conversation when the question is
-about reliability or freshness, before a multi-call answer if you hold no card, or when a response
-looks degraded. A quick brief or single-symbol answer does not need it: both responses already carry
-skill status, session state and gaps. Read `freshness.degraded_components`, `track_record` cells
-(worst first, none hidden), `track_record.windows_summary` and `corrections[]`.
 
 Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 s), and the engine
 recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
@@ -119,7 +126,8 @@ For a quick question, pass `view: "compact"` to `get_daily_brief` and the five c
 the summaries, `headline`, `meta`, `self` with its `conflicts`, `gaps` and skill status, at most three
 links per section, and leaves out methodology text (`response_view.omitted` lists what). Read
 `headline`, `meta`, any `conflicts[]` on the signals and `gaps` first. Use `view: "full"`, the
-default, when the user asks how something is measured or wants every link.
+default, when the user asks how something is measured, wants every link, or asks about one
+particular link — compact keeps only the first three per section.
 
 ## Four things called "regime"
 
@@ -144,6 +152,10 @@ response:
 - `conflicts[]` on a signal — e.g. positive bias next to a bearish regime stage. State both; the note
   usually says they measure different things and that this is not a reversal signal.
 - `gaps[]` — what is untracked, stale or withheld. "No link stored" is not "no relationship".
+- Lead-lag links (`relation: leads` / `lags`) — a correlation of past returns at a lag, not a cause.
+  The same stored link reads `leads` from one side and `lags` from the other; quote it once.
+  `validation.scope` says what its forward test covered — for macro, ETF and group links, all such
+  links in that market together, not this one link.
 - `skill_status` and `reliability.verdict` — if the cell is `no_skill` or `below_baseline`, that
   sentence comes before any hit-rate figure, not after.
 - Timeframe disagreement (`self.signal.*`, or `included.roles`) — short interval positive while a
@@ -209,8 +221,9 @@ response:
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (22 tools) as updated on 2026-12-03 (the signal judgment horizon,
-the two confidence definitions, frozen-input labels; 2026-12-01: track-record windows,
-`get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`, `view`; 2026-11-30:
-`resolved_day`, `format`, `bias_filter`). If the live tool list or a response disagrees
-with these files, the live server is right — follow it and say what differed.
+Written against server `2.0.0` (22 tools) as updated on 2026-12-04 (`get_macro_context`
+`instrument`, the global summary's `overall_basis`, `validation.scope` in compact views; 2026-12-03:
+the signal judgment horizon, the two confidence definitions, frozen-input labels; 2026-12-01:
+track-record windows, `get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`,
+`view`; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a response
+disagrees with these files, the live server is right — follow it and say what differed.
