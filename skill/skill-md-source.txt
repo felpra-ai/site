@@ -7,11 +7,11 @@ layout: null
 ---
 ---
 name: felpra-trading-intelligence
-description: Market context and self-measured track record from FELPRA Trading Intelligence, a remote MCP server covering crypto, Korean stocks, US stocks and eight macro categories. Use this skill whenever FELPRA tools are connected and the user asks how a market, sector, coin or ticker is doing ("how's the market today", "오늘 장 어때", "비트코인 어때", "삼성전자 시그널", "why is X bullish", "which sectors are rotating", "is macro risk-on"), asks about rates, the dollar, VIX, credit or liquidity, or asks how far the forecasts can be trusted ("예측 잘 맞아?", "is the track record real or edited"). Also use it before quoting any FELPRA number, even in a casual follow-up - it explains how to read regime, bias, skill_status and hit rates against their baselines, how many calls a question deserves, and what FELPRA does not provide (no absolute prices, no buy/sell advice, no order placement).
+description: Market context and self-measured track record from FELPRA Trading Intelligence, a remote MCP server covering crypto, Korean stocks, US stocks and eight macro categories. Use this skill whenever FELPRA tools are connected and the user asks how a market, sector, coin or ticker is doing ("how's the market today", "오늘 장 어때", "비트코인 어때", "삼성전자 시그널", "why is X bullish", "which sectors are rotating", "is macro risk-on"), asks about rates, the dollar, VIX, credit or liquidity, asks if a headline ran or for its source, time or link (only titles FELPRA collected; no links or fact checks), or asks how far the forecasts can be trusted ("예측 잘 맞아?", "is the track record real or edited"). Also use it before quoting any FELPRA number, even in a casual follow-up - it explains how to read regime, bias, skill_status and hit rates against their baselines, how many calls a question deserves, and what FELPRA does not provide (no absolute prices, no buy/sell advice, no order placement).
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # FELPRA Trading Intelligence
@@ -51,7 +51,10 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
    `profit_loss_pct` on paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still
    answer the question: with a web or quote tool, look the price up separately and label it "not from
    FELPRA" with its source and time; without one, name a quote source. Never back a price out of a
-   percent change.
+   percent change. The same holds for a commodity or other macro instrument: FELPRA's macro figures
+   are regime stages, directions and correlations of past returns, not quotes, and no figure for a
+   related instrument (a tracked futures contract, an ETF, the category's regime) stands in for the
+   quote of the thing asked about — name it for what it is.
 2. **Context, not a call.** FELPRA has no account access and cannot place orders, and nothing it
    measures has yet shown predictive skill, so a bias is a description. Do not turn regime, bias or a
    score into "buy", "sell", "long", "short", "entry", "target" or "now is the time". Asked whether to
@@ -104,15 +107,17 @@ call"); a row of 0 calls needs no card.
 |---|---|---|
 | "How's the market?" / "오늘 장 어때" | `get_daily_brief` | 1 |
 | "What about X?" / "X 시그널" | `get_symbol_context` | 1 |
+| "Which ticker is X?" / "Does FELPRA cover X?" | `search` — tickers, company names, tools and resources; it does not look in news | 1 |
 | "Should I buy X?" / "Will X go up?" | `get_symbol_context`, then rule 2 | 1 |
-| "What's X trading at?" | none from FELPRA — rule 1 (separate quote lookup if you have a tool) | 0 |
+| "What's X trading at?" (a stock, coin or commodity) | none from FELPRA — rule 1 (separate quote lookup if you have a tool) | 0 |
 | "Place an order" | none — FELPRA cannot; say so and stop | 0 |
 | "Why does X read bullish / bearish?" | `get_symbol_context` → `explain_decision(include=["roles"])` | 2–3 |
 | "Which sectors are rotating?" | `get_group_context` → `get_market_context` | 2 |
-| "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context` | 1–2 |
+| "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context`, compact view | 1–2 |
 | "Why is the global backdrop risk-off?" | `fetch("resource:market://global/summary")` (W5) | 1 |
 | "Does copper lead X?" / "구리가 삼성전자에 영향 줘?" | `get_symbol_context` in the full view → `get_macro_context` with `instrument` only if asked what else copper leads (W5b) | 1 (+1) |
-| "What does this news mean?" | `get_news_context` | 1–2 |
+| "Which stocks are linked to this factor or news?" | its context tool in the full view, not compact — for one macro instrument `get_macro_context` with `instrument` (W5b step 3); for news W6 | 1 (+1) |
+| "What does this news mean?" / a disclosure, an event, a topic | `get_news_context` with the id or keyword (W6) | 1–2 |
 | "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ two `get_resolved_predictions` calls with `format: "canonical"` to recompute one day, three if that day passes 500 rows, when proof is asked for and you can run code) | 2–3 (+2–3) |
 | "How did the paper book do? Where did it lose?" | `get_performance_metrics` → `get_trade_history` | 2 |
 
@@ -122,12 +127,23 @@ Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 
 recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
 cannot contain anything new. Limits and degradation: `references/x402-and-limits.md`.
 
-For a quick question, pass `view: "compact"` to `get_daily_brief` and the five context tools. It keeps
-the summaries, `headline`, `meta`, `self` with its `conflicts`, `gaps` and skill status, at most three
+For a quick question, pass `view: "compact"` to `get_daily_brief` and the five context tools; a
+question about which way a market or the macro backdrop is leaning is one. Compact keeps the
+summaries, `headline`, `meta`, `self` with its `conflicts`, `gaps` and skill status, at most three
 links per section, and leaves out methodology text (`response_view.omitted` lists what). Read
 `headline`, `meta`, any `conflicts[]` on the signals and `gaps` first. Use `view: "full"`, the
-default, when the user asks how something is measured, wants every link, or asks about one
-particular link — compact keeps only the first three per section.
+default, when the user asks how something is measured, wants every link, asks about one particular
+link, or asks which individual symbols a factor, group or news item touches — compact keeps only the
+first three links per section, and market-level links often come first. In those cases call the
+full view first, not compact and then full.
+
+For news, make one call per keyword: pick the word most likely to appear in a title (an English
+keyword matches whole words, a Korean one any part of a title) and try a second keyword only if the
+first finds nothing usable — two news calls at most, plus `get_market_context` only when asked how a
+market is positioned. Say which keywords you searched. Quote an item's title, source and time;
+FELPRA serves no article text or URL, so present none as FELPRA's. A keyword count is not an event
+calendar: infer no event date from headlines. No matching title means the titles FELPRA collected in
+that window lack it, not that the article or event does not exist.
 
 ## Four things called "regime"
 
@@ -151,7 +167,10 @@ response:
 
 - `conflicts[]` on a signal — e.g. positive bias next to a bearish regime stage. State both; the note
   usually says they measure different things and that this is not a reversal signal.
-- `gaps[]` — what is untracked, stale or withheld. "No link stored" is not "no relationship".
+- `gaps[]` — what is untracked, stale or withheld. "No link stored" is not "no relationship", and
+  neither is a link you did not receive — cut by `limit` or the compact view
+  (`meta.sections.*.truncated`) or by the 32 KB budget (`payload_budget.trimmed`) — or one marked
+  stale. Say which it is.
 - Lead-lag links (`relation: leads` / `lags`) — a correlation of past returns at a lag, not a cause.
   The same stored link reads `leads` from one side and `lags` from the other; quote it once.
   `validation.scope` says what its forward test covered — for macro, ETF and group links, all such
@@ -207,7 +226,9 @@ response:
 - **`truncated` / `payload_budget`** — the response hit a size budget. Narrow the query (`symbol`,
   `interval`, smaller `limit`, or `view: "compact"` on the brief and context tools); raising `limit`
   pays again for the same trim.
-- **Empty result with a `note`** — a coverage gap, not an outage. Report "not tracked".
+- **Empty result with a `note`** — a coverage gap, not an outage. Report "not tracked" for what was
+  looked up: an empty `search` means no ticker, company, tool or resource matched. `search` does not
+  look in news, so call `get_news_context` before saying FELPRA has no news on a topic or event.
 - **Degraded pipeline** — quote the figures with their `data_age_seconds` and say freshness is
   degraded; never substitute older or outside numbers silently.
 
