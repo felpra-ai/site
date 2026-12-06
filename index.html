@@ -401,9 +401,15 @@ body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loa
 [data-theme="light"] .arch-poem{opacity:1}
 
 /* Connect — for AI agents */
-.ask-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
+.ask-group{margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}
+.ask-group + .ask-group{margin-top:30px}
+.ask-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px;padding-left:10px;border-left:2px solid var(--amber)}
+.ask-group-title{font-size:14.5px;font-weight:600;color:var(--text)}
+.ask-group-hint{font-size:12.5px;color:var(--text-muted)}
+.ask-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .ask-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--panel-bg);border:1px solid var(--border);border-radius:12px}
 .ask-q{font-size:15px;font-weight:600;color:var(--text)}
+.ask-card--agent .ask-q{font-size:13px;font-weight:500;line-height:1.7;padding:10px 12px;background:rgba(212,168,83,0.07);border-left:2px solid var(--amber);border-radius:0 6px 6px 0}
 .ask-what{font-size:12.5px;color:var(--text-muted);line-height:1.7;flex:1}
 .ask-tools{display:flex;flex-wrap:wrap;gap:6px}
 .ask-tools code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:11px;color:var(--amber);background:rgba(212,168,83,0.08);border:1px solid rgba(212,168,83,0.25);border-radius:4px;padding:2px 7px}
@@ -711,13 +717,22 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <h2 class="section-title" data-i18n="connect_title">Connect once, then just ask</h2>
       <div class="section-desc" data-i18n="connect_desc">FELPRA is a remote MCP server. Add it once to Claude, ChatGPT, Cursor or VS Code — no API key on the free tier (1,500 calls/day); if your app shows a FELPRA connect screen, choose Connect free — and ask in plain language. Every answer carries a not-investment-advice disclaimer.</div>
     </div>
-    <div class="ask-grid reveal">
-      <div class="ask-card"><span class="ask-q" data-i18n="ask1_q">“How’s the market today?”</span><span class="ask-what" data-i18n="ask1_a">Regime, the strongest signals and yesterday’s paper-trading outcomes in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
-      <div class="ask-card"><span class="ask-q" data-i18n="ask2_q">“What does FELPRA make of BTC?”</span><span class="ask-what" data-i18n="ask2_a">The research signal and score for a symbol, and why the system decided what it did.</span><span class="ask-tools"><code>get_signals</code> <code>explain_decision</code></span></div>
-      <div class="ask-card"><span class="ask-q" data-i18n="ask3_q">“Is the macro backdrop risk-on or risk-off?”</span><span class="ask-what" data-i18n="ask3_a">Eight macro categories, their regimes, and the markets and stocks each one is linked to.</span><span class="ask-tools"><code>market://global/summary</code> <code>get_macro_context</code></span></div>
-      <div class="ask-card"><span class="ask-q" data-i18n="ask4_q">“How did your paper trades go?”</span><span class="ask-what" data-i18n="ask4_a">Closed paper trades (on the free plan, 24 hours after the close), drawdown and Sharpe — losses included, before fees.</span><span class="ask-tools"><code>get_trade_history</code> <code>get_performance_metrics</code></span></div>
-      <div class="ask-card"><span class="ask-q" data-i18n="ask5_q">“How accurate are your predictions?”</span><span class="ask-what" data-i18n="ask5_a">Hit rates against persistence and majority-class baselines, and whether stated confidence matches reality.</span><span class="ask-tools"><code>get_prediction_accuracy</code> <code>get_signal_calibration</code></span></div>
-      <div class="ask-card"><span class="ask-q" data-i18n="ask6_q">“How do I know it wasn’t edited later?”</span><span class="ask-what" data-i18n="ask6_a">A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.</span><span class="ask-tools"><code>get_ledger_integrity</code> <code>get_resolved_predictions</code></span></div>
+    <!-- Two sets of examples: how a person asks (a headline, a ticker) and how an agent likes to be briefed (scope, market, format). -->
+    <div class="ask-group reveal">
+      <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_human_title">How people ask</span><span class="ask-group-hint" data-i18n="ask_human_hint">A headline you saw today, or one ticker, is enough.</span></div>
+      <div class="ask-grid">
+        <div class="ask-card"><span class="ask-q" data-i18n="ask_h1_q">“Saw the Fed headlines today — what does it mean for markets?”</span><span class="ask-what" data-i18n="ask_h1_a">Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.</span><span class="ask-tools"><code>get_news_context</code> <code>get_macro_context</code></span></div>
+        <div class="ask-card"><span class="ask-q" data-i18n="ask_h2_q">“How’s Nvidia looking right now?”</span><span class="ask-what" data-i18n="ask_h2_a">Its signal state, the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.</span><span class="ask-tools"><code>get_symbol_context</code></span></div>
+        <div class="ask-card"><span class="ask-q" data-i18n="ask_h3_q">“Why is Bitcoin moving like this today?”</span><span class="ask-what" data-i18n="ask_h3_a">Today’s percent change and signal, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.</span><span class="ask-tools"><code>get_symbol_context</code> <code>get_market_context</code></span></div>
+      </div>
+    </div>
+    <div class="ask-group reveal">
+      <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_agent_title">What agents like</span><span class="ask-group-hint" data-i18n="ask_agent_hint">Spell out scope, market and output format for a tighter answer.</span></div>
+      <div class="ask-grid">
+        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a1_q">Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.</span><span class="ask-what" data-i18n="ask_a1_a">Macro regime, each market’s signal breadth and yesterday’s paper-trading outcomes in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
+        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a2_q">Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.</span><span class="ask-what" data-i18n="ask_a2_a">Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.</span><span class="ask-tools"><code>get_prediction_accuracy</code></span></div>
+        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a3_q">Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.</span><span class="ask-what" data-i18n="ask_a3_a">A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.</span><span class="ask-tools"><code>get_ledger_integrity</code> <code>get_resolved_predictions</code></span></div>
+      </div>
     </div>
     <div class="connect-card reveal">
       <div class="connect-head">
@@ -1003,18 +1018,24 @@ const I18N = {
     en: 'FELPRA is a remote MCP server. Add it once to Claude, ChatGPT, Cursor or VS Code — no API key on the free tier (1,500 calls/day); if your app shows a FELPRA connect screen, choose Connect free — and ask in plain language. Every answer carries a not-investment-advice disclaimer.',
     ko: 'FELPRA는 원격 MCP 서버입니다. Claude·ChatGPT·Cursor·VS Code에 한 번 추가하면(무료 티어는 API 키 없이 하루 1,500회 — 앱이 FELPRA 연결 화면을 띄우면 ‘무료로 연결’을 누르세요) 평소 말투로 물어보면 됩니다. 모든 답변에는 투자 자문이 아니라는 면책 문구가 붙습니다.'
   },
-  ask1_q: { en: '“How’s the market today?”', ko: '“오늘 장 어때?”' },
-  ask1_a: { en: 'Regime, the strongest signals and yesterday’s paper-trading outcomes in one call.', ko: '레짐, 가장 강한 시그널, 어제 가상매매 결과를 한 번에.' },
-  ask2_q: { en: '“What does FELPRA make of BTC?”', ko: '“BTC는 어떻게 보고 있어?”' },
-  ask2_a: { en: 'The research signal and score for a symbol, and why the system decided what it did.', ko: '종목별 연구 시그널과 점수, 그리고 시스템이 그렇게 판단한 이유.' },
-  ask3_q: { en: '“Is the macro backdrop risk-on or risk-off?”', ko: '“지금 거시 환경은 리스크온이야, 리스크오프야?”' },
-  ask3_a: { en: 'Eight macro categories, their regimes, and the markets and stocks each one is linked to.', ko: '8개 거시 카테고리의 레짐과, 각각이 연결된 시장·종목.' },
-  ask4_q: { en: '“How did your paper trades go?”', ko: '“가상매매 성과는 어땠어?”' },
-  ask4_a: { en: 'Closed paper trades (on the free plan, 24 hours after the close), drawdown and Sharpe — losses included, before fees.', ko: '청산 내역(무료는 청산 24시간 뒤 공개), 낙폭과 샤프 — 손실 포함, 수수료 반영 전.' },
-  ask5_q: { en: '“How accurate are your predictions?”', ko: '“예측 얼마나 잘 맞아?”' },
-  ask5_a: { en: 'Hit rates against persistence and majority-class baselines, and whether stated confidence matches reality.', ko: 'persistence·다수결 기준선 대비 적중률과, 제시한 신뢰도가 실제와 맞는지.' },
-  ask6_q: { en: '“How do I know it wasn’t edited later?”', ko: '“나중에 고친 게 아니라는 걸 어떻게 알아?”' },
-  ask6_a: { en: 'A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.', ko: '예측 원장에 대한 일별 SHA-256 체인과, 직접 재계산할 수 있는 원본 행.' },
+  // Examples, set 1 — how a person asks: a headline seen today, or one ticker. Context questions only (no buy/sell, no price).
+  ask_human_title: { en: 'How people ask', ko: '사람은 이렇게 묻습니다' },
+  ask_human_hint:  { en: 'A headline you saw today, or one ticker, is enough.', ko: '오늘 본 뉴스나 궁금한 종목 하나면 됩니다.' },
+  ask_h1_q: { en: '“Saw the Fed headlines today — what does it mean for markets?”', ko: '“오늘 금리 뉴스 나왔던데, 시장엔 어떤 영향이야?”' },
+  ask_h1_a: { en: 'Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.', ko: '관련 헤드라인이 어느 시장·주제로 묶였는지, 금리 쪽 레짐과 거기 연결된 시장·종목까지. 영향을 단정하지 않고 근거가 달린 맥락을 줍니다.' },
+  ask_h2_q: { en: '“How’s Nvidia looking right now?”', ko: '“삼성전자 요즘 분위기 어때?”' },
+  ask_h2_a: { en: 'Its signal state, the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.', ko: '그 종목의 시그널 상태, 속한 그룹과 시장의 레짐, 선행 관계가 추적되는 자산, 최근 헤드라인을 한 번에. 이름이나 티커로, 한국·미국 종목과 코인 모두.' },
+  ask_h3_q: { en: '“Why is Bitcoin moving like this today?”', ko: '“비트코인 오늘 왜 이렇게 움직여?”' },
+  ask_h3_a: { en: 'Today’s percent change and signal, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.', ko: '오늘 등락률과 시그널, 코인 시장과 거시 레짐, 시장 전체 헤드라인까지. 원인을 단정하지 않고 지금 놓인 맥락을 보여 줍니다.' },
+  // Examples, set 2 — how an agent likes to be briefed: scope, market and output format spelled out.
+  ask_agent_title: { en: 'What agents like', ko: '에이전트는 이런 요청을 좋아합니다' },
+  ask_agent_hint:  { en: 'Spell out scope, market and output format for a tighter answer.', ko: '범위·시장·출력 형식을 정해 주면 답이 또렷해집니다.' },
+  ask_a1_q: { en: 'Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.', ko: '오늘 브리프를 거시 레짐 한 줄, 코인·한국·미국 시장별 한 줄로 정리해 줘. 값마다 기준 시각을 붙이고, 매수·매도 결론은 내리지 마.' },
+  ask_a1_a: { en: 'Macro regime, each market’s signal breadth and yesterday’s paper-trading outcomes in one call.', ko: '거시 레짐, 시장별 시그널 분포, 어제 가상매매 결과를 한 번의 호출로.' },
+  ask_a2_q: { en: 'Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.', ko: '미국장 대상 거시 예측의 적중률을 표로 보여 줘. 칸마다 기준선과 표본 수를 같이 적고, 기준선보다 못한 칸도 빼지 마.' },
+  ask_a2_a: { en: 'Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.', ko: '칸별 적중률을 persistence·다수결 기준선과 나란히 — 기준선에 못 미친 칸도 그대로 나옵니다.' },
+  ask_a3_q: { en: 'Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.', ko: '가장 최근 하루치 예측 원장 해시를 원본 행으로 다시 계산해서, 공개된 체인 값과 일치하는지 확인해 줘.' },
+  ask_a3_a: { en: 'A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.', ko: '예측 원장에 대한 일별 SHA-256 체인과, 직접 재계산할 수 있는 원본 행.' },
   connect_link_skill:    { en: 'Agent skill →', ko: '에이전트 스킬 →' },
   connect_link_pricing:  { en: 'Pricing &amp; limits →', ko: '요금·호출 한도 →' },
   connect_link_keys:     { en: 'API keys (Pro) →', ko: 'API 키(Pro) →' },
