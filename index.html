@@ -55,7 +55,7 @@
       "operatingSystem": "Any (remote MCP over HTTPS)",
       "url": "https://api.felpra.ai/mcp",
       "downloadUrl": "https://pypi.org/project/felpra-trading-mcp/",
-      "description": "Remote MCP server exposing signal scores computed from live market prices, market regimes and a hash-chained prediction ledger for crypto, Korean and US markets. Not investment advice.",
+      "description": "Remote MCP server exposing per-role position map readings computed from live market prices, market regimes and a hash-chained prediction ledger for crypto, Korean and US markets. Not investment advice.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://api.felpra.ai/pricing" },
       "publisher": { "@id": "https://felpra.ai/#org" }
     }
@@ -558,7 +558,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
         <span class="live-strip-value amber" id="liveRegime">—</span>
       </div>
       <div class="live-strip-cell">
-        <span class="live-strip-label" data-i18n="live_signals">Signal updates 24h</span>
+        <span class="live-strip-label" data-i18n="live_signals">Per-symbol engine</span>
         <span class="live-strip-value" id="liveSignals">—</span>
       </div>
       <div class="live-strip-cell">
@@ -574,7 +574,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       </div>
     </div>
 
-    <p class="hero-note" data-i18n="hero_note">Computed from live market prices and recalculated every 5–15 minutes. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a></p>
+    <p class="hero-note" data-i18n="hero_note">Position map readings are computed from live market prices each cycle — crypto every 15 minutes, Korean and US stocks every 5 minutes while the market is open. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a></p>
   </div>
 </section>
 
@@ -722,14 +722,14 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_human_title">How people ask</span><span class="ask-group-hint" data-i18n="ask_human_hint">A headline you saw today, or one ticker, is enough.</span></div>
       <div class="ask-grid">
         <div class="ask-card"><span class="ask-q" data-i18n="ask_h1_q">“Saw the Fed headlines today — what does it mean for markets?”</span><span class="ask-what" data-i18n="ask_h1_a">Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.</span><span class="ask-tools"><code>get_news_context</code> <code>get_macro_context</code></span></div>
-        <div class="ask-card"><span class="ask-q" data-i18n="ask_h2_q">“How’s Nvidia looking right now?”</span><span class="ask-what" data-i18n="ask_h2_a">Its signal state, the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.</span><span class="ask-tools"><code>get_symbol_context</code></span></div>
-        <div class="ask-card"><span class="ask-q" data-i18n="ask_h3_q">“Why is Bitcoin moving like this today?”</span><span class="ask-what" data-i18n="ask_h3_a">Today’s percent change and signal, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.</span><span class="ask-tools"><code>get_symbol_context</code> <code>get_market_context</code></span></div>
+        <div class="ask-card"><span class="ask-q" data-i18n="ask_h2_q">“How’s Nvidia looking right now?”</span><span class="ask-what" data-i18n="ask_h2_a">Its four position map roles (timing, trend, swing, regime), the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.</span><span class="ask-tools"><code>get_symbol_context</code></span></div>
+        <div class="ask-card"><span class="ask-q" data-i18n="ask_h3_q">“Why is Bitcoin moving like this today?”</span><span class="ask-what" data-i18n="ask_h3_a">Today’s percent change and position map roles, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.</span><span class="ask-tools"><code>get_symbol_context</code> <code>get_market_context</code></span></div>
       </div>
     </div>
     <div class="ask-group reveal">
       <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_agent_title">What agents like</span><span class="ask-group-hint" data-i18n="ask_agent_hint">Spell out scope, market and output format for a tighter answer.</span></div>
       <div class="ask-grid">
-        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a1_q">Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.</span><span class="ask-what" data-i18n="ask_a1_a">Macro regime, each market’s signal breadth and yesterday’s paper-trading outcomes in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
+        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a1_q">Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.</span><span class="ask-what" data-i18n="ask_a1_a">Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
         <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a2_q">Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.</span><span class="ask-what" data-i18n="ask_a2_a">Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.</span><span class="ask-tools"><code>get_prediction_accuracy</code></span></div>
         <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a3_q">Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.</span><span class="ask-what" data-i18n="ask_a3_a">A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.</span><span class="ask-tools"><code>get_ledger_integrity</code> <code>get_resolved_predictions</code></span></div>
       </div>
@@ -777,7 +777,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <h2 class="section-title" data-i18n="status_title">System status</h2>
     </div>
     <div class="status-list reveal">
-      <div class="status-item" data-status="signals"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_signals">Signal Engine — Crypto · Korea · US</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
+      <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_signals">Position Map — Crypto · Korea · US</div><div class="status-badge active">ACTIVE</div></div>
       <div class="status-item" data-status="regime"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_regime">Global Regime Engine</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
       <div class="status-item" data-status="ledger"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_ledger">Prediction Ledger</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
       <div class="status-item" data-status="mcp"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_mcp">MCP Server — Claude · ChatGPT · Cursor</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
@@ -785,7 +785,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_llm">LLM Agents & Debate</div><div class="status-badge active">ACTIVE</div></div>
       <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_blog">Daily Blog & YouTube 24/7 Stream</div><div class="status-badge active">ACTIVE</div></div>
     </div>
-    <div class="status-foot reveal" data-i18n="status_foot">Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Signals and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.</div>
+    <div class="status-foot reveal" data-i18n="status_foot">Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.</div>
   </div>
 </div>
 
@@ -1003,8 +1003,8 @@ const I18N = {
     ko: 'FELPRA는 거시 레짐과 시장 구조, 그리고 코인·국내·미국 1,300여 종목을 24시간 읽습니다. 예측은 결과가 나오기 전에 타임스탬프와 함께 기록되고 하루 단위로 SHA-256 해시체인에 봉인되어, 사람도 AI 에이전트도 그 기록을 직접 검증할 수 있습니다.'
   },
   hero_note: {
-    en: 'Computed from live market prices and recalculated every 5–15 minutes. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a>',
-    ko: '실시간 시세로 5~15분마다 다시 계산합니다. 투자 자문이 아닙니다. <a href="https://blog.felpra.ai/methodology/">수치 산출 방식 →</a>'
+    en: 'Position map readings are computed from live market prices each cycle — crypto every 15 minutes, Korean and US stocks every 5 minutes while the market is open. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a>',
+    ko: '위치지도 판독은 실시간 시세로 회차마다 계산합니다 — 코인 15분, 국내·미국 주식은 장중 5분마다. 투자 자문이 아닙니다. <a href="https://blog.felpra.ai/methodology/">수치 산출 방식 →</a>'
   },
   hero_title:      { en: 'Verifiable market intelligence\nfor AI agents', ko: 'AI 에이전트를 위한\n검증 가능한 시장 인텔리전스' },
   cta_connect:     { en: 'Connect via MCP', ko: 'MCP로 연결' },
@@ -1024,14 +1024,14 @@ const I18N = {
   ask_h1_q: { en: '“Saw the Fed headlines today — what does it mean for markets?”', ko: '“오늘 금리 뉴스 나왔던데, 시장엔 어떤 영향이야?”' },
   ask_h1_a: { en: 'Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.', ko: '관련 헤드라인이 어느 시장·주제로 묶였는지, 금리 쪽 레짐과 거기 연결된 시장·종목까지. 영향을 단정하지 않고 근거가 달린 맥락을 줍니다.' },
   ask_h2_q: { en: '“How’s Nvidia looking right now?”', ko: '“삼성전자 요즘 분위기 어때?”' },
-  ask_h2_a: { en: 'Its signal state, the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.', ko: '그 종목의 시그널 상태, 속한 그룹과 시장의 레짐, 선행 관계가 추적되는 자산, 최근 헤드라인을 한 번에. 이름이나 티커로, 한국·미국 종목과 코인 모두.' },
+  ask_h2_a: { en: 'Its four position map roles (timing, trend, swing, regime), the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.', ko: '그 종목의 위치지도 네 역할(타이밍·추세·스윙·레짐), 속한 그룹과 시장의 레짐, 선행 관계가 추적되는 자산, 최근 헤드라인을 한 번에. 이름이나 티커로, 한국·미국 종목과 코인 모두.' },
   ask_h3_q: { en: '“Why is Bitcoin moving like this today?”', ko: '“비트코인 오늘 왜 이렇게 움직여?”' },
-  ask_h3_a: { en: 'Today’s percent change and signal, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.', ko: '오늘 등락률과 시그널, 코인 시장과 거시 레짐, 시장 전체 헤드라인까지. 원인을 단정하지 않고 지금 놓인 맥락을 보여 줍니다.' },
+  ask_h3_a: { en: 'Today’s percent change and position map roles, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.', ko: '오늘 등락률과 위치지도 역할, 코인 시장과 거시 레짐, 시장 전체 헤드라인까지. 원인을 단정하지 않고 지금 놓인 맥락을 보여 줍니다.' },
   // Examples, set 2 — how an agent likes to be briefed: scope, market and output format spelled out.
   ask_agent_title: { en: 'What agents like', ko: '에이전트는 이런 요청을 좋아합니다' },
   ask_agent_hint:  { en: 'Spell out scope, market and output format for a tighter answer.', ko: '범위·시장·출력 형식을 정해 주면 답이 또렷해집니다.' },
   ask_a1_q: { en: 'Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.', ko: '오늘 브리프를 거시 레짐 한 줄, 코인·한국·미국 시장별 한 줄로 정리해 줘. 값마다 기준 시각을 붙이고, 매수·매도 결론은 내리지 마.' },
-  ask_a1_a: { en: 'Macro regime, each market’s signal breadth and yesterday’s paper-trading outcomes in one call.', ko: '거시 레짐, 시장별 시그널 분포, 어제 가상매매 결과를 한 번의 호출로.' },
+  ask_a1_a: { en: 'Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.', ko: '거시 레짐과, 시장별로 위치지도 역할마다 상승·하락·중립으로 읽힌 종목 수를 한 번의 호출로.' },
   ask_a2_q: { en: 'Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.', ko: '미국장 대상 거시 예측의 적중률을 표로 보여 줘. 칸마다 기준선과 표본 수를 같이 적고, 기준선보다 못한 칸도 빼지 마.' },
   ask_a2_a: { en: 'Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.', ko: '칸별 적중률을 persistence·다수결 기준선과 나란히 — 기준선에 못 미친 칸도 그대로 나옵니다.' },
   ask_a3_q: { en: 'Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.', ko: '가장 최근 하루치 예측 원장 해시를 원본 행으로 다시 계산해서, 공개된 체인 값과 일치하는지 확인해 줘.' },
@@ -1096,7 +1096,7 @@ const I18N = {
   // Status
   status_label: { en: 'Right Now', ko: '지금 이 순간' },
   status_title: { en: 'System status', ko: '시스템 상태' },
-  st_signals:   { en: 'Signal Engine — Crypto · Korea · US', ko: '시그널 엔진 — 코인 · 국내 · 미국' },
+  st_signals:   { en: 'Position Map — Crypto · Korea · US', ko: '위치지도 — 코인 · 국내 · 미국' },
   st_regime:    { en: 'Global Regime Engine', ko: '글로벌 레짐 엔진' },
   st_ledger:    { en: 'Prediction Ledger', ko: '예측 원장' },
   st_mcp:       { en: 'MCP Server — Claude · ChatGPT · Cursor', ko: 'MCP 서버 — Claude · ChatGPT · Cursor' },
@@ -1104,8 +1104,8 @@ const I18N = {
   st_llm:       { en: 'LLM Agents &amp; Debate', ko: 'LLM 에이전트 · 토론' },
   st_blog:      { en: 'Daily Blog &amp; YouTube 24/7 Stream', ko: '데일리 블로그 · 유튜브 24시간 방송' },
   status_foot: {
-    en: 'Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Signals and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.',
-    ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 시그널과 예측은 실시간 시세로 계산하며, 매매·손익 수치는 가상매매 기준입니다.'
+    en: 'Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.',
+    ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 위치지도 판독과 예측은 실시간 시세로 계산하며, 매매·손익 수치는 가상매매 기준입니다.'
   },
   // Content link cards → blog.felpra.ai
   content_label:        { en: 'Content', ko: '콘텐츠' },
@@ -1128,7 +1128,7 @@ const I18N = {
   content_about_tag:    { en: 'Overview', ko: '개요' },
   // Live status strip (hero) — fed by /health every 60s
   live_regime:        { en: 'Regime',             ko: '레짐' },
-  live_signals:       { en: 'Signal updates 24h', ko: '24h 시그널 갱신' },
+  live_signals:       { en: 'Per-symbol engine', ko: '종목 판단 엔진' },
   live_predictions:   { en: 'Open Predictions',   ko: '미채점 예측' },
   live_tools:         { en: 'MCP Tools',          ko: 'MCP 툴' },
   live_meta_loading: {
@@ -1291,7 +1291,6 @@ setLang(currentLang);
   const HEALTH_URL      = 'https://api.felpra.ai/health';
   const POLL_MS         = 60000;
   const FAIL_GRACE_MS   = 5 * POLL_MS;          // keep the last good values for 5 minutes
-  const SIGNAL_FRESH_MS = 30 * 60 * 1000;       // newest signal older than this → DELAYED
   const REGIME_FRESH_MS = 6 * 3600 * 1000;      // same 6h budget as the admin freshness probe
 
   const $ = id => document.getElementById(id);
@@ -1337,7 +1336,7 @@ setLang(currentLang);
       // /health is served by the MCP process itself: unreachable ⇒ MCP is down,
       // the engines behind it are simply unobservable from here.
       setRow('mcp', 'offline', '');
-      ['signals', 'regime', 'ledger'].forEach(k => setRow(k, 'unknown', ''));
+      ['regime', 'ledger'].forEach(k => setRow(k, 'unknown', ''));
       return;
     }
     const d = last;
@@ -1347,21 +1346,20 @@ setLang(currentLang);
 
     const regime = (d.regime && d.regime.overall) || '—';
     $('liveRegime').textContent = String(regime).replace(/_/g, '-').toUpperCase();
-    $('liveSignals').textContent = Number((d.signals && d.signals.last_24h_count) || 0).toLocaleString('en-US');
+    // [12-19] 옛 시그널 엔진은 12-11 에 멈췄다 — /health 는 그 엔진의 시그널 수(0)와 시장별 전환 표지(retired_markets ·
+    //   successor)를 낸다. 위치지도 회차 시각은 /health 에 없어 여기서는 엔진 이름만 보인다.
+    const ret = (d.signals && d.signals.retired_markets) || {};
+    const onMap = Object.values(ret).filter(r => r && r.successor === 'position_map').length >= 3;
+    $('liveSignals').textContent = onMap ? (ko ? '위치지도' : 'POSITION MAP') : '—';
     const open = Number((d.predictions && d.predictions.active_count) || 0);
     $('livePredictions').textContent = open.toLocaleString('en-US');
     $('liveTools').textContent = String(d.tools_count || '—');
 
-    const sig = ago(d.signals && d.signals.last_signal_at);
-    $('liveMeta').textContent = sig.ms === Infinity
-      ? (ko ? '데이터 대기' : 'awaiting data')
-      : (ko ? '마지막 시그널 ' : 'last signal ') + sig.text;
-
-    const markets = (d.signals && d.signals.active_markets) || [];
-    setRow('signals', sig.ms <= SIGNAL_FRESH_MS ? 'active' : 'delayed',
-      (ko ? '24h 내 활성 시장 ' : 'markets active 24h: ') + markets.length + '/3 · ' + sig.text);
-
     const reg = ago(d.regime && d.regime.updated_at);
+    $('liveMeta').textContent = reg.ms === Infinity
+      ? (ko ? '데이터 대기' : 'awaiting data')
+      : (ko ? '레짐 실행 ' : 'regime run ') + reg.text;
+
     setRow('regime', reg.ms <= REGIME_FRESH_MS ? 'active' : 'delayed',
       String(regime).replace(/_/g, '-').toUpperCase() + ' · ' + reg.text);
 
@@ -1520,7 +1518,7 @@ const POOL = {
   // --- System explanation ---
   system_explain: [
     { who:'us_stock', en:'We don\'t use a one-size-fits-all approach. Each market regime gets <span class="hl" style="color:#3B82F6">tailored strategies</span> — trending, ranging, volatile, all handled differently.', ko:'우리는 만능 접근법을 쓰지 않아. 시장 국면마다 <span class="hl" style="color:#3B82F6">맞춤 전략</span>이 적용돼. 추세, 횡보, 변동성 모두 다르게 대응해.' },
-    { who:'kr_stock', en:'Every signal is tested in <span class="hl" style="color:#d4a853">paper trading</span> — live prices, simulated fills, and every result published, good or bad.', ko:'모든 시그널은 <span class="hl" style="color:#d4a853">가상매매</span>로 시험돼. 실시간 가격, 시뮬레이션 체결, 그리고 결과는 좋든 나쁘든 전부 공개.' },
+    { who:'kr_stock', en:'My readings are tested in <span class="hl" style="color:#d4a853">paper trading</span> — live prices, simulated fills, and every trade recorded, good or bad.', ko:'내 판단은 <span class="hl" style="color:#d4a853">가상매매</span>로 시험돼. 실시간 가격, 시뮬레이션 체결, 그리고 거래는 좋든 나쁘든 한 건씩 기록돼.' },
     { who:'crypto', en:'Plus, the system is <span class="hl" style="color:#d4a853">self-learning</span> — it reweights strategies from paper-trade outcomes. Promoting a new rule still takes a human sign-off.', ko:'거기다 시스템이 <span class="hl" style="color:#d4a853">자기학습</span>을 해. 가상매매 결과로 전략 가중치를 스스로 조정하고, 새 규칙을 승격할 땐 사람이 승인해.' },
     { who:'kr_stock', en:'We also adapt to different market hours and regional characteristics. What works for KOSPI might not work for S&P — <span class="hl" style="color:#d4a853">localization matters</span>.', ko:'시장 시간대랑 지역 특성에도 적응해. KOSPI에서 되는 게 S&P에서 안 될 수도 있어. <span class="hl" style="color:#d4a853">현지화가 중요</span>해.' },
     { who:'us_stock', en:'The pipeline runs <span class="hl" style="color:#3B82F6">continuously</span> — detecting regimes, generating signals, recording predictions and scoring them, around the clock.', ko:'파이프라인은 <span class="hl" style="color:#3B82F6">멈추지 않고</span> 돌아가. 레짐 감지, 시그널 생성, 예측 기록과 채점까지 24시간.' },
