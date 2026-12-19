@@ -626,7 +626,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
     <div class="reveal">
       <div class="section-label" data-i18n="arch_label">FELPRA's Perspective</div>
       <h2 class="section-title" data-i18n="arch_title">From the big picture to a single stock</h2>
-      <div class="section-desc" data-i18n="arch_desc">The global macro regime and market structure are read by two independent loops running in parallel. They meet each symbol's own signal only at decision time — and every prediction is written down before the outcome is known.</div>
+      <div class="section-desc" data-i18n="arch_desc">The global macro regime and market structure are read by two independent loops running in parallel. Each symbol's position map is read from its own price data; the macro and market-structure reads sit beside it as context and do not change the reading — and every prediction is written down before the outcome is known.</div>
       <p class="arch-poem" data-i18n="hero_desc">The whole lives in the part,<br>and the part embraces the whole.<br>Macro currents flow into small details,<br>and small details reflect the greater tide.<br>— In a single glance, see it all.</p>
     </div>
     <div class="arch-visual reveal">
@@ -644,9 +644,9 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
         <div class="arch-node red"><div class="label">Position Map</div><div class="sub" data-i18n="arch_eng_signal">Four roles, each judged on its own</div></div>
       </div>
       <div class="arch-merge"></div>
-      <p class="arch-lane-note" data-i18n="arch_merge_note">two overlays, in parallel — they meet only at the per-symbol decision</p>
+      <p class="arch-lane-note" data-i18n="arch_merge_note">two context loops, in parallel — shown beside each symbol's reading, not mixed into it</p>
       <div class="arch-arrow">▼</div>
-      <div class="arch-node dashed wide"><div class="label" data-i18n="arch_llm">+ LLM agents — explain, debate, add context</div><div class="sub" data-i18n="arch_llm_sub">grounded in engine numbers; their influence on decisions is capped</div></div>
+      <div class="arch-node dashed wide"><div class="label" data-i18n="arch_llm">+ LLM agents — explain, debate, add context</div><div class="sub" data-i18n="arch_llm_sub">grounded in engine numbers — they explain the readings and do not feed the position map's decisions</div></div>
       <div class="arch-arrow">▼</div>
       <div class="arch-node green wide"><div class="label" data-i18n="arch_decision">Decision · Paper Trading</div><div class="sub" data-i18n="arch_decision_sub">Crypto · Korea · US — wins and losses both recorded</div></div>
       <div class="arch-arrow">▼</div>
@@ -684,10 +684,10 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
         <span class="cc-desc" data-i18n="verify_anchors_desc">Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps.</span>
         <span class="cc-tag" data-i18n="verify_anchors_tag">OpenTimestamps</span>
       </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/track-record/all-time/" data-blog-path="track-record/all-time/">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_alltime">All-time Record</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_alltime_desc">Every closed paper trade since public attestation began — win rate, win/loss ratio and profit factor, losing stretches included.</span>
-        <span class="cc-tag" data-i18n="verify_alltime_tag">Paper Trading</span>
+      <a class="content-card" href="https://blog.felpra.ai/en/journal/" data-blog-path="journal/">
+        <div class="cc-head"><span class="cc-name" data-i18n="verify_journal">Trading Journals</span><span class="cc-arrow">→</span></div>
+        <span class="cc-desc" data-i18n="verify_journal_desc">Each day's closed paper trades, one by one, with a full CSV download — losing trades included.</span>
+        <span class="cc-tag" data-i18n="verify_journal_tag">Paper Trading</span>
       </a>
       <a class="content-card" href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/">
         <div class="cc-head"><span class="cc-name" data-i18n="verify_method">Methodology</span><span class="cc-arrow">→</span></div>
@@ -702,7 +702,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
     </div>
     <div class="verify-tools reveal">
       <span data-i18n="verify_tools">AI agents can run the same checks over MCP:</span>
-      <code>get_ledger_integrity</code> <code>get_resolved_predictions</code> <code>get_prediction_accuracy</code>
+      <code>get_ledger_integrity</code> <code>get_resolved_predictions</code> <code>get_prediction_accuracy</code> (Pro)
     </div>
   </div>
 </div>
@@ -730,7 +730,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_agent_title">What agents like</span><span class="ask-group-hint" data-i18n="ask_agent_hint">Spell out scope, market and output format for a tighter answer.</span></div>
       <div class="ask-grid">
         <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a1_q">Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.</span><span class="ask-what" data-i18n="ask_a1_a">Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
-        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a2_q">Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.</span><span class="ask-what" data-i18n="ask_a2_a">Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.</span><span class="ask-tools"><code>get_prediction_accuracy</code></span></div>
+        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a2_q">Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.</span><span class="ask-what" data-i18n="ask_a2_a">On the Pro plan: per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.</span><span class="ask-tools"><code>get_prediction_accuracy</code></span></div>
         <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a3_q">Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.</span><span class="ask-what" data-i18n="ask_a3_a">A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.</span><span class="ask-tools"><code>get_ledger_integrity</code> <code>get_resolved_predictions</code></span></div>
       </div>
     </div>
@@ -800,11 +800,6 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <div class="section-desc" data-i18n="content_desc">Trading journals and market analysis, auto-published every day — readable, citable, and built for AI to learn from.</div>
     </div>
     <div class="content-grid reveal">
-      <a class="content-card" href="https://blog.felpra.ai/track-record/" data-blog-path="track-record/">
-        <div class="cc-head"><span class="cc-name" data-i18n="content_track">Track Record</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="content_track_desc">Verified prediction accuracy — the evidence behind every call.</span>
-        <span class="cc-tag" data-i18n="content_track_tag">Verified</span>
-      </a>
       <a class="content-card" href="https://blog.felpra.ai/market/" data-blog-path="market/">
         <div class="cc-head"><span class="cc-name" data-i18n="content_market">Market</span><span class="cc-arrow">→</span></div>
         <span class="cc-desc" data-i18n="content_market_desc">Daily regime reads across macro, equities, and crypto.</span>
@@ -844,7 +839,6 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
     <div>
       <p class="oqz-footer-h"><span data-l="en">Evidence</span><span data-l="ko">근거</span></p>
       <ul>
-        <li><a href="https://blog.felpra.ai/en/track-record/all-time/" data-blog-path="track-record/all-time/"><span data-l="en">All-time record</span><span data-l="ko">전체 기간 성적</span></a></li>
         <li><a href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/"><span data-l="en">Methodology</span><span data-l="ko">방법론</span></a></li>
         <li><a href="https://blog.felpra.ai/en/corrections/" data-blog-path="corrections/"><span data-l="en">Corrections</span><span data-l="ko">정정 기록</span></a></li>
         <li><a href="https://blog.felpra.ai/en/anchors/" data-blog-path="anchors/"><span data-l="en">Ledger anchors</span><span data-l="ko">원장 앵커</span></a></li>
@@ -1033,7 +1027,7 @@ const I18N = {
   ask_a1_q: { en: 'Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.', ko: '오늘 브리프를 거시 레짐 한 줄, 코인·한국·미국 시장별 한 줄로 정리해 줘. 값마다 기준 시각을 붙이고, 매수·매도 결론은 내리지 마.' },
   ask_a1_a: { en: 'Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.', ko: '거시 레짐과, 시장별로 위치지도 역할마다 상승·하락·중립으로 읽힌 종목 수를 한 번의 호출로.' },
   ask_a2_q: { en: 'Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.', ko: '미국장 대상 거시 예측의 적중률을 표로 보여 줘. 칸마다 기준선과 표본 수를 같이 적고, 기준선보다 못한 칸도 빼지 마.' },
-  ask_a2_a: { en: 'Per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.', ko: '칸별 적중률을 persistence·다수결 기준선과 나란히 — 기준선에 못 미친 칸도 그대로 나옵니다.' },
+  ask_a2_a: { en: 'On the Pro plan: per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.', ko: 'Pro 플랜에서: 칸별 적중률을 persistence·다수결 기준선과 나란히 — 기준선에 못 미친 칸도 그대로 나옵니다.' },
   ask_a3_q: { en: 'Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.', ko: '가장 최근 하루치 예측 원장 해시를 원본 행으로 다시 계산해서, 공개된 체인 값과 일치하는지 확인해 줘.' },
   ask_a3_a: { en: 'A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.', ko: '예측 원장에 대한 일별 SHA-256 체인과, 직접 재계산할 수 있는 원본 행.' },
   connect_link_skill:    { en: 'Agent skill →', ko: '에이전트 스킬 →' },
@@ -1047,8 +1041,8 @@ const I18N = {
   arch_label:   { en: 'FELPRA\'s Perspective', ko: 'FELPRA의 시선' },
   arch_title:   { en: 'From the big picture to a single stock', ko: '큰 흐름에서 하나의 종목까지' },
   arch_desc: {
-    en: 'The global macro regime and market structure are read by two independent loops running in parallel. They meet each symbol\'s own signal only at decision time — and every prediction is written down before the outcome is known.',
-    ko: '글로벌 거시 레짐과 시장 구조는 서로 독립된 두 루프가 병렬로 읽습니다. 두 흐름은 개별 종목의 시그널과 판단 시점에만 합류하고, 모든 예측은 결과가 나오기 전에 기록됩니다.'
+    en: 'The global macro regime and market structure are read by two independent loops running in parallel. Each symbol\'s position map is read from its own price data; the macro and market-structure reads sit beside it as context and do not change the reading — and every prediction is written down before the outcome is known.',
+    ko: '글로벌 거시 레짐과 시장 구조는 서로 독립된 두 루프가 병렬로 읽습니다. 종목의 위치지도는 그 종목의 가격 자료로만 읽고, 거시·시장 구조는 그 옆에 맥락으로 붙을 뿐 판독을 바꾸지 않습니다. 모든 예측은 결과가 나오기 전에 기록됩니다.'
   },
   arch_in_macro:   { en: 'Bonds · FX · Commodities · VIX', ko: '채권 · 외환 · 원자재 · VIX' },
   arch_in_etf:     { en: 'Sectors &amp; market structure', ko: '섹터 · 시장 구조' },
@@ -1056,9 +1050,9 @@ const I18N = {
   arch_eng_regime: { en: 'Independent loop', ko: '독립 루프' },
   arch_eng_struct: { en: 'Independent loop', ko: '독립 루프' },
   arch_eng_signal: { en: 'Four roles, each judged on its own', ko: '네 역할을 각각 따로 판단' },
-  arch_merge_note: { en: 'two overlays, in parallel — they meet only at the per-symbol decision', ko: '두 오버레이는 병렬로 돌고, 종목별 판단 시점에만 만납니다' },
+  arch_merge_note: { en: 'two context loops, in parallel — shown beside each symbol\'s reading, not mixed into it', ko: '두 맥락 루프는 병렬로 돌고, 종목별 판독 옆에 표시될 뿐 섞이지 않습니다' },
   arch_llm:        { en: '+ LLM agents — explain, debate, add context', ko: '+ LLM 에이전트 — 해설 · 토론 · 맥락 보강' },
-  arch_llm_sub:    { en: 'grounded in engine numbers; their influence on decisions is capped', ko: '엔진 수치에 근거하며, 판단에 대한 영향력은 상한이 걸려 있습니다' },
+  arch_llm_sub:    { en: 'grounded in engine numbers — they explain the readings and do not feed the position map\'s decisions', ko: '엔진 수치에 근거하며, 해설만 하고 위치지도 판단에는 들어가지 않습니다' },
   arch_decision:     { en: 'Decision · Paper Trading', ko: '판단 · 가상매매' },
   arch_decision_sub: { en: 'Crypto · Korea · US — wins and losses both recorded', ko: '코인 · 국내 · 미국 — 수익도 손실도 모두 기록' },
   arch_ledger:       { en: 'Timestamped Ledger', ko: '타임스탬프 원장' },
@@ -1083,9 +1077,9 @@ const I18N = {
   verify_anchors:      { en: 'Ledger Anchors', ko: '원장 앵커' },
   verify_anchors_desc: { en: 'Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps.', ko: '해시체인의 공개 앵커. OpenTimestamps로 비트코인 블록체인에 타임스탬프됩니다.' },
   verify_anchors_tag:  { en: 'OpenTimestamps', ko: 'OpenTimestamps' },
-  verify_alltime:      { en: 'All-time Record', ko: '전체 기간 성적' },
-  verify_alltime_desc: { en: 'Every closed paper trade since public attestation began — win rate, win/loss ratio and profit factor, losing stretches included.', ko: '공개 기록을 시작한 날부터의 모든 청산 가상매매 — 승률·손익비·PF, 손실 구간까지 그대로.' },
-  verify_alltime_tag:  { en: 'Paper Trading', ko: '가상매매' },
+  verify_journal:      { en: 'Trading Journals', ko: '매매일지' },
+  verify_journal_desc: { en: 'Each day\'s closed paper trades, one by one, with a full CSV download — losing trades included.', ko: '그날 청산된 가상매매를 한 건씩, 전량 CSV 내려받기와 함께 — 손실 거래도 그대로.' },
+  verify_journal_tag:  { en: 'Paper Trading', ko: '가상매매' },
   verify_method:       { en: 'Methodology', ko: '방법론' },
   verify_method_desc:  { en: 'How fills, fees and reporting windows are modeled — including the assumptions that flatter the numbers.', ko: '체결·수수료·집계 구간을 어떻게 가정했는지 — 수치를 좋게 보이게 하는 가정까지 공개합니다.' },
   verify_method_tag:   { en: 'Assumptions', ko: '가정' },
@@ -1111,9 +1105,6 @@ const I18N = {
   content_label:        { en: 'Content', ko: '콘텐츠' },
   content_title:        { en: 'Daily, in the open', ko: '매일, 공개적으로' },
   content_desc:         { en: 'Trading journals and market analysis, auto-published every day — readable, citable, and built for AI to learn from.', ko: '일일 매매일지와 시황 분석을 매일 자동 발행합니다. 읽고, 인용하고, AI가 학습하도록 만들어졌습니다.' },
-  content_track:        { en: 'Track Record', ko: '트랙 레코드' },
-  content_track_desc:   { en: 'Weekly scorecard of predictions and paper trades — misses included.', ko: '예측과 가상매매의 주간 성적표 — 빗나간 것까지 그대로.' },
-  content_track_tag:    { en: 'Weekly', ko: '주간' },
   content_market:       { en: 'Market', ko: '시황' },
   content_market_desc:  { en: 'Daily regime reads across macro, equities, and crypto.', ko: '거시·주식·코인을 아우르는 매일의 레짐 분석.' },
   content_market_tag:   { en: 'Market Wire', ko: '마켓 와이어' },
@@ -1466,9 +1457,9 @@ const POOL = {
   ],
   // --- Crypto ---
   crypto_intro: [
-    { who:'crypto', en:'Crypto market never closes, so neither do I. I run <span class="hl" style="color:#d4a853">24/7 signal generation</span> across every coin listed on Bithumb — adapting to whatever the market throws at me.', ko:'코인 시장은 절대 안 닫아. 그러니까 나도 절대 안 쉬어. 빗썸 상장 코인 전부에 대해 <span class="hl" style="color:#d4a853">24시간 시그널을 생성</span>하고, 시장이 뭘 던지든 적응해.' },
-    { who:'crypto', en:'24 hours, 7 days, 365 days. That\'s my schedule. While other markets sleep, I\'m still tracking <span class="hl" style="color:#d4a853">crypto price action</span> and updating signals bar by bar.', ko:'24시간, 7일, 365일. 그게 내 스케줄이야. 다른 시장이 잘 때도 난 <span class="hl" style="color:#d4a853">코인 가격 움직임</span>을 추적하고 봉마다 시그널을 갱신해.' },
-    { who:'crypto', en:'Crypto is chaos — and I love it. <span class="hl" style="color:#d4a853">Non-stop monitoring</span>, adaptive signals, and no closing bell. The market doesn\'t rest, so I don\'t either.', ko:'코인은 카오스야. 그리고 난 그게 좋아. <span class="hl" style="color:#d4a853">멈추지 않는 모니터링</span>, 적응형 시그널, 마감 없음. 시장이 안 쉬니까 나도 안 쉬어.' },
+    { who:'crypto', en:'Crypto market never closes, so neither do I. I read the <span class="hl" style="color:#d4a853">position map around the clock</span> for every coin we track on Bithumb — a fresh reading every 15 minutes, whatever the market throws at me.', ko:'코인 시장은 절대 안 닫아. 그러니까 나도 절대 안 쉬어. 빗썸에서 추적하는 코인 전부의 <span class="hl" style="color:#d4a853">위치지도를 24시간</span> 읽어. 시장이 뭘 던지든 15분마다 새로 판독하지.' },
+    { who:'crypto', en:'24 hours, 7 days, 365 days. That\'s my schedule. While other markets sleep, I\'m still tracking <span class="hl" style="color:#d4a853">crypto price action</span> and updating the position map every 15 minutes.', ko:'24시간, 7일, 365일. 그게 내 스케줄이야. 다른 시장이 잘 때도 난 <span class="hl" style="color:#d4a853">코인 가격 움직임</span>을 추적하고 15분마다 위치지도를 갱신해.' },
+    { who:'crypto', en:'Crypto is chaos — and I love it. <span class="hl" style="color:#d4a853">Non-stop monitoring</span>, four roles read every cycle, and no closing bell. The market doesn\'t rest, so I don\'t either.', ko:'코인은 카오스야. 그리고 난 그게 좋아. <span class="hl" style="color:#d4a853">멈추지 않는 모니터링</span>, 회차마다 읽는 네 역할, 마감 없음. 시장이 안 쉬니까 나도 안 쉬어.' },
     { who:'crypto', en:'I handle digital assets — Bitcoin, Ethereum, altcoins. The <span class="hl" style="color:#d4a853">always-on nature of crypto</span> means I need to be faster and more adaptive than anyone else on the team.', ko:'디지털 자산을 담당해. 비트코인, 이더리움, 알트코인. <span class="hl" style="color:#d4a853">코인의 항시 운영 특성</span> 때문에 팀에서 누구보다 빠르고 적응력이 좋아야 해.' },
     { who:'crypto', en:'The crypto market is my playground. <span class="hl" style="color:#d4a853">Round-the-clock analysis</span> — some of the biggest moves happen at 3am on a Sunday, and somebody has to be watching.', ko:'코인 시장은 내 놀이터야. <span class="hl" style="color:#d4a853">24시간 분석</span>. 큰 움직임이 일요일 새벽 3시에 나오기도 하거든. 누군가는 지켜봐야지.' },
   ],
@@ -1507,25 +1498,25 @@ const POOL = {
   // --- Cross-talk: agents responding to each other ---
   cross_talk: [
     { who:'bond', en:'When credit spreads widen, I flag it to Maine and Kosho right away. <span class="hl" style="color:#6b9fc9">Macro sets the backdrop</span> — it doesn\'t overrule their own reads.', ko:'신용 스프레드가 벌어지면 멘쿤이랑 코숏한테 바로 알려. <span class="hl" style="color:#6b9fc9">매크로는 배경을 깔아줄 뿐</span>, 각자의 판단을 덮어쓰진 않아.' },
-    { who:'us_stock', en:'And when Brit flags a risk-off shift, I weigh it in at decision time. That\'s why <span class="hl" style="color:#3B82F6">we work as a team</span>, not in silos.', ko:'브숏이 risk-off 전환을 알리면 판단할 때 그걸 반영해. 그래서 <span class="hl" style="color:#3B82F6">우리는 팀으로 일해</span>. 따로따로가 아니라.' },
+    { who:'us_stock', en:'And when Brit flags a risk-off shift, it goes right beside my reading — context I show, not a number I mix in. That\'s how <span class="hl" style="color:#3B82F6">we work as a team</span>, not in silos.', ko:'브숏이 risk-off 전환을 알리면 내 판독 바로 옆에 붙여. 판독에 섞는 숫자가 아니라 같이 보여 주는 맥락이야. 그렇게 <span class="hl" style="color:#3B82F6">우리는 팀으로 일해</span>. 따로따로가 아니라.' },
     { who:'forex', en:'Same here. When I spot dollar strength, it ripples through everything — stocks, commodities, crypto. <span class="hl" style="color:#5cb85c">Everything is connected</span>.', ko:'나도 마찬가지야. 달러 강세가 보이면 주식, 원자재, 코인 전부에 파급돼. <span class="hl" style="color:#5cb85c">모든 건 연결돼 있어</span>.' },
     { who:'commodity', en:'Exactly. When oil spikes, I tell everyone — because it changes the <span class="hl" style="color:#10B981">inflation outlook</span> for every market we cover.', ko:'맞아. 원유가 급등하면 모두에게 알려. 왜냐면 우리가 커버하는 모든 시장의 <span class="hl" style="color:#10B981">인플레이션 전망</span>이 바뀌거든.' },
     { who:'news', en:'And I\'m feeding everyone at the same time. When a <span class="hl" style="color:#d9534f">major event breaks</span>, it lands in every agent\'s context on the next analysis cycle.', ko:'그리고 난 동시에 모두에게 피딩해. <span class="hl" style="color:#d9534f">주요 이벤트가 터지면</span> 다음 분석 사이클에서 모든 에이전트가 그 맥락을 받아.' },
     { who:'crypto', en:'In crypto, things move fast. Ruble\'s news context and Brit\'s macro read give me <span class="hl" style="color:#d4a853">a wider view</span> than price alone.', ko:'코인에서는 빠르게 움직여. 러블의 뉴스 맥락과 브숏의 매크로 판단 덕분에 <span class="hl" style="color:#d4a853">가격만 볼 때보다 넓게</span> 볼 수 있어.' },
-    { who:'kr_stock', en:'The beauty of this setup is that no agent works alone. <span class="hl" style="color:#d4a853">Cross-market context</span> gets weighed into every individual call.', ko:'이 구조의 핵심은 어떤 에이전트도 혼자 일하지 않는다는 거야. <span class="hl" style="color:#d4a853">크로스마켓 맥락</span>이 개별 판단마다 함께 반영돼.' },
-    { who:'us_stock', en:'Every decision I make sees <span class="hl" style="color:#3B82F6">macro, forex, and news context</span> — and whether that actually helps is something we measure, not assume.', ko:'내 모든 판단엔 <span class="hl" style="color:#3B82F6">매크로, 외환, 뉴스 맥락</span>이 같이 들어가. 그게 실제로 도움이 되는지는 가정하지 않고 측정해.' },
+    { who:'kr_stock', en:'The beauty of this setup is that no agent works alone. <span class="hl" style="color:#d4a853">Cross-market context</span> sits beside every individual reading.', ko:'이 구조의 핵심은 어떤 에이전트도 혼자 일하지 않는다는 거야. <span class="hl" style="color:#d4a853">크로스마켓 맥락</span>이 개별 판독마다 옆에 함께 붙어.' },
+    { who:'us_stock', en:'My readings come with <span class="hl" style="color:#3B82F6">macro, forex, and news context</span> alongside — kept out of the reading itself. Whether it should ever change a call is something we would test first, not assume.', ko:'내 판독엔 <span class="hl" style="color:#3B82F6">매크로, 외환, 뉴스 맥락</span>이 옆에 같이 붙어. 판독 자체엔 섞지 않아. 그게 판단을 바꿔야 하는지는 가정하지 않고 먼저 시험해.' },
   ],
   // --- System explanation ---
   system_explain: [
-    { who:'us_stock', en:'We don\'t use a one-size-fits-all approach. Each market regime gets <span class="hl" style="color:#3B82F6">tailored strategies</span> — trending, ranging, volatile, all handled differently.', ko:'우리는 만능 접근법을 쓰지 않아. 시장 국면마다 <span class="hl" style="color:#3B82F6">맞춤 전략</span>이 적용돼. 추세, 횡보, 변동성 모두 다르게 대응해.' },
+    { who:'us_stock', en:'We don\'t boil a symbol down to one score. It is read in <span class="hl" style="color:#3B82F6">four roles</span> — timing, trend, swing and regime — each on its own, and when they disagree you see the disagreement, not an average.', ko:'우리는 종목을 점수 하나로 뭉뚱그리지 않아. 타이밍·추세·스윙·레짐 <span class="hl" style="color:#3B82F6">네 역할</span>을 각각 따로 읽고, 서로 엇갈리면 평균 내지 않고 엇갈린 그대로 보여 줘.' },
     { who:'kr_stock', en:'My readings are tested in <span class="hl" style="color:#d4a853">paper trading</span> — live prices, simulated fills, and every trade recorded, good or bad.', ko:'내 판단은 <span class="hl" style="color:#d4a853">가상매매</span>로 시험돼. 실시간 가격, 시뮬레이션 체결, 그리고 거래는 좋든 나쁘든 한 건씩 기록돼.' },
-    { who:'crypto', en:'Plus, the system is <span class="hl" style="color:#d4a853">self-learning</span> — it reweights strategies from paper-trade outcomes. Promoting a new rule still takes a human sign-off.', ko:'거기다 시스템이 <span class="hl" style="color:#d4a853">자기학습</span>을 해. 가상매매 결과로 전략 가중치를 스스로 조정하고, 새 규칙을 승격할 땐 사람이 승인해.' },
+    { who:'crypto', en:'And the rules are <span class="hl" style="color:#d4a853">fixed and versioned</span>. Paper results are recorded trade by trade, but they don\'t re-tune the rules — a new rule means a new version, signed off by a human.', ko:'그리고 규칙은 <span class="hl" style="color:#d4a853">고정돼 있고 판 번호가 붙어</span>. 가상매매 결과는 한 건씩 기록하지만 규칙을 스스로 고치진 않아. 규칙을 바꾸려면 새 판을 만들고 사람이 승인해.' },
     { who:'kr_stock', en:'We also adapt to different market hours and regional characteristics. What works for KOSPI might not work for S&P — <span class="hl" style="color:#d4a853">localization matters</span>.', ko:'시장 시간대랑 지역 특성에도 적응해. KOSPI에서 되는 게 S&P에서 안 될 수도 있어. <span class="hl" style="color:#d4a853">현지화가 중요</span>해.' },
-    { who:'us_stock', en:'The pipeline runs <span class="hl" style="color:#3B82F6">continuously</span> — detecting regimes, generating signals, recording predictions and scoring them, around the clock.', ko:'파이프라인은 <span class="hl" style="color:#3B82F6">멈추지 않고</span> 돌아가. 레짐 감지, 시그널 생성, 예측 기록과 채점까지 24시간.' },
+    { who:'us_stock', en:'The pipeline runs <span class="hl" style="color:#3B82F6">continuously</span> — reading regimes, updating the position map, recording predictions and scoring them, around the clock.', ko:'파이프라인은 <span class="hl" style="color:#3B82F6">멈추지 않고</span> 돌아가. 레짐 판독, 위치지도 갱신, 예측 기록과 채점까지 24시간.' },
   ],
   // --- Closing ---
   closing: [
-    { who:'orchestrator', en:'And all of this is available through <span class="hl" style="color:#d4a853">MCP</span> and <span class="hl" style="color:#d4a853">API</span>. Any AI agent can call us directly — regime data, signals, market context, and the record behind them. That\'s FELPRA.', ko:'이 모든 게 <span class="hl" style="color:#d4a853">MCP</span>랑 <span class="hl" style="color:#d4a853">API</span>로 제공돼. 어떤 AI 에이전트든 직접 호출 가능. 레짐 데이터, 시그널, 시장 컨텍스트, 그리고 그 뒤의 기록까지. 그게 FELPRA야.' },
+    { who:'orchestrator', en:'And all of this is available through <span class="hl" style="color:#d4a853">MCP</span> and <span class="hl" style="color:#d4a853">API</span>. Any AI agent can call us directly — regime data, position map readings, market context, and the record behind them. That\'s FELPRA.', ko:'이 모든 게 <span class="hl" style="color:#d4a853">MCP</span>랑 <span class="hl" style="color:#d4a853">API</span>로 제공돼. 어떤 AI 에이전트든 직접 호출 가능. 레짐 데이터, 위치지도 판독, 시장 컨텍스트, 그리고 그 뒤의 기록까지. 그게 FELPRA야.' },
     { who:'orchestrator', en:'We\'re an <span class="hl" style="color:#d4a853">intelligence layer</span> for AI agents. Connect via MCP or API — and every number comes with a record you can check.', ko:'우리는 AI 에이전트를 위한 <span class="hl" style="color:#d4a853">인텔리전스 레이어</span>야. MCP나 API로 연결하면, 모든 숫자에 확인 가능한 기록이 따라와.' },
     { who:'orchestrator', en:'8 agents, 3 markets, <span class="hl" style="color:#d4a853">one unified intelligence</span>. We cover macro to micro, 24/7. That\'s FELPRA.', ko:'8개 에이전트, 3개 시장, <span class="hl" style="color:#d4a853">하나의 통합 인텔리전스</span>. 매크로부터 마이크로까지, 24/7. 그게 FELPRA야.' },
     { who:'orchestrator', en:'This isn\'t just data — it\'s <span class="hl" style="color:#d4a853">context-aware market intelligence</span>, hits and misses on the record. Plug into us via MCP or API, and let your AI agents see what we see.', ko:'이건 단순 데이터가 아니야. 맞힌 것도 틀린 것도 기록에 남는 <span class="hl" style="color:#d4a853">맥락 있는 시장 인텔리전스</span>야. MCP나 API로 연결해서 너희 AI 에이전트가 우리가 보는 걸 보게 해.' },

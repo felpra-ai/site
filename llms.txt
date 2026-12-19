@@ -14,13 +14,13 @@
 
 - [Prediction ledger hash chain](https://api.felpra.ai/ledger): daily SHA-256 chain with the canonical recipe, recomputable by third parties (JSON).
 - [Ledger anchors](https://blog.felpra.ai/en/anchors/): public anchors timestamped to the Bitcoin blockchain with OpenTimestamps.
-- [All-time track record](https://blog.felpra.ai/en/track-record/all-time/): every closed paper trade since public attestation began (2026-06-16).
+- [Trading journals](https://blog.felpra.ai/en/journal/): each day's closed paper trades one by one, with a full CSV download — losing trades included.
 - [Methodology](https://blog.felpra.ai/en/methodology/): fill model, fees, reporting windows and known biases.
 - [Corrections](https://blog.felpra.ai/en/corrections/): defects found in the record and how they were fixed.
 
 ## Daily content
 
-- [Blog](https://blog.felpra.ai/en/): auto-published market reads, trading journals, weekly track record and volume-surge spotlight (EN mirror; Korean at https://blog.felpra.ai/).
+- [Blog](https://blog.felpra.ai/en/): auto-published market reads, trading journals and volume-surge spotlight (EN mirror; Korean at https://blog.felpra.ai/).
 - [Live stream](https://www.youtube.com/@FELPRA2026/live): 24/7 YouTube broadcast of the agent team.
 
 ## Policies
