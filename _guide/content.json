@@ -1,0 +1,567 @@
+{
+  "_comment": "FELPRA 이용 가이드 내용(한·영). 고친 뒤 python _guide/build.py 로 guide/ 를 다시 만든다. 사실 주장은 sources 의 공식 문서(확인 날짜)와 실제 MCP 응답에 근거한다 — 확인하지 못한 연결 경로는 적지 않는다. 규칙 = _guide/README.md",
+  "site": {
+    "base": "https://felpra.ai",
+    "mcp_url": "https://api.felpra.ai/mcp",
+    "verified_on": "2026-12-21",
+    "free_daily": "1,500",
+    "free_minute": "60",
+    "free_tools": 17
+  },
+  "ui": {
+    "copy": {"ko": "복사", "en": "Copy"},
+    "copied": {"ko": "복사됨 ✓", "en": "Copied ✓"},
+    "copied_status": {"ko": "클립보드에 복사했습니다.", "en": "Copied to the clipboard."},
+    "copy_failed": {"ko": "복사하지 못했습니다. 글자를 직접 선택해 복사해 주세요.", "en": "Could not copy. Select the text and copy it yourself."},
+    "mcp_label": {"ko": "FELPRA MCP 주소", "en": "FELPRA MCP address"},
+    "url_hint": {"ko": "어느 AI에서나 이 주소 하나를 씁니다. 무료 이용에는 API 키와 회원가입이 필요 없습니다. 주소를 복사만 해서는 연결되지 않습니다 — 아래 안내대로 AI 설정에 넣어야 합니다.", "en": "Every AI uses this one address. Free use needs no API key and no sign-up. Copying it is not connecting: add it in your AI's settings as shown below."},
+    "first_question": {"ko": "첫 질문으로 확인하기", "en": "Check with a first question"},
+    "copy_question": {"ko": "질문 복사", "en": "Copy question"},
+    "copy_other": {"ko": "영어 질문 복사", "en": "Copy the Korean version"},
+    "other_lang_q": {"ko": "영어:", "en": "Korean:"},
+    "how_to_check": {"ko": "이렇게 확인하세요", "en": "What to look for"},
+    "see_guide": {"ko": "연결 방법 보기", "en": "See the guide"},
+    "skill_version": {"ko": "최신 버전", "en": "Latest version"},
+    "skill_updated": {"ko": "갱신", "en": "updated"},
+    "skill_file": {"ko": "파일", "en": "File"},
+    "skill_latest": {"ko": "(항상 최신판)", "en": "(always the latest)"},
+    "skill_more": {"ko": "자세히", "en": "More"},
+    "skill_download": {"ko": "스킬 ZIP 내려받기", "en": "Download the skill ZIP"},
+    "ex_expect": {"ko": "예상 결과", "en": "What you get"},
+    "ex_tools": {"ko": "관련 도구", "en": "Tools"},
+    "ex_time": {"ko": "기준 시각", "en": "Data time"},
+    "comic_zoom": {"ko": "크게 보기", "en": "Enlarge page"},
+    "prev_page": {"ko": "이전", "en": "Previous"},
+    "next_page": {"ko": "다음", "en": "Next"},
+    "comic_h": {"ko": "인스타툰으로 보기", "en": "See it as a comic"},
+    "comic_note": {"ko": "인스타툰은 이 페이지의 글과 같은 내용입니다. 이미지가 보이지 않아도 글만으로 따라 할 수 있습니다.", "en": "The comic shows the same steps as the text on this page; the text alone is enough to follow along."},
+    "guide_menu": {"ko": "이용 가이드", "en": "Guide"},
+    "docs_checked": {"ko": "공식 문서 확인", "en": "Official docs checked"},
+    "not_live": {"ko": "실제 계정 연결은 아직 확인 전 · 공식 문서 기준", "en": "Not yet tested with a real account · based on official docs"},
+    "prev": {"ko": "이전", "en": "Previous"},
+    "next": {"ko": "다음", "en": "Next"},
+    "checked_on": {"ko": "확인", "en": "checked"},
+    "sources": {"ko": "출처", "en": "Sources"},
+    "sources_note": {"ko": "메뉴 이름과 요금제 조건은 각 회사가 정하고 바꿀 수 있습니다. 화면이 이 안내와 다르면 위 공식 문서가 우선입니다.", "en": "Menu names and plan conditions belong to each company and can change. If your screen differs from this guide, the official docs above take precedence."},
+    "disclaimer": {"ko": "FELPRA는 개인이 운영하는 공개 베타 서비스로, 시장 맥락과 기록을 연구용 정보로 제공합니다. 투자 권유나 매수·매도 추천이 아니며 수익을 보장하지 않습니다. 포지션·거래·손익은 실시간 시세로 체결을 가정한 모의 거래(페이퍼 트레이딩) 기록이고 수수료·세금은 반영하지 않습니다. 투자 판단과 그 결과의 책임은 이용자에게 있습니다. <a href='https://felpra.ai/terms' data-xlang>이용약관</a> · <a href='https://felpra.ai/privacy' data-xlang>개인정보처리방침</a>", "en": "FELPRA is a public beta run by an individual. It provides market context and records as research information. It is not investment advice or a recommendation to buy or sell, and it guarantees no returns. Positions, trades and P&amp;L are paper trading: simulated fills at live market prices, fees and taxes not included. Investment decisions and their outcomes are your responsibility. <a href='https://felpra.ai/terms' data-xlang>Terms</a> · <a href='https://felpra.ai/privacy' data-xlang>Privacy</a>"},
+    "close": {"ko": "닫기", "en": "Close"}
+  },
+  "nav": [
+    {"slug": "", "label": {"ko": "시작하기", "en": "Start here"}},
+    {"slug": "chatgpt", "label": "ChatGPT"},
+    {"slug": "claude", "label": "Claude"},
+    {"slug": "gemini", "label": "Gemini"},
+    {"slug": "grok", "label": "Grok"},
+    {"slug": "skills", "label": {"ko": "스킬 설치", "en": "Skills"}},
+    {"slug": "examples", "label": {"ko": "질문 예시", "en": "Example questions"}},
+    {"slug": "faq", "label": {"ko": "자주 묻는 질문", "en": "FAQ"}},
+    {"slug": "instagram", "label": {"ko": "인스타툰", "en": "Comics"}, "group": "more", "no_pn": true},
+    {"slug": "blog", "label": {"ko": "블로그", "en": "Blog"}, "group": "more", "no_pn": true},
+    {"slug": "youtube", "label": {"ko": "유튜브", "en": "YouTube"}, "group": "more", "no_pn": true}
+  ],
+  "pages": {
+    "": {
+      "schema": "collection",
+      "seo_title": {"ko": "FELPRA 이용 가이드 — 사용하는 AI에 FELPRA 연결하기", "en": "FELPRA guide — connect FELPRA to the AI you use"},
+      "description": {"ko": "ChatGPT, Claude, Gemini, Grok에 FELPRA MCP(https://api.felpra.ai/mcp)를 연결하는 방법. 무료 이용은 API 키와 회원가입 없이 가능합니다. 서비스별 연결 조건, 첫 질문, 스킬 설치, 질문 예시, 자주 묻는 질문.", "en": "How to connect FELPRA's MCP server (https://api.felpra.ai/mcp) to ChatGPT, Claude, Gemini and Grok. Free use needs no API key or sign-up. Requirements per service, a first question, the skill, example questions and FAQ."},
+      "label": "GUIDE",
+      "h1": {"ko": "사용하고 있는 AI에 FELPRA를 연결해 보세요.", "en": "Connect FELPRA to the AI you already use."},
+      "lead": {"ko": "평소 사용하는 AI에 FELPRA를 연결하면 금융시장의 흐름과 데이터를 자연어로 확인할 수 있습니다.", "en": "Connect FELPRA to the AI you use every day, and you can ask about market conditions and data in plain language."},
+      "verified": {"docs": "2026-12-21"},
+      "blocks": [
+        {"t": "url"},
+        {"t": "steps3", "id": "how", "h": {"ko": "연결은 세 단계입니다", "en": "Three steps"}, "items": [
+          {"h": {"ko": "주소 복사", "en": "Copy the address"}, "p": {"ko": "위의 FELPRA MCP 주소를 복사합니다.", "en": "Copy the FELPRA MCP address above."}},
+          {"h": {"ko": "AI에 추가", "en": "Add it to your AI"}, "p": {"ko": "사용하는 AI의 커넥터·앱·플러그인 설정에 붙여 넣습니다. 메뉴 이름과 조건은 AI마다 다릅니다.", "en": "Paste it into your AI's connector, app or plugin settings. Menu names and requirements differ by AI."}},
+          {"h": {"ko": "질문", "en": "Ask"}, "p": {"ko": "FELPRA를 켜고 질문합니다. 답에 데이터 기준 시각이 함께 나오는지 확인합니다.", "en": "Turn FELPRA on and ask. Check that the answer carries the time of the data."}}
+        ]},
+        {"t": "cards", "id": "choose", "h": {"ko": "내 AI 고르기", "en": "Pick your AI"}, "p": {"ko": "연결 조건은 서비스와 요금제, 지역, 관리자 설정에 따라 다릅니다. 아래 내용은 {verified_on}에 각 회사의 공식 문서로 확인했습니다.", "en": "What you need depends on the service, your plan, your region and admin settings. Everything below was checked against each company's official docs on {verified_on}."}, "note": {"ko": "로고 대신 이름을 적었습니다. ChatGPT, Claude, Gemini, Grok은 각 회사의 상표이며, FELPRA는 이 회사들과 제휴 관계가 아닙니다.", "en": "Names are shown instead of logos. ChatGPT, Claude, Gemini and Grok are trademarks of their companies; FELPRA is not affiliated with them."}},
+        {"t": "table", "id": "mcp-or-skill", "h": {"ko": "MCP와 스킬, 무엇을 설치하나요?", "en": "MCP or skill: what do I install?"},
+          "cols": [{"ko": "구분", "en": ""}, {"ko": "MCP 연결", "en": "MCP connection"}, {"ko": "스킬", "en": "Skill"}],
+          "rows": [
+            [{"ko": "하는 일", "en": "What it does"}, {"ko": "AI가 FELPRA 서버에서 데이터를 가져오게 합니다.", "en": "Lets your AI fetch data from FELPRA."}, {"ko": "AI가 FELPRA 데이터를 어떻게 읽고 전할지 알려 주는 지침(SKILL.md)입니다.", "en": "Instructions (SKILL.md) on how your AI should read and quote FELPRA data."}],
+            [{"ko": "꼭 필요한가요", "en": "Required?"}, {"ko": "필수", "en": "Yes"}, {"ko": "선택", "en": "Optional"}],
+            [{"ko": "어디에 넣나요", "en": "Where it goes"}, {"ko": "ChatGPT·Claude·Gemini의 커넥터·앱·플러그인 설정, Grok API 요청", "en": "Connector, app or plugin settings in ChatGPT, Claude or Gemini; the request in the Grok API"}, {"ko": "Claude, Claude Code, 스킬 형식을 읽는 에이전트", "en": "Claude, Claude Code and agents that read the skill format"}]
+          ],
+          "note": {"ko": "처음에는 MCP만 연결해도 됩니다. 스킬은 <a href='/guide/skills/'>스킬 설치</a>에서 다룹니다.", "en": "Connecting MCP alone is enough to start. The skill is covered in <a href='/guide/skills/'>Skills</a>."}},
+        {"t": "section", "id": "free", "h": {"ko": "무료로 쓸 수 있는 범위", "en": "What the free plan covers"},
+          "list": [
+            {"ko": "API 키·회원가입 없이 공개 도구 {free_tools}개(시장 맥락, 위치지도 판단, 예측 원장과 해시 체인 등)를 쓸 수 있습니다.", "en": "{free_tools} public tools (market context, position map readings, the prediction ledger and its hash chain and more) with no API key and no sign-up."},
+            {"ko": "호출 한도는 IP 기준 하루 {free_daily}회, 분당 {free_minute}회입니다. 같은 IP를 여러 사람이 쓰면 한도를 함께 씁니다.", "en": "Limits: {free_daily} calls a day and {free_minute} a minute per IP address. People sharing one IP share the limit."},
+            {"ko": "더 많은 호출과 추가 데이터가 필요하면 Pro(API 키 필요)가 있습니다. 한도와 내용은 <a href='https://api.felpra.ai/pricing' data-xlang>요금·호출 한도</a> 페이지가 정본입니다.", "en": "Pro (API key required) adds higher limits and more data. The <a href='https://api.felpra.ai/pricing' data-xlang>pricing &amp; limits</a> page is the reference."},
+            {"ko": "ChatGPT·Claude·Gemini 구독료나 Grok API 사용료는 FELPRA와 별도로 각 회사에 냅니다.", "en": "Subscriptions to ChatGPT, Claude or Gemini and Grok API usage are billed by those companies, separately from FELPRA."}
+          ]},
+        {"t": "links", "id": "next", "h": {"ko": "다음으로 볼 것", "en": "Where to go next"}, "items": [
+          {"href": "/guide/examples/", "label": {"ko": "질문 예시 10가지", "en": "10 example questions"}, "desc": {"ko": "시장·종목·거시·뉴스·검증 질문을 복사해 바로 써 보세요.", "en": "Copy questions about markets, symbols, macro, news and verification."}},
+          {"href": "/guide/faq/", "label": {"ko": "자주 묻는 질문", "en": "FAQ"}, "desc": {"ko": "무료 여부, 모바일, 연결이 안 될 때, 데이터 갱신 시각.", "en": "Pricing, mobile, troubleshooting and data freshness."}},
+          {"href": "/guide/skills/", "label": {"ko": "스킬 설치", "en": "Skills"}, "desc": {"ko": "Claude·Claude Code에 FELPRA 스킬을 더하는 방법.", "en": "Add the FELPRA skill to Claude or Claude Code."}},
+          {"href": "/guide/blog/", "label": {"ko": "블로그와 유튜브", "en": "Blog and YouTube"}, "desc": {"ko": "매일 남기는 시장 기록과 24시간 방송.", "en": "Daily market records and a 24/7 stream."}}
+        ]}
+      ]
+    },
+    "chatgpt": {
+      "schema": "howto",
+      "seo_title": {"ko": "ChatGPT에 FELPRA 연결하기", "en": "Connect FELPRA to ChatGPT"},
+      "description": {"ko": "ChatGPT의 플러그인 메뉴에서 ‘맞춤형 MCP 서버 추가’로 FELPRA(https://api.felpra.ai/mcp)를 연결하는 방법. 공식 문서가 안내하는 요금제(Business·Enterprise·Edu), 첫 질문, 문제 해결, 연결 해제.", "en": "Add FELPRA (https://api.felpra.ai/mcp) to ChatGPT with “Add custom MCP server” in Plugins: the plans the official docs name (Business, Enterprise/Edu), a first question, troubleshooting and removal."},
+      "label": "GUIDE · ChatGPT",
+      "h1": {"ko": "ChatGPT에 FELPRA 연결하기", "en": "Connect FELPRA to ChatGPT"},
+      "lead": {"ko": "ChatGPT에서는 맞춤형 MCP 서버를 플러그인으로 추가합니다. 추가는 chatgpt.com 웹에서만 할 수 있고, 공식 문서는 Business와 Enterprise·Edu 요금제를 안내합니다.", "en": "In ChatGPT you add a custom MCP server as a plugin. Adding works on chatgpt.com on the web only, and the official docs cover the Business and Enterprise/Edu plans."},
+      "verified": {"docs": "2026-12-21", "live": false},
+      "card": {
+        "mark": "GPT", "name": "ChatGPT",
+        "tags": [{"label": {"ko": "웹에서 추가", "en": "Add on the web"}}, {"label": {"ko": "관리자 권한 필요", "en": "Admin rights needed"}, "kind": "warn"}],
+        "rows": [
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "chatgpt.com 웹(추가는 웹에서만)", "en": "chatgpt.com on the web (adding is web only)"}},
+          {"k": {"ko": "요금제", "en": "Plans"}, "v": {"ko": "Business, Enterprise·Edu(공식 문서 기준) · Free·Plus·Pro는 문서에 없음", "en": "Business, Enterprise/Edu (per the docs) · Free, Plus and Pro are not mentioned"}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "공식 문서에 안내 없음", "en": "Not covered by the docs"}},
+          {"k": {"ko": "대상", "en": "For"}, "v": {"ko": "일반 사용자 · 워크스페이스 관리자가 추가", "en": "Everyday users · a workspace admin adds it"}},
+          {"k": {"ko": "FELPRA", "en": "FELPRA"}, "v": {"ko": "무료 · API 키 없음", "en": "Free · no API key"}}
+        ]
+      },
+      "blocks": [
+        {"t": "facts", "h": {"ko": "연결 조건", "en": "Requirements"}, "items": [
+          {"k": {"ko": "추가할 수 있는 사람", "en": "Who can add it"}, "v": {"ko": "<b>Business</b>: 워크스페이스 관리자·소유자. <b>Enterprise·Edu</b>: 관리자·소유자, 또는 ‘Create plugins with MCPs’ 권한을 받은 사용자.", "en": "<b>Business</b>: workspace admins and owners. <b>Enterprise/Edu</b>: admins and owners, or users given the “Create plugins with MCPs” permission."}},
+          {"k": {"ko": "다른 요금제", "en": "Other plans"}, "v": {"ko": "Free·Plus·Pro에서 되는지는 공식 문서에 나와 있지 않아 안내하지 않습니다.", "en": "The official docs do not say whether Free, Plus or Pro can do this, so we don't claim it."}},
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "chatgpt.com 웹. 추가는 웹에서만 됩니다. 개발자 모드는 필요 없습니다.", "en": "chatgpt.com on the web; adding is web only. Developer Mode is not needed."}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "모바일 앱에서의 사용은 공식 문서에 안내가 없습니다.", "en": "Use in the mobile apps is not covered by the official docs."}},
+          {"k": {"ko": "FELPRA 쪽", "en": "On FELPRA's side"}, "v": {"ko": "무료 · API 키·회원가입 없음. 인증을 묻는 화면이 나오면 아래 5단계를 보세요.", "en": "Free · no API key, no sign-up. If you are asked about authentication, see step 5 below."}}
+        ]},
+        {"t": "comics"},
+        {"t": "section", "id": "connect", "howto": true, "h": {"ko": "연결하기", "en": "Connect"}, "steps": [
+          {"ko": "<a href='https://chatgpt.com/plugins' target='_blank' rel='noopener'>chatgpt.com/plugins</a>(플러그인)를 엽니다.", "en": "Open <a href='https://chatgpt.com/plugins' target='_blank' rel='noopener'>chatgpt.com/plugins</a> (Plugins)."},
+          {"ko": "<b>+</b>를 누르고 <b>맞춤형 MCP 서버 추가</b>(Add custom MCP server)를 고릅니다.", "en": "Press <b>+</b> and choose <b>Add custom MCP server</b>."},
+          {"ko": "이름과 설명을 적습니다. 예: 이름 <code>FELPRA</code>, 설명 <code>금융시장 맥락 데이터</code>.", "en": "Enter a name and description, for example <code>FELPRA</code> and <code>Market context data</code>."},
+          {"text": {"ko": "<b>연결</b>(Connection)을 고르고 아래 주소를 붙여 넣습니다. 끝의 <code>/mcp</code>까지 넣어야 합니다.", "en": "Choose <b>Connection</b> and paste the address below, including the <code>/mcp</code> at the end."}, "url": true},
+          {"ko": "인증을 설정합니다. FELPRA 무료 이용은 로그인이 필요 없습니다. OAuth로 연결되면 FELPRA 동의 화면에서 <b>무료로 연결</b>을 누릅니다 — 이메일이나 개인정보를 묻지 않습니다.", "en": "Set up authentication. Free FELPRA use needs no sign-in. If it connects with OAuth, press <b>Connect free</b> on FELPRA's consent screen; it asks for no email or personal details."},
+          {"ko": "위험 안내를 읽고 <b>이해했으며 계속 진행하겠습니다</b>(I understand and want to continue)를 체크한 뒤 <b>플러그인으로 만들기</b>(Create as a plugin)를 누릅니다.", "en": "Read the risk notice, tick <b>I understand and want to continue</b> and press <b>Create as a plugin</b>."},
+          {"ko": "표시되는 도구 목록을 확인합니다. 무료로 공개된 FELPRA 도구는 {free_tools}개입니다(get_system_card, get_daily_brief 등).", "en": "Review the tool list. FELPRA's free plan has {free_tools} tools (get_system_card, get_daily_brief and others)."}
+        ]},
+        {"t": "section", "id": "use", "h": {"ko": "대화에서 쓰기", "en": "Use it in a chat"}, "steps": [
+          {"ko": "새 대화를 엽니다.", "en": "Start a new chat."},
+          {"ko": "<b>@</b>를 입력하고 FELPRA 플러그인을 고른 뒤 질문합니다. 고른 플러그인은 그 메시지에 적용됩니다.", "en": "Type <b>@</b>, pick the FELPRA plugin and ask. The plugin you pick applies to that message."}
+        ]},
+        {"t": "question", "id": "first-question", "q": {"ko": "FELPRA로 오늘 시장 요약과 데이터 기준 시각을 알려줘.", "en": "Use FELPRA to summarize today's markets and tell me the data time."},
+          "check": [
+            {"ko": "답에 <b>데이터 기준 시각</b>(data_as_of)과 기준(basis — 장중 intraday, 직전 거래일 last_session, 지연 delayed)이 함께 나오는지", "en": "The answer gives the <b>data time</b> (data_as_of) and its basis (intraday, last_session or delayed)"},
+            {"ko": "투자 권유가 아니라는 안내가 함께 나오는지", "en": "It mentions that this is not investment advice"},
+            {"ko": "가격이 절대값이 아니라 퍼센트 변화·지표로 나오는지(FELPRA는 절대 가격을 주지 않습니다)", "en": "Prices appear as percent changes or indicators, not absolute prices (FELPRA serves none)"}
+          ]},
+        {"t": "section", "id": "troubleshoot", "h": {"ko": "안 될 때", "en": "Troubleshooting"}, "list": [
+          {"ko": "플러그인 메뉴가 없거나 <b>Disabled by admin</b>이 보이면 관리자가 허용해야 합니다. Business는 워크스페이스 설정, Enterprise는 관리 콘솔의 플러그인 화면에서 처리합니다.", "en": "If there is no Plugins menu or you see <b>Disabled by admin</b>, an admin has to allow it: Workspace settings (Business) or the Admin Console (Enterprise), under Plugins."},
+          {"ko": "주소가 <code>{mcp_url}</code>인지, 끝의 <code>/mcp</code>가 빠지지 않았는지 확인합니다.", "en": "Check that the address is <code>{mcp_url}</code>, with <code>/mcp</code> at the end."},
+          {"ko": "도구 목록이 예전 그대로면 플러그인 화면에서 <b>새로고침</b>(Refresh)을 누릅니다.", "en": "If the tool list looks out of date, press <b>Refresh</b> on the plugin's page."},
+          {"ko": "질문에 FELPRA가 쓰이지 않으면 <b>@</b>로 FELPRA 플러그인을 고른 메시지인지 확인합니다.", "en": "If FELPRA is not used, make sure you picked the FELPRA plugin with <b>@</b> in that message."},
+          {"ko": "무료 한도는 IP 기준 하루 {free_daily}회, 분당 {free_minute}회입니다. 회사 네트워크처럼 같은 IP를 여러 사람이 쓰면 한도를 함께 씁니다.", "en": "The free limit is {free_daily} calls a day and {free_minute} a minute per IP; people on one office network share it."}
+        ], "code": [{"label": {"ko": "개발자라면 MCP Inspector로 서버 응답을 직접 볼 수 있습니다(공식 문서가 안내하는 도구).", "en": "Developers can inspect the server with MCP Inspector, the tool the official docs suggest."}, "text": "npx @modelcontextprotocol/inspector@latest"}]},
+        {"t": "section", "id": "disconnect", "h": {"ko": "연결 해제", "en": "Disconnect"}, "list": [
+          {"ko": "설정 › 플러그인에서 FELPRA를 끄거나 지웁니다.", "en": "Turn FELPRA off or remove it in Settings › Plugins."},
+          {"ko": "워크스페이스 전체에서 빼려면 관리자가 워크스페이스 설정(Enterprise는 관리 콘솔) › 플러그인에서 처리합니다.", "en": "To remove it for the whole workspace, an admin does it under Workspace settings (Enterprise: Admin Console) › Plugins."}
+        ]}
+      ],
+      "sources": [
+        {"title": {"ko": "OpenAI 도움말: ChatGPT에 맞춤 MCP 서버 연결하기", "en": "OpenAI Help: connecting custom MCP servers in ChatGPT"}, "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt", "checked": "2026-12-21", "expect": ["custom MCP"]},
+        {"title": {"ko": "OpenAI 개발자 문서: 플러그인 연결·시험", "en": "OpenAI developer docs: connect and test your plugin"}, "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt", "checked": "2026-12-21", "expect": ["MCP"]},
+        {"title": {"ko": "OpenAI 도움말: ChatGPT의 연결된 앱", "en": "OpenAI Help: connected apps in ChatGPT"}, "url": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt", "checked": "2026-12-21", "expect": []}
+      ]
+    },
+    "claude": {
+      "schema": "howto",
+      "seo_title": {"ko": "Claude에 FELPRA 연결하기", "en": "Connect FELPRA to Claude"},
+      "description": {"ko": "Claude의 맞춤 커넥터로 FELPRA(https://api.felpra.ai/mcp)를 연결하는 방법. 무료 요금제 포함 모든 요금제, 대화에서 켜기, 모바일, 문제 해결, 연결 해제, Claude Code 명령.", "en": "Add FELPRA (https://api.felpra.ai/mcp) as a custom connector in Claude, on every plan including Free: turning it on in a chat, mobile, troubleshooting, removal and Claude Code commands."},
+      "label": "GUIDE · Claude",
+      "h1": {"ko": "Claude에 FELPRA 연결하기", "en": "Connect FELPRA to Claude"},
+      "lead": {"ko": "Claude에서는 FELPRA를 맞춤 커넥터로 추가합니다. 무료(Free) 요금제를 포함한 모든 요금제에서 쓸 수 있고, 웹이나 데스크톱 앱에서 추가하면 모바일 앱에서도 씁니다.", "en": "In Claude you add FELPRA as a custom connector. It works on every plan, Free included; add it on the web or in the desktop app and it is available in the mobile apps too."},
+      "verified": {"docs": "2026-12-21", "live": {"date": "2026-12-21", "note": {"ko": "실제 연결로 도구 호출 확인", "en": "Tool calls confirmed on a live connection"}}},
+      "card": {
+        "mark": "Cl", "name": "Claude",
+        "tags": [{"label": {"ko": "무료 요금제 가능", "en": "Works on Free"}, "kind": "ok"}, {"label": {"ko": "실제 연결 확인", "en": "Tested live"}, "kind": "ok"}],
+        "rows": [
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "claude.ai 웹·데스크톱 앱에서 추가", "en": "Add on claude.ai or in the desktop app"}},
+          {"k": {"ko": "요금제", "en": "Plans"}, "v": {"ko": "Free, Pro, Max, Ultra, Team, Enterprise · Free는 맞춤 커넥터 1개까지", "en": "Free, Pro, Max, Ultra, Team, Enterprise · Free allows one custom connector"}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "추가한 커넥터를 iOS·Android 앱에서 사용", "en": "Use added connectors in the iOS and Android apps"}},
+          {"k": {"ko": "대상", "en": "For"}, "v": {"ko": "일반 사용자 · Team·Enterprise는 소유자가 먼저 추가", "en": "Everyday users · on Team and Enterprise an owner adds it first"}},
+          {"k": {"ko": "FELPRA", "en": "FELPRA"}, "v": {"ko": "무료 · API 키 없음", "en": "Free · no API key"}}
+        ]
+      },
+      "blocks": [
+        {"t": "facts", "h": {"ko": "연결 조건", "en": "Requirements"}, "items": [
+          {"k": {"ko": "요금제", "en": "Plans"}, "v": {"ko": "Free, Pro, Max, Ultra, Team, Enterprise. <b>Free 요금제는 맞춤 커넥터를 1개까지</b> 추가할 수 있습니다.", "en": "Free, Pro, Max, Ultra, Team, Enterprise. <b>The Free plan allows one custom connector.</b>"}},
+          {"k": {"ko": "Team·Enterprise", "en": "Team and Enterprise"}, "v": {"ko": "<b>Team</b>: 소유자(Owner·Primary Owner)가 조직에 추가합니다. <b>Enterprise</b>: 소유자, 또는 라이브러리 관리 권한(Manage access to Libraries)이 있는 역할이 추가합니다. 그다음 각 사용자가 직접 연결해 씁니다.", "en": "<b>Team</b>: an Owner or Primary Owner adds it for the organization. <b>Enterprise</b>: owners, or a role with Manage access to Libraries. Each user then connects it for themselves."}},
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "claude.ai 웹 또는 데스크톱 앱에서 추가합니다. 모바일 앱에서 추가하는 기능은 베타입니다.", "en": "Add it on claude.ai or in the desktop app. Adding from the mobile apps is in beta."}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "웹·데스크톱에서 추가한 커넥터를 iOS·Android 앱에서 쓸 수 있습니다.", "en": "Connectors added on the web or desktop work in the iOS and Android apps."}},
+          {"k": {"ko": "주소 조건", "en": "Address"}, "v": {"ko": "커넥터 주소는 HTTPS(443 포트)여야 합니다. FELPRA 주소는 이 조건을 충족합니다.", "en": "Connector addresses must be HTTPS on port 443; FELPRA's address is."}}
+        ]},
+        {"t": "comics"},
+        {"t": "section", "id": "connect", "howto": true, "h": {"ko": "연결하기", "en": "Connect"}, "steps": [
+          {"ko": "<a href='https://claude.ai/customize/connectors' target='_blank' rel='noopener'>claude.ai/customize/connectors</a>(커넥터 설정)를 엽니다.", "en": "Open <a href='https://claude.ai/customize/connectors' target='_blank' rel='noopener'>claude.ai/customize/connectors</a>."},
+          {"ko": "<b>+ Add</b>를 누르고 <b>Add custom connector</b>(맞춤 커넥터 추가)를 고릅니다.", "en": "Press <b>+ Add</b> and choose <b>Add custom connector</b>."},
+          {"text": {"ko": "아래 주소를 붙여 넣고 <b>Continue</b>를 누릅니다.", "en": "Paste the address below and press <b>Continue</b>."}, "url": true},
+          {"ko": "이름을 확인합니다(예: FELPRA). 로그인 방식(Sign-in method)은 <b>No sign-in</b>을 골라도 됩니다. OAuth를 고르면 FELPRA 동의 화면에서 <b>무료로 연결</b>을 누릅니다.", "en": "Check the name (for example FELPRA). For Sign-in method you can choose <b>No sign-in</b>. If you choose OAuth, press <b>Connect free</b> on FELPRA's consent screen."},
+          {"ko": "<b>Add</b>를 누릅니다. <b>Connect</b> 버튼이 보이면 눌러 연결을 마칩니다.", "en": "Press <b>Add</b>. If a <b>Connect</b> button appears, press it to finish."}
+        ], "note": {"ko": "화면이 <b>Add › Custom › Web</b> 순서로 나오는 계정도 있습니다. 이때는 이름과 주소를 넣고 Continue를 누른 뒤, 인증(Authentication)에서 <b>No sign in</b>(또는 Sign in now)을 고르고 Add를 누릅니다.", "en": "Some accounts show <b>Add › Custom › Web</b> instead. Enter the name and address, press Continue, choose <b>No sign in</b> (or Sign in now) under Authentication and press Add."}},
+        {"t": "section", "id": "use", "h": {"ko": "대화에서 쓰기", "en": "Use it in a chat"}, "steps": [
+          {"ko": "대화창 왼쪽 아래 <b>+</b>(또는 <b>/</b>)를 누르고 <b>Connectors</b>에서 FELPRA를 켭니다. 이 설정은 대화마다 따로 적용됩니다.", "en": "Press <b>+</b> at the lower left of the chat box (or type <b>/</b>) and turn FELPRA on under <b>Connectors</b>. This is set per conversation."},
+          {"ko": "도구 사용 방식(Tool access)이 기본값 <b>Auto</b>인지 확인합니다. Claude가 FELPRA를 쓰지 않으면 질문에 ‘FELPRA로’를 넣어 요청합니다.", "en": "Check that Tool access is on the default, <b>Auto</b>. If Claude does not use FELPRA, ask with “Use FELPRA to …”."}
+        ]},
+        {"t": "question", "id": "first-question", "q": {"ko": "FELPRA로 오늘 시장 요약과 데이터 기준 시각을 알려줘.", "en": "Use FELPRA to summarize today's markets and tell me the data time."},
+          "check": [
+            {"ko": "답에 FELPRA 도구를 부른 표시(예: get_daily_brief)가 보이는지 — 화면에 따라 접혀 있을 수 있습니다", "en": "A FELPRA tool call (for example get_daily_brief) shows in the answer; it may be collapsed"},
+            {"ko": "<b>데이터 기준 시각</b>(data_as_of)과 기준(basis)이 함께 나오는지", "en": "The <b>data time</b> (data_as_of) and basis are given"},
+            {"ko": "투자 권유가 아니라는 안내가 함께 나오는지", "en": "It mentions that this is not investment advice"}
+          ]},
+        {"t": "section", "id": "troubleshoot", "h": {"ko": "안 될 때", "en": "Troubleshooting"}, "list": [
+          {"ko": "<b>추가했는데 쓰지 않아요</b>: 그 대화의 + › Connectors에서 FELPRA가 켜져 있는지 봅니다. 커넥터는 대화마다 켭니다.", "en": "<b>Added but not used</b>: check that FELPRA is on under + › Connectors in that conversation; connectors are turned on per conversation."},
+          {"ko": "<b>Free 요금제에서 추가가 안 돼요</b>: 맞춤 커넥터는 1개까지입니다. 다른 맞춤 커넥터를 지우거나 유료 요금제를 씁니다.", "en": "<b>Can't add on Free</b>: the Free plan allows one custom connector. Remove the other one or use a paid plan."},
+          {"ko": "<b>Team·Enterprise에서 Add가 없어요</b>: 조직 소유자가 먼저 커넥터를 추가해야 합니다.", "en": "<b>No Add on Team or Enterprise</b>: an organization owner has to add the connector first."},
+          {"ko": "<b>주소 오류</b>: <code>{mcp_url}</code> 전체를 넣었는지 확인합니다.", "en": "<b>Address error</b>: make sure you entered all of <code>{mcp_url}</code>."},
+          {"ko": "<b>설정을 바꾸고 싶어요</b>: 커넥터 설정은 지우고 다시 추가하는 방식으로 바꿉니다.", "en": "<b>Changing settings</b>: remove the connector and add it again."}
+        ]},
+        {"t": "section", "id": "disconnect", "h": {"ko": "연결 해제", "en": "Disconnect"}, "list": [
+          {"ko": "<a href='https://claude.ai/customize/connectors/yours' target='_blank' rel='noopener'>claude.ai/customize/connectors/yours</a>에서 FELPRA 옆 <b>⋯</b> › <b>Remove</b>를 누릅니다.", "en": "On <a href='https://claude.ai/customize/connectors/yours' target='_blank' rel='noopener'>claude.ai/customize/connectors/yours</a>, press <b>⋯</b> next to FELPRA › <b>Remove</b>."},
+          {"ko": "OAuth로 연결했다면 <b>Disconnect</b>로 연결만 끊을 수도 있습니다.", "en": "If you connected with OAuth, <b>Disconnect</b> ends the connection only."}
+        ]},
+        {"t": "section", "id": "claude-code", "h": {"ko": "개발자: Claude Code", "en": "Developers: Claude Code"}, "p": [{"ko": "터미널에서 쓰는 Claude Code에는 명령 한 줄로 추가합니다. 스킬까지 함께 설치하려면 <a href='/guide/skills/'>스킬 설치</a>의 플러그인 명령을 쓰세요.", "en": "In Claude Code (the terminal app), add it with one command. To install the skill together with it, use the plugin command in <a href='/guide/skills/'>Skills</a>."}],
+          "code": [
+            {"label": {"ko": "추가", "en": "Add"}, "text": "claude mcp add --transport http felpra https://api.felpra.ai/mcp"},
+            {"label": {"ko": "확인 (Claude Code 안에서는 /mcp)", "en": "Check (inside Claude Code: /mcp)"}, "text": "claude mcp list"},
+            {"label": {"ko": "삭제", "en": "Remove"}, "text": "claude mcp remove felpra"}
+          ]}
+      ],
+      "sources": [
+        {"title": {"ko": "Claude 도움말: 원격 MCP로 맞춤 커넥터 시작하기", "en": "Claude Help: get started with custom connectors using remote MCP"}, "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "checked": "2026-12-21", "expect": ["custom connector"]},
+        {"title": {"ko": "Claude 도움말: 커넥터로 Claude 기능 넓히기", "en": "Claude Help: use connectors to extend Claude's capabilities"}, "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "checked": "2026-12-21", "expect": []},
+        {"title": {"ko": "Claude Code 문서: MCP", "en": "Claude Code docs: MCP"}, "url": "https://code.claude.com/docs/en/mcp", "checked": "2026-12-21", "expect": ["claude mcp add"]}
+      ]
+    },
+    "gemini": {
+      "schema": "howto",
+      "seo_title": {"ko": "Gemini에 FELPRA 연결하기", "en": "Connect FELPRA to Gemini"},
+      "description": {"ko": "Gemini 웹의 맞춤 앱(Custom apps)으로 FELPRA(https://api.felpra.ai/mcp)를 연결하는 방법과 이용 조건(미국·만 18세 이상·개인 계정·영어), 개발자용 Gemini CLI 명령, 연결 해제.", "en": "Add FELPRA (https://api.felpra.ai/mcp) as a custom app in Gemini on the web: the requirements (US, 18+, personal account, English), Gemini CLI commands for developers, and removal."},
+      "label": "GUIDE · Gemini",
+      "h1": {"ko": "Gemini에 FELPRA 연결하기", "en": "Connect FELPRA to Gemini"},
+      "lead": {"ko": "Gemini 웹에서는 ‘맞춤 앱’(Custom apps)으로 MCP 서버를 연결합니다. 공식 문서 기준으로 미국에 있는 만 18세 이상 개인 Google 계정이 영어로 쓸 때만 제공됩니다. 개발자는 Gemini CLI로도 연결할 수 있습니다.", "en": "In Gemini on the web you connect an MCP server as a custom app. Per the official docs it is offered only to personal Google Accounts of people 18 or older in the US, using Gemini in English. Developers can also connect through the Gemini CLI."},
+      "verified": {"docs": "2026-12-21", "live": false},
+      "card": {
+        "mark": "Ge", "name": "Gemini",
+        "tags": [{"label": {"ko": "미국·영어 전용", "en": "US · English only"}, "kind": "warn"}, {"label": {"ko": "개발자용 CLI", "en": "Developer CLI"}, "kind": "dev"}],
+        "rows": [
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "gemini.google.com 웹(맞춤 앱) · 개발자는 Gemini CLI", "en": "gemini.google.com on the web (custom apps) · developers: Gemini CLI"}},
+          {"k": {"ko": "조건", "en": "Requirements"}, "v": {"ko": "미국, 만 18세 이상, 개인 Google 계정, 영어 · 요금제 조건은 문서에 없음", "en": "US, 18+, personal Google Account, English · no plan named in the docs"}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "웹에서 연결한 뒤 모바일에서도 사용", "en": "Connect on the web, then use it on mobile too"}},
+          {"k": {"ko": "대상", "en": "For"}, "v": {"ko": "조건을 충족하는 일반 사용자 · 개발자(CLI)", "en": "Everyday users who meet the requirements · developers (CLI)"}},
+          {"k": {"ko": "FELPRA", "en": "FELPRA"}, "v": {"ko": "무료 · API 키 없음", "en": "Free · no API key"}}
+        ]
+      },
+      "blocks": [
+        {"t": "facts", "h": {"ko": "연결 조건", "en": "Requirements"}, "items": [
+          {"k": {"ko": "누가 쓸 수 있나요", "en": "Who can use it"}, "v": {"ko": "미국에 있는 만 18세 이상, 개인 Google 계정(회사·학교 계정은 안 됨), Gemini 기록(History) 사용 중, 영어로 사용.", "en": "18 or older and in the US, with a personal Google Account (not work or school), History on, using Gemini in English."}},
+          {"k": {"ko": "요금제", "en": "Plans"}, "v": {"ko": "공식 문서에 요금제 조건은 나와 있지 않습니다.", "en": "The official docs name no plan requirement."}},
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "연결(추가)은 gemini.google.com 웹에서만 됩니다.", "en": "Connecting (adding) works on gemini.google.com on the web only."}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "웹에서 연결하고 나면 모바일과 웹에서 모두 쓸 수 있습니다.", "en": "Once connected on the web, you can use it on mobile and the web."}},
+          {"k": {"ko": "한국에서", "en": "Outside the US"}, "v": {"ko": "조건 밖(한국 계정, 한국어 화면 등)에서는 메뉴가 보이지 않을 수 있습니다. 이 기능의 도움말도 영어로만 제공됩니다.", "en": "Outside these conditions the menu may not appear. The help page for this feature is in English only."}}
+        ]},
+        {"t": "comics"},
+        {"t": "section", "id": "connect", "howto": true, "h": {"ko": "연결하기 (웹)", "en": "Connect (web)"}, "steps": [
+          {"ko": "<a href='https://gemini.google.com' target='_blank' rel='noopener'>gemini.google.com</a>에서 <b>Settings</b>(톱니바퀴)를 엽니다.", "en": "On <a href='https://gemini.google.com' target='_blank' rel='noopener'>gemini.google.com</a>, open <b>Settings</b> (the gear)."},
+          {"ko": "<b>Connected Apps</b>를 엽니다. 화면에 따라 <b>Personal Intelligence</b> › <b>Connected Apps</b>에 있습니다.", "en": "Open <b>Connected Apps</b> (on some screens, <b>Personal Intelligence</b> › <b>Connected Apps</b>)."},
+          {"ko": "<b>Custom apps</b> › <b>Add a custom app</b>을 누릅니다.", "en": "Press <b>Custom apps</b> › <b>Add a custom app</b>."},
+          {"text": {"ko": "아래 주소를 붙여 넣고 <b>Next</b>를 누릅니다. 고급 설정(Advanced features · Show more)은 동적 클라이언트 등록(DCR)을 지원하지 않는 서버에만 필요합니다. FELPRA는 DCR을 지원하므로 비워 둡니다.", "en": "Paste the address below and press <b>Next</b>. Advanced features (Show more) are only for servers without dynamic client registration (DCR); FELPRA supports DCR, so leave them empty."}, "url": true}
+        ]},
+        {"t": "section", "id": "use", "h": {"ko": "대화에서 쓰기", "en": "Use it in a chat"}, "steps": [
+          {"ko": "대화창에 <b>@</b>를 입력하고 FELPRA 앱을 고른 뒤 영어로 질문합니다.", "en": "Type <b>@</b>, pick the FELPRA app and ask in English."}
+        ]},
+        {"t": "question", "id": "first-question", "h": {"ko": "첫 질문으로 확인하기 (영어)", "en": "Check with a first question"}, "q": {"ko": "Use FELPRA to summarize today's markets and tell me the data time.", "en": "Use FELPRA to summarize today's markets and tell me the data time."},
+          "check": [
+            {"ko": "답에 데이터 기준 시각(data_as_of)과 기준(basis)이 함께 나오는지", "en": "The answer gives the data time (data_as_of) and basis"},
+            {"ko": "투자 권유가 아니라는 안내가 함께 나오는지", "en": "It mentions that this is not investment advice"}
+          ]},
+        {"t": "section", "id": "cli", "h": {"ko": "개발자: Gemini CLI", "en": "Developers: Gemini CLI"},
+          "p": [
+            {"ko": "Gemini CLI 공식 문서는 <b>무료(Unpaid) 등급과 Google One 사용자의 Gemini CLI가 2026년 6월 18일 Antigravity CLI로 대체되었다</b>고 안내합니다. 아래 명령은 Gemini CLI를 계속 쓰는 개발자(Gemini API 키 또는 Vertex AI 인증)용입니다. Antigravity CLI에서 원격 MCP를 추가하는 방법은 공식 문서로 확인하지 못해 다루지 않습니다.", "en": "The Gemini CLI docs say that <b>for unpaid-tier and Google One users, Gemini CLI was replaced by Antigravity CLI on June 18, 2026</b>. The commands below are for developers who still use Gemini CLI (with a Gemini API key or Vertex AI). We could not confirm how to add a remote MCP server in Antigravity CLI from its docs, so it is not covered."},
+            {"ko": "Node.js 20 이상이 필요합니다. 설치 뒤 <code>gemini</code>를 실행해 로그인 방식(Google 로그인, Gemini API 키 <code>GEMINI_API_KEY</code>, Vertex AI)을 고릅니다.", "en": "Needs Node.js 20 or later. After installing, run <code>gemini</code> and choose how to sign in (Google sign-in, a Gemini API key in <code>GEMINI_API_KEY</code>, or Vertex AI)."}
+          ],
+          "code": [
+            {"label": {"ko": "설치", "en": "Install"}, "text": "npm install -g @google/gemini-cli"},
+            {"label": {"ko": "FELPRA 추가 (--scope user = 모든 폴더에서 사용 · 빼면 지금 폴더의 프로젝트 설정)", "en": "Add FELPRA (--scope user = every folder; without it, the current project only)"}, "text": "gemini mcp add --scope user --transport http felpra https://api.felpra.ai/mcp"},
+            {"label": {"ko": "확인 — felpra 옆에 Connected가 보이면 연결된 것입니다 (CLI 안에서는 /mcp)", "en": "Check: Connected next to felpra means it works (inside the CLI: /mcp)"}, "text": "gemini mcp list"},
+            {"label": {"ko": "삭제", "en": "Remove"}, "text": "gemini mcp remove --scope user felpra"}
+          ]},
+        {"t": "section", "id": "troubleshoot", "h": {"ko": "안 될 때", "en": "Troubleshooting"}, "list": [
+          {"ko": "<b>Connected Apps나 Custom apps가 안 보여요</b>: 이용 조건(미국, 만 18세 이상, 개인 계정, 영어, 기록 사용)을 모두 충족하는지 확인합니다. 조건 밖이면 메뉴가 나타나지 않을 수 있습니다.", "en": "<b>No Connected Apps or Custom apps</b>: check every requirement (US, 18+, personal account, English, History on). Outside them the menu may not appear."},
+          {"ko": "<b>회사·학교 계정</b>은 지원하지 않습니다. 개인 계정으로 바꿔 로그인합니다.", "en": "<b>Work and school accounts</b> are not supported; sign in with a personal account."},
+          {"ko": "<b>CLI에서 Connected가 아니에요</b>: 주소와 <code>--transport http</code>를 확인합니다. <code>/mcp reload</code>로 다시 불러올 수 있습니다.", "en": "<b>Not Connected in the CLI</b>: check the address and <code>--transport http</code>; <code>/mcp reload</code> reloads servers."}
+        ]},
+        {"t": "section", "id": "disconnect", "h": {"ko": "연결 해제", "en": "Disconnect"}, "list": [
+          {"ko": "웹: 설정 › Connected Apps › Custom apps에서 FELPRA를 끕니다. 지우려면 <b>More details</b> › <b>Remove app</b>, 연결만 끊으려면 <b>Disconnect</b>를 누릅니다.", "en": "Web: turn FELPRA off in Settings › Connected Apps › Custom apps. To delete it, press <b>More details</b> › <b>Remove app</b>; to end the connection only, press <b>Disconnect</b>."},
+          {"ko": "CLI: <code>gemini mcp remove --scope user felpra</code>", "en": "CLI: <code>gemini mcp remove --scope user felpra</code>"}
+        ]}
+      ],
+      "sources": [
+        {"title": {"ko": "Gemini 앱 도움말: 맞춤 앱 연결·관리(영어)", "en": "Gemini Apps Help: connect & manage custom apps"}, "url": "https://support.google.com/gemini/answer/17209137?hl=en", "checked": "2026-12-21", "expect": ["custom app"]},
+        {"title": {"ko": "Gemini CLI 문서: MCP 서버", "en": "Gemini CLI docs: MCP servers"}, "url": "https://geminicli.com/docs/tools/mcp-server/", "checked": "2026-12-21", "expect": ["gemini mcp add", "Antigravity"]},
+        {"title": {"ko": "Gemini CLI 문서: 설치·실행", "en": "Gemini CLI docs: installation and execution"}, "url": "https://geminicli.com/docs/get-started/installation/", "checked": "2026-12-21", "expect": ["@google/gemini-cli"]},
+        {"title": {"ko": "Gemini CLI 문서: 인증", "en": "Gemini CLI docs: authentication"}, "url": "https://geminicli.com/docs/get-started/authentication/", "checked": "2026-12-21", "expect": ["GEMINI_API_KEY"]}
+      ]
+    },
+    "grok": {
+      "schema": "howto",
+      "seo_title": {"ko": "Grok API에 FELPRA 연결하기", "en": "Connect FELPRA to the Grok API"},
+      "description": {"ko": "Grok API(Responses API)의 원격 MCP 도구로 FELPRA(https://api.felpra.ai/mcp)를 연결하는 개발자용 방법. API 키·요금, 파이썬 예제, 결과 확인. Grok 앱의 맞춤 MCP는 공식 문서로 확인하지 못해 다루지 않습니다.", "en": "For developers: connect FELPRA (https://api.felpra.ai/mcp) as a remote MCP tool in the Grok API (Responses API), with API key and pricing notes, a Python example and how to check the result. Custom MCP in the Grok app is not covered: we could not confirm it in official docs."},
+      "label": "GUIDE · Grok",
+      "h1": {"ko": "Grok에 FELPRA 연결하기 (개발자용 API)", "en": "Connect FELPRA to Grok (developer API)"},
+      "lead": {"ko": "Grok은 Grok API에서 원격 MCP 서버를 도구로 붙일 수 있습니다. 코드에서 호출하는 개발자용 방법입니다. Grok 앱(웹·모바일)에서 맞춤 MCP를 추가하는 방법은 공식 문서로 확인하지 못해 안내하지 않습니다 — 채팅창에 주소를 보내는 것만으로는 MCP 연결이 되지 않습니다.", "en": "The Grok API can attach a remote MCP server as a tool. This is a developer route, called from code. We could not confirm a way to add a custom MCP server in the Grok app (web or mobile) from official docs, so it is not covered; sending the address in a chat does not connect MCP."},
+      "verified": {"docs": "2026-12-21", "live": false},
+      "card": {
+        "mark": "Gr", "name": "Grok",
+        "tags": [{"label": {"ko": "개발자용 API", "en": "Developer API"}, "kind": "dev"}],
+        "rows": [
+          {"k": {"ko": "연결 환경", "en": "Where"}, "v": {"ko": "Grok API의 원격 MCP 도구 — 코드에서 호출", "en": "Remote MCP tools in the Grok API, called from code"}},
+          {"k": {"ko": "요금", "en": "Cost"}, "v": {"ko": "Grok API 키·크레딧 필요 · 도구 호출 자체는 무료, 토큰은 과금", "en": "Grok API key and credits needed · the tool call is free, tokens are billed"}},
+          {"k": {"ko": "모바일", "en": "Mobile"}, "v": {"ko": "해당 없음(개발자 API)", "en": "Not applicable (developer API)"}},
+          {"k": {"ko": "대상", "en": "For"}, "v": {"ko": "개발자 · Grok 앱은 확인 전이라 안내 안 함", "en": "Developers · the Grok app is not covered (unconfirmed)"}},
+          {"k": {"ko": "FELPRA", "en": "FELPRA"}, "v": {"ko": "무료 · FELPRA API 키 없음", "en": "Free · no FELPRA API key"}}
+        ]
+      },
+      "blocks": [
+        {"t": "facts", "h": {"ko": "연결 조건", "en": "Requirements"}, "items": [
+          {"k": {"ko": "연결 방식", "en": "How"}, "v": {"ko": "Grok API 요청의 <code>tools</code>에 MCP 서버 주소를 넣습니다. OpenAI 호환 Responses API이고, API 주소는 <code>https://api.grok.com/v1</code>입니다.", "en": "Put the MCP server in the request's <code>tools</code>. It is an OpenAI-compatible Responses API at <code>https://api.grok.com/v1</code>."}},
+          {"k": {"ko": "필요한 것", "en": "You need"}, "v": {"ko": "Grok API 콘솔(<a href='https://console.x.ai' target='_blank' rel='noopener'>console.x.ai</a>)에서 만든 API 키와 충전한 크레딧.", "en": "An API key from the Grok API console (<a href='https://console.x.ai' target='_blank' rel='noopener'>console.x.ai</a>) and loaded credits."}},
+          {"k": {"ko": "요금", "en": "Cost"}, "v": {"ko": "Grok 공식 문서: 원격 MCP 도구 호출 자체에는 요금이 없고, 사용한 토큰에는 요금이 부과됩니다. FELPRA 무료 이용은 무료입니다.", "en": "Per the Grok docs, remote MCP tool calls are not charged, but the tokens used are. FELPRA's free plan is free."}},
+          {"k": {"ko": "전송 방식", "en": "Transport"}, "v": {"ko": "Streamable HTTP와 SSE를 지원합니다. FELPRA는 Streamable HTTP입니다.", "en": "Streamable HTTP and SSE are supported; FELPRA uses Streamable HTTP."}},
+          {"k": {"ko": "지원하지 않는 설정", "en": "Not supported"}, "v": {"ko": "<code>require_approval</code>, <code>connector_id</code>", "en": "<code>require_approval</code>, <code>connector_id</code>"}}
+        ]},
+        {"t": "comics"},
+        {"t": "section", "id": "prepare", "h": {"ko": "준비", "en": "Prepare"}, "steps": [
+          {"ko": "<a href='https://console.x.ai' target='_blank' rel='noopener'>console.x.ai</a>에서 API 키를 만들고 크레딧을 충전합니다.", "en": "Create an API key and load credits at <a href='https://console.x.ai' target='_blank' rel='noopener'>console.x.ai</a>."},
+          {"ko": "키는 <code>XAI_API_KEY</code> 환경 변수에 저장하고, 채팅이나 소스 코드에 붙이지 마세요.", "en": "Keep the key in the <code>XAI_API_KEY</code> environment variable; never paste it into a chat or your source code."},
+          {"text": {"ko": "파이썬에서는 OpenAI SDK를 씁니다.", "en": "In Python, use the OpenAI SDK."}, "code": [{"text": "pip install openai"}]}
+        ]},
+        {"t": "section", "id": "connect", "howto": true, "h": {"ko": "코드로 연결하기", "en": "Connect in code"}, "p": [{"ko": "아래 예제는 Grok 공식 문서의 형식을 따릅니다. 모델 이름은 Grok 공식 문서의 예시이니, 쓰려는 모델로 바꿔도 됩니다.", "en": "This follows the format in the Grok docs. The model name is the docs' example; use the model you want."}],
+          "steps": [
+            {"ko": "<code>tools</code>에 <code>type: \"mcp\"</code>, <code>server_url</code>(FELPRA 주소), <code>server_label</code>을 넣습니다.", "en": "In <code>tools</code>, set <code>type: \"mcp\"</code>, <code>server_url</code> (FELPRA's address) and <code>server_label</code>."},
+            {"ko": "<code>allowed_tools</code>로 쓸 도구만 고를 수 있습니다. 빼면 서버의 도구 전체를 씁니다.", "en": "<code>allowed_tools</code> limits which tools are used; leave it out to allow them all."}
+          ],
+          "code": [{"id": "grokpy", "label": {"ko": "Python", "en": "Python"}, "text": {
+            "ko": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(api_key=os.environ[\"XAI_API_KEY\"], base_url=\"https://api.grok.com/v1\")\n\nresponse = client.responses.create(\n    model=\"grok-4.7\",\n    input=\"FELPRA로 오늘 시장 요약과 데이터 기준 시각을 알려줘.\",\n    tools=[{\n        \"type\": \"mcp\",\n        \"server_url\": \"https://api.felpra.ai/mcp\",\n        \"server_label\": \"felpra\",\n        # 쓸 도구만 고릅니다(빼면 서버의 도구 전체).\n        \"allowed_tools\": [\"get_system_card\", \"get_daily_brief\", \"get_market_context\", \"get_symbol_context\"],\n    }],\n)\n\n# type 이 mcp_call 인 항목 = FELPRA 도구를 부른 기록\nfor item in response.output:\n    print(item.type, getattr(item, \"name\", None), getattr(item, \"error\", None))\nprint(response.output_text)",
+            "en": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(api_key=os.environ[\"XAI_API_KEY\"], base_url=\"https://api.grok.com/v1\")\n\nresponse = client.responses.create(\n    model=\"grok-4.7\",\n    input=\"Use FELPRA to summarize today's markets and tell me the data time.\",\n    tools=[{\n        \"type\": \"mcp\",\n        \"server_url\": \"https://api.felpra.ai/mcp\",\n        \"server_label\": \"felpra\",\n        # Pick the tools to allow (leave out to allow every tool on the server).\n        \"allowed_tools\": [\"get_system_card\", \"get_daily_brief\", \"get_market_context\", \"get_symbol_context\"],\n    }],\n)\n\n# Items of type mcp_call are the FELPRA tool calls.\nfor item in response.output:\n    print(item.type, getattr(item, \"name\", None), getattr(item, \"error\", None))\nprint(response.output_text)"
+          }}]},
+        {"t": "section", "id": "check", "h": {"ko": "결과 확인", "en": "Check the result"}, "list": [
+          {"ko": "<code>response.output</code>에 type이 <code>mcp_call</code>인 항목이 있으면 FELPRA 도구가 호출된 것입니다.", "en": "Items of type <code>mcp_call</code> in <code>response.output</code> mean FELPRA tools were called."},
+          {"ko": "답 글에 데이터 기준 시각(data_as_of)과 투자 권유가 아니라는 안내가 함께 있는지 확인합니다.", "en": "Check that the answer gives the data time (data_as_of) and says it is not investment advice."}
+        ]},
+        {"t": "section", "id": "troubleshoot", "h": {"ko": "안 될 때", "en": "Troubleshooting"}, "list": [
+          {"ko": "<b>인증 오류</b>: <code>XAI_API_KEY</code>가 설정됐는지, 크레딧이 남아 있는지 확인합니다.", "en": "<b>Auth errors</b>: check that <code>XAI_API_KEY</code> is set and you have credits."},
+          {"ko": "<b>mcp_call에 error가 있어요</b>: <code>server_url</code>이 <code>{mcp_url}</code>인지 확인합니다.", "en": "<b>An error in mcp_call</b>: check that <code>server_url</code> is <code>{mcp_url}</code>."},
+          {"ko": "<code>require_approval</code>이나 <code>connector_id</code>는 지원되지 않는 설정이니 넣지 않습니다.", "en": "Leave out <code>require_approval</code> and <code>connector_id</code>; they are not supported."}
+        ]},
+        {"t": "section", "id": "disconnect", "h": {"ko": "연결 해제", "en": "Disconnect"}, "list": [
+          {"ko": "요청의 <code>tools</code>에서 FELPRA 항목을 빼면 됩니다. API에는 따로 저장되는 연결 설정이 없습니다.", "en": "Remove the FELPRA entry from the request's <code>tools</code>; the API keeps no stored connection."}
+        ]}
+      ],
+      "sources": [
+        {"title": {"ko": "Grok 문서: 원격 MCP 도구", "en": "Grok docs: remote MCP tools"}, "url": "https://docs.grok.com/developers/tools/remote-mcp", "checked": "2026-12-21", "expect": ["server_url"]},
+        {"title": {"ko": "Grok 문서: 빠른 시작", "en": "Grok docs: quickstart"}, "url": "https://docs.grok.com/developers/quickstart", "checked": "2026-12-21", "expect": ["XAI_API_KEY"]},
+        {"title": {"ko": "Grok 문서: 요금", "en": "Grok docs: pricing"}, "url": "https://docs.grok.com/developers/pricing", "checked": "2026-12-21", "expect": ["Remote MCP"]}
+      ]
+    },
+    "skills": {
+      "schema": "article",
+      "seo_title": {"ko": "FELPRA 스킬 설치 — Claude·Claude Code", "en": "Install the FELPRA skill — Claude and Claude Code"},
+      "description": {"ko": "FELPRA 에이전트 스킬(SKILL.md)의 역할과 MCP와의 차이, 최신 버전, Claude·Claude Code에 설치·켜기·업데이트·삭제하는 방법.", "en": "What the FELPRA agent skill (SKILL.md) does and how it differs from the MCP connection, the latest version, and how to install, turn on, update and remove it in Claude and Claude Code."},
+      "label": "GUIDE · SKILLS",
+      "h1": {"ko": "FELPRA 스킬 설치", "en": "Install the FELPRA skill"},
+      "lead": {"ko": "스킬은 AI가 FELPRA 데이터를 읽고 정직하게 인용하도록 알려 주는 지침 파일(SKILL.md)입니다. MCP만 연결해도 FELPRA를 쓸 수 있고, 스킬은 선택입니다.", "en": "The skill is an instruction file (SKILL.md) that teaches an AI to read FELPRA data and quote it honestly. MCP alone is enough to use FELPRA; the skill is optional."},
+      "verified": {"docs": "2026-12-21"},
+      "blocks": [
+        {"t": "table", "id": "compare", "h": {"ko": "MCP와 스킬의 차이", "en": "MCP and skill compared"},
+          "cols": [{"ko": "구분", "en": ""}, {"ko": "MCP 연결", "en": "MCP connection"}, {"ko": "스킬", "en": "Skill"}],
+          "rows": [
+            [{"ko": "무엇인가요", "en": "What it is"}, {"ko": "FELPRA 서버에서 데이터를 가져오는 연결", "en": "The connection that fetches data from FELPRA"}, {"ko": "데이터를 읽고 전하는 방법을 적은 지침(SKILL.md)", "en": "Instructions (SKILL.md) on reading and quoting the data"}],
+            [{"ko": "하는 일", "en": "What it does"}, {"ko": "시장 맥락, 위치지도 판단, 예측 원장을 불러옵니다.", "en": "Fetches market context, position map readings and the prediction ledger."}, {"ko": "질문에 필요한 만큼만 도구를 부르고, 숫자의 기준 시각과 면책 문장을 함께 적게 합니다.", "en": "Calls only the tools a question needs, and quotes numbers with their data time and a disclaimer."}],
+            [{"ko": "필요 여부", "en": "Required?"}, {"ko": "필수", "en": "Yes"}, {"ko": "선택", "en": "Optional"}],
+            [{"ko": "설치하는 곳", "en": "Where"}, {"ko": "ChatGPT·Claude·Gemini 설정, Grok API 요청", "en": "ChatGPT, Claude, Gemini settings; Grok API requests"}, {"ko": "Claude(웹·데스크톱), Claude Code, 스킬 형식을 읽는 에이전트", "en": "Claude (web, desktop), Claude Code, agents that read the skill format"}]
+          ],
+          "note": {"ko": "Claude에서는 플러그인 하나로 커넥터와 스킬을 함께 설치할 수 있습니다(아래 ‘저장소로 추가’).", "en": "In Claude, one plugin installs the connector and the skill together (see “Add from the repository” below)."}},
+        {"t": "skill_release", "id": "download", "h": {"ko": "최신 버전 내려받기", "en": "Download the latest version"}, "note": {"ko": "버전과 파일은 <a href='https://felpra.ai/skill/' data-xlang>스킬 페이지</a>와 같은 배포본입니다. 내려받은 파일은 SHA-256으로 확인할 수 있습니다.", "en": "Version and files are the same release as the <a href='https://felpra.ai/skill/' data-xlang>skill page</a>. You can check the download against its SHA-256."}},
+        {"t": "comics"},
+        {"t": "section", "id": "claude", "h": {"ko": "Claude (웹·데스크톱)", "en": "Claude (web and desktop)"},
+          "p": [{"ko": "모든 요금제에서 쓸 수 있고, <b>코드 실행</b>이 켜져 있어야 합니다: 설정 › Capabilities › <b>Code execution and file creation</b>(새 화면에서는 <b>Create and edit files</b>). Team은 기본으로 켜져 있고, Enterprise는 소유자가 조직 설정 › Plugins &amp; skills(Policy 탭)에서 <b>Code execution and file creation</b>과 <b>Skills</b>를 켜야 합니다.", "en": "Skills work on every plan and need <b>code execution</b> on: Settings › Capabilities › <b>Code execution and file creation</b> (<b>Create and edit files</b> on newer screens). It is on by default for Team; on Enterprise an owner turns on <b>Code execution and file creation</b> and <b>Skills</b> under Organization settings › Plugins &amp; skills (Policy tab)."}],
+          "steps": [
+            {"ko": "위에서 스킬 ZIP을 내려받습니다.", "en": "Download the skill ZIP above."},
+            {"ko": "왼쪽 메뉴 <b>Plugins</b>(<a href='https://claude.ai/plugins' target='_blank' rel='noopener'>claude.ai/plugins</a>)에서 <b>Add</b> › <b>Upload plugin</b>을 누르고 ZIP을 고릅니다. 화면이 예전 방식이면 <b>Customize › Skills</b>에서 <b>+</b> › <b>Create skill</b> › <b>Upload a skill</b>을 씁니다.", "en": "In <b>Plugins</b> in the sidebar (<a href='https://claude.ai/plugins' target='_blank' rel='noopener'>claude.ai/plugins</a>), press <b>Add</b> › <b>Upload plugin</b> and pick the ZIP. On the older screen, use <b>Customize › Skills</b> › <b>+</b> › <b>Create skill</b> › <b>Upload a skill</b>."},
+            {"ko": "FELPRA 커넥터도 연결합니다(<a href='/guide/claude/'>Claude 연결 가이드</a>). 그다음 “오늘 장 어때?”라고 물어봅니다.", "en": "Connect the FELPRA connector too (<a href='/guide/claude/'>Claude guide</a>), then ask “How are the markets today?”."}
+          ]},
+        {"t": "section", "id": "claude-repo", "h": {"ko": "Claude: 저장소로 추가 (커넥터+스킬)", "en": "Claude: add from the repository (connector + skill)"}, "steps": [
+          {"ko": "<b>Customize › Plugins</b>에서 <b>Add</b> › <b>Add marketplace</b>를 고르고 아래 주소를 넣습니다.", "en": "In <b>Customize › Plugins</b>, choose <b>Add</b> › <b>Add marketplace</b> and enter the address below."},
+          {"ko": "그 마켓플레이스에서 <b>felpra</b>를 설치하면 커넥터와 스킬이 함께 들어옵니다.", "en": "Install <b>felpra</b> from that marketplace; the connector and the skill come in together."}
+        ], "code": [{"text": "https://github.com/felpra-ai/felpra-skills"}]},
+        {"t": "section", "id": "claude-manage", "h": {"ko": "Claude: 켜기·업데이트·삭제", "en": "Claude: turn on, update, remove"}, "list": [
+          {"ko": "<b>켜기·끄기</b>: <a href='https://claude.ai/customize/skills/yours' target='_blank' rel='noopener'>claude.ai/customize/skills/yours</a>에서 스위치로 켜고 끕니다.", "en": "<b>On and off</b>: use the switch on <a href='https://claude.ai/customize/skills/yours' target='_blank' rel='noopener'>claude.ai/customize/skills/yours</a>."},
+          {"ko": "<b>업데이트</b>: 공식 문서에 제자리 업데이트 단계가 없습니다. 새 버전 ZIP을 내려받아 예전 것을 지우고 다시 올립니다.", "en": "<b>Update</b>: the docs give no in-place update. Download the new ZIP, remove the old one and upload again."},
+          {"ko": "<b>삭제</b>: 스킬을 열고 스위치를 끈 뒤 <b>⋯</b> › <b>Delete</b>를 누르고 확인합니다.", "en": "<b>Remove</b>: open the skill, switch it off, press <b>⋯</b> › <b>Delete</b> and confirm."}
+        ]},
+        {"t": "section", "id": "claude-code", "h": {"ko": "Claude Code", "en": "Claude Code"}, "p": [{"ko": "플러그인으로 설치하면 커넥터와 스킬이 함께 설치됩니다.", "en": "The plugin installs the connector and the skill together."}],
+          "code": [
+            {"label": {"ko": "설치", "en": "Install"}, "text": "claude plugin marketplace add felpra-ai/felpra-skills\nclaude plugin install felpra@felpra"},
+            {"label": {"ko": "Claude Code 2.1.292 이상에서는 한 줄로", "en": "One line on Claude Code 2.1.292 or later"}, "text": "claude plugin install felpra --marketplace felpra-ai/felpra-skills"},
+            {"label": {"ko": "업데이트", "en": "Update"}, "text": "claude plugin update felpra@felpra"},
+            {"label": {"ko": "끄기 · 다시 켜기", "en": "Disable · enable"}, "text": "claude plugin disable felpra@felpra\nclaude plugin enable felpra@felpra"},
+            {"label": {"ko": "삭제", "en": "Remove"}, "text": "claude plugin uninstall felpra@felpra"}
+          ], "note": {"ko": "Claude Code 안에서는 <code>/plugin</code> 화면의 Installed 탭에서도 켜기·업데이트·삭제를 할 수 있습니다.", "en": "Inside Claude Code, the Installed tab of <code>/plugin</code> also turns it on, updates or removes it."}},
+        {"t": "section", "id": "others", "h": {"ko": "ChatGPT·Gemini·Grok과 다른 에이전트", "en": "ChatGPT, Gemini, Grok and other agents"}, "list": [
+          {"ko": "ChatGPT·Gemini·Grok에 이 스킬을 설치하는 공식 경로는 확인하지 못했습니다. 이 서비스들에서는 MCP 연결만 쓰세요.", "en": "We could not confirm an official way to install this skill in ChatGPT, Gemini or Grok; use the MCP connection there."},
+          {"ko": "스킬 형식(Agent Skills)을 읽는 다른 에이전트는 ZIP을 그 에이전트가 스킬을 읽는 폴더에 풉니다(<code>felpra-trading-intelligence/</code> 폴더 그대로). 자세한 방법은 <a href='https://felpra.ai/skill/' data-xlang>스킬 페이지</a>에 있습니다.", "en": "Agents that read the Agent Skills format: unzip it where the agent reads skills, keeping the <code>felpra-trading-intelligence/</code> folder. Details are on the <a href='https://felpra.ai/skill/' data-xlang>skill page</a>."}
+        ]}
+      ],
+      "sources": [
+        {"title": {"ko": "Claude 도움말: Claude에서 스킬 쓰기", "en": "Claude Help: use skills in Claude"}, "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude", "checked": "2026-12-21", "expect": ["skill"]},
+        {"title": {"ko": "Claude Code 문서: 플러그인 설치·관리", "en": "Claude Code docs: install and manage plugins"}, "url": "https://code.claude.com/docs/en/plugins/install", "checked": "2026-12-21", "expect": ["claude plugin install"]}
+      ]
+    },
+    "examples": {
+      "schema": "article",
+      "seo_title": {"ko": "FELPRA 질문 예시 10가지", "en": "10 example questions for FELPRA"},
+      "description": {"ko": "FELPRA를 연결한 AI에 바로 쓸 수 있는 질문 10가지 — 전체 시장, 국내·미국 주식, 가상자산, 종목, 거시경제, 뉴스, 교차 분석, 금융 교육, 검증. 질문 복사, 관련 도구, 기준 시각 확인.", "en": "Ten questions to ask an AI connected to FELPRA: markets, Korean and US stocks, crypto, a symbol, macro, news, cross-checks, learning and verification, with the tools each uses and how to check the data time."},
+      "label": "GUIDE · EXAMPLES",
+      "h1": {"ko": "질문 예시 10가지", "en": "10 example questions"},
+      "lead": [
+        {"ko": "FELPRA를 연결한 AI에 그대로 복사해 쓸 수 있는 질문입니다. 모두 지금 공개된 무료 도구로 답할 수 있는 질문만 골랐습니다.", "en": "Copy these into an AI connected to FELPRA. Every one can be answered with the public free tools."},
+        {"ko": "FELPRA의 답은 판단을 돕는 맥락이지 매수·매도 결론이 아닙니다. 숫자 옆의 기준 시각을 꼭 함께 보세요.", "en": "FELPRA gives context, not buy or sell conclusions. Always read the data time next to a number."}
+      ],
+      "verified": {"docs": "2026-12-21"},
+      "blocks": [
+        {"t": "examples", "id": "examples", "items": [
+          {"id": "ex-markets", "cat": {"ko": "전체 시장", "en": "All markets"},
+            "q": {"ko": "FELPRA로 오늘 코인·국내 주식·미국 주식 시장을 한 번에 요약해 줘.", "en": "Use FELPRA to summarize today's crypto, Korean and US stock markets in one go."},
+            "expect": {"ko": "세 시장의 위치지도 판단(역할별 방향), 거시 레짐, 진행 중인 예측 수를 한 번에 요약합니다.", "en": "One summary of the position map readings (direction per role) in all three markets, the macro regime and the number of open predictions."},
+            "tools": ["get_daily_brief"],
+            "time": {"ko": "시장마다 기준 시각이 다릅니다(data_as_of_by_market). 장이 닫힌 시장은 basis가 last_session입니다.", "en": "Each market has its own time (data_as_of_by_market); a closed market shows basis last_session."}},
+          {"id": "ex-kr", "cat": {"ko": "국내 주식", "en": "Korean stocks"},
+            "q": {"ko": "FELPRA로 국내 주식 시장의 지금 흐름을 업종 그룹 중심으로 알려 줘.", "en": "Use FELPRA to describe the Korean stock market right now, group by group."},
+            "expect": {"ko": "국내 시장의 구조 레짐, 업종·테마 그룹별 위치, 최근 시장 뉴스를 보여 줍니다.", "en": "The Korean market's structure regime, where each sector or theme group stands, and recent market news."},
+            "tools": ["get_market_context"],
+            "time": {"ko": "장중이면 basis가 intraday, 장이 끝났으면 last_session입니다.", "en": "basis is intraday during the session and last_session after it."}},
+          {"id": "ex-us", "cat": {"ko": "미국 주식", "en": "US stocks"},
+            "q": {"ko": "FELPRA로 미국 기술주 그룹의 상태와 함께 움직이는 그룹을 알려 줘.", "en": "Use FELPRA to show the state of the US technology group and the groups that move with it."},
+            "expect": {"ko": "기술 그룹의 레짐, 구성 종목 수, 함께 움직이는 그룹과 그 근거(상관과 표본 수)를 보여 줍니다.", "en": "The technology group's regime, its member count, and the groups that co-move with it, with their evidence (correlation and sample size)."},
+            "tools": ["get_group_context"],
+            "time": {"ko": "답의 as_of와 basis를 봅니다. 미국 장이 닫혀 있으면 직전 거래일 기준입니다.", "en": "Read as_of and basis; when the US market is closed it is the last session."}},
+          {"id": "ex-crypto", "cat": {"ko": "가상자산", "en": "Crypto"},
+            "q": {"ko": "FELPRA로 비트코인의 역할별(타이밍·추세·스윙·레짐) 방향을 알려 줘.", "en": "Use FELPRA to give Bitcoin's direction for each role: timing, trend, swing and regime."},
+            "expect": {"ko": "15분·30분·240분·1일 봉 기준 네 역할의 방향(상승·하락·중립·근거 부족)과 각 근거 지표를 보여 줍니다.", "en": "The direction of the four roles on 15m, 30m, 240m and 1d bars (UP, DOWN, NEUTRAL or INSUFFICIENT) with the indicators behind each."},
+            "tools": ["get_symbol_context"],
+            "time": {"ko": "코인은 15분마다 다시 계산합니다. decision_at과 봉 상태(형성 중 forming이면 아직 끝나지 않은 봉)를 확인합니다.", "en": "Crypto is recomputed every 15 minutes. Check decision_at and the bar state (forming = the bar has not closed yet)."}},
+          {"id": "ex-symbol", "cat": {"ko": "개별 종목", "en": "One symbol"},
+            "q": {"ko": "FELPRA로 삼성전자의 역할별 방향과 관련 뉴스를 알려 줘.", "en": "Use FELPRA to give Samsung Electronics' direction per role and the related news."},
+            "expect": {"ko": "종목 이름을 코드(005930)로 찾아 네 역할의 방향, 속한 업종 그룹, 선후행 관계, 관련 뉴스를 보여 줍니다. 이름이 여러 종목에 맞으면 후보를 돌려줍니다.", "en": "It resolves the name to the code (005930) and shows the four role directions, its sector group, lead-lag links and tagged news. An ambiguous name returns candidates instead."},
+            "tools": ["get_symbol_context"],
+            "time": {"ko": "국내 주식은 장중 5분마다 다시 계산합니다. 장이 닫혀 있으면 마지막 확정 봉 기준입니다.", "en": "Korean stocks are recomputed every 5 minutes in session; when closed, the last closed bar is used."}},
+          {"id": "ex-macro", "cat": {"ko": "거시경제", "en": "Macro"},
+            "q": {"ko": "FELPRA로 지금 금리·채권 쪽 거시 레짐을 알려 줘.", "en": "Use FELPRA to show the current macro regime for rates and bonds."},
+            "expect": {"ko": "채권 범주의 레짐과 점수, 전체 거시 레짐(위험 선호·회피)을 보여 줍니다. 범주는 채권·원자재·외환·VIX·신용·유동성·인플레이션·에너지 8가지입니다.", "en": "The bonds category's regime and score and the overall macro regime (risk-on or risk-off). There are eight categories: bonds, commodities, forex, VIX, credit, liquidity, inflation and energy."},
+            "tools": ["get_macro_context"],
+            "time": {"ko": "거시 레짐은 하루 한 번 갱신됩니다. 답의 as_of 날짜를 확인합니다.", "en": "Macro regimes update once a day; check the as_of date."}},
+          {"id": "ex-news", "cat": {"ko": "뉴스", "en": "News"},
+            "q": {"ko": "FELPRA로 최근 24시간 국내 시장 뉴스를 영향 등급이 높은 것부터 보여 줘.", "en": "Use FELPRA to list the last 24 hours of Korean market news, highest impact level first."},
+            "expect": {"ko": "확인된 뉴스를 영향 등급 순으로 보여 줍니다. 영향 등급은 키워드 규칙으로 매긴 분류이며 실제 시장 영향을 잰 값이 아닙니다.", "en": "Confirmed news items, sorted by impact level. The impact level is a keyword rule label, not a measured market impact."},
+            "tools": ["get_market_context", "get_news_context"],
+            "time": {"ko": "뉴스마다 발행 시각(published_at)이 붙습니다.", "en": "Every item carries its published_at time."}},
+          {"id": "ex-cross", "cat": {"ko": "교차 분석", "en": "Cross-check"},
+            "q": {"ko": "FELPRA로 국내 반도체 업종 그룹의 상태와 최근 반도체 뉴스를 함께 보여 줘.", "en": "Use FELPRA to show the Korean semiconductor sector group together with recent semiconductor news."},
+            "expect": {"ko": "업종 그룹(구성 종목·레짐)과 뉴스를 함께 보여 줍니다. ‘반도체’처럼 여러 그룹(반도체 업종·반도체 ETF)에 맞는 말은 FELPRA가 후보를 돌려주고, AI가 하나를 골라 다시 부릅니다.", "en": "The sector group (members, regime) and news side by side. A word that matches several groups, such as semiconductor (the sector or the ETF basket), returns candidates and the AI calls again with one."},
+            "tools": ["get_group_context", "get_news_context"],
+            "time": {"ko": "그룹 상태와 뉴스는 기준 시각이 따로입니다. 각각의 as_of와 published_at을 봅니다.", "en": "The group and the news have separate times; read each as_of and published_at."}},
+          {"id": "ex-learn", "cat": {"ko": "금융 교육", "en": "Learning"},
+            "q": {"ko": "FELPRA의 위치지도에서 타이밍·추세·스윙·레짐 역할이 각각 무엇을 보는지 삼성전자를 예로 쉽게 설명해 줘.", "en": "Explain simply what the timing, trend, swing and regime roles in FELPRA's position map look at, using Samsung Electronics as the example."},
+            "expect": {"ko": "역할마다 보는 봉의 주기(국내·미국 주식 5분·15분·30분·1일, 코인 15분·30분·240분·1일)와 지표를 설명합니다. 역할 판단은 확률이 아니라 고정 규칙에 따른 분류라는 점도 함께 나옵니다.", "en": "For each role, the bar interval (5m, 15m, 30m, 1d for stocks; 15m, 30m, 240m, 1d for crypto) and the indicators it reads, and that a role reading is a fixed-rule classification, not a probability."},
+            "tools": ["get_system_card", "get_symbol_context"],
+            "time": {"ko": "설명에 쓰인 예시 값에도 decision_at이 붙습니다.", "en": "The example values carry their decision_at too."}},
+          {"id": "ex-verify", "cat": {"ko": "검증", "en": "Verification"},
+            "q": {"ko": "FELPRA 예측 원장의 해시 체인이 온전한지, 그리고 최근 판정된 예측을 보여 줘.", "en": "Check whether FELPRA's prediction ledger hash chain is intact, and show recently resolved predictions."},
+            "expect": {"ko": "날마다 봉인한 SHA-256 해시 체인의 무결성(이어진 날 수, 공개 앵커)과 결과가 나온 예측 목록을 보여 줍니다. 적중률 표는 Pro에서 제공합니다.", "en": "The integrity of the daily SHA-256 hash chain (days linked, public anchors) and a list of resolved predictions. Hit-rate tables are on Pro."},
+            "tools": ["get_ledger_integrity", "get_resolved_predictions"],
+            "time": {"ko": "예측마다 만든 시각과 판정 시각이 따로 있습니다. 결과를 알기 전에 기록됐는지를 이 두 시각으로 확인합니다.", "en": "Each prediction has a created time and a resolved time; together they show it was recorded before the outcome was known."}}
+        ]},
+        {"t": "callout", "kind": "warn", "p": {"ko": "“사야 해?”, “얼마나 오를까?”처럼 물어도 FELPRA는 결론 대신 맥락을 줍니다. FELPRA는 가격 목표나 수익을 약속하지 않습니다.", "en": "Even if you ask “Should I buy?” or “How far will it rise?”, FELPRA returns context, not a conclusion. It promises no price targets or returns."}}
+      ]
+    },
+    "faq": {
+      "schema": "faq",
+      "seo_title": {"ko": "FELPRA 자주 묻는 질문", "en": "FELPRA FAQ"},
+      "description": {"ko": "FELPRA MCP 연결에 관한 자주 묻는 질문: 무료 여부, 회원가입·API 키, ChatGPT·Claude 무료 요금제, 모바일, MCP와 스킬, 연결이 안 될 때, 데이터 갱신 시각, 자동매매·계좌, 연결 해제, 이용료.", "en": "FAQ about connecting FELPRA's MCP server: pricing, sign-up and API keys, free plans in ChatGPT and Claude, mobile, MCP and skills, troubleshooting, data freshness, trading and accounts, disconnecting and fees."},
+      "label": "GUIDE · FAQ",
+      "h1": {"ko": "자주 묻는 질문", "en": "Frequently asked questions"},
+      "lead": {"ko": "FELPRA 연결과 이용에 관해 자주 받는 질문입니다. 지금 운영 중인 정책 기준입니다.", "en": "Common questions about connecting and using FELPRA, answered for the policies in effect now."},
+      "verified": {"docs": "2026-12-21"},
+      "blocks": [
+        {"t": "faq", "items": [
+          {"id": "free", "q": {"ko": "FELPRA는 무료인가요?", "en": "Is FELPRA free?"}, "a": {"ko": "네. 무료 등급에서 공개 도구 {free_tools}개를 API 키 없이 쓸 수 있고, IP 기준 하루 {free_daily}회·분당 {free_minute}회까지 호출할 수 있습니다. 더 많은 호출과 추가 데이터가 필요하면 API 키를 쓰는 Pro가 있습니다. 한도와 내용은 <a href='https://api.felpra.ai/pricing' data-xlang>요금·호출 한도</a> 페이지가 정본입니다.", "en": "Yes. The free plan gives {free_tools} public tools with no API key, up to {free_daily} calls a day and {free_minute} a minute per IP. Pro, with an API key, adds higher limits and more data. The <a href='https://api.felpra.ai/pricing' data-xlang>pricing &amp; limits</a> page is the reference."}},
+          {"id": "signup", "q": {"ko": "회원가입이 필요한가요?", "en": "Do I need to sign up?"}, "a": {"ko": "아니요. 익명 이용에는 회원가입이나 동의 절차가 없습니다. AI 앱이 OAuth 연결 화면을 띄우면 <b>무료로 연결</b>을 고르면 되고, 이때 FELPRA는 이메일이나 개인정보 없이 무작위 계정을 만듭니다.", "en": "No. Anonymous use needs no sign-up or consent. If your AI app opens an OAuth screen, choose <b>Connect free</b>; FELPRA then creates a random account with no email or personal details."}},
+          {"id": "apikey", "q": {"ko": "API 키가 필요한가요?", "en": "Do I need an API key?"}, "a": {"ko": "무료 이용에는 필요 없습니다. FELPRA API 키는 Pro용이며 <a href='https://api.felpra.ai/keys' data-xlang>API 키</a> 페이지에서 신청합니다. Grok API처럼 AI 쪽에서 요구하는 키(Grok API 키 등)는 FELPRA와 별개입니다.", "en": "Not for free use. FELPRA API keys are for Pro; request one on the <a href='https://api.felpra.ai/keys' data-xlang>API keys</a> page. Keys your AI service needs, such as a Grok API key, are separate from FELPRA."}},
+          {"id": "chatgpt-free", "q": {"ko": "ChatGPT 무료 요금제에서도 연결되나요?", "en": "Does it work on ChatGPT's free plan?"}, "a": {"ko": "OpenAI 공식 문서는 맞춤형 MCP 서버 추가를 Business와 Enterprise·Edu 요금제 기준으로 안내합니다. Free·Plus·Pro에서 되는지는 문서에 나와 있지 않아 확인되지 않았습니다. <a href='/guide/chatgpt/'>ChatGPT 가이드</a>를 보세요.", "en": "OpenAI's docs describe adding custom MCP servers for the Business and Enterprise/Edu plans. They do not say whether Free, Plus or Pro can, so it is unconfirmed. See the <a href='/guide/chatgpt/'>ChatGPT guide</a>."}},
+          {"id": "claude-free", "q": {"ko": "Claude 무료 요금제에서도 되나요?", "en": "Does it work on Claude's free plan?"}, "a": {"ko": "네. Claude는 Free를 포함한 모든 요금제에서 맞춤 커넥터를 지원합니다. 단, Free 요금제는 맞춤 커넥터를 1개까지 추가할 수 있습니다. <a href='/guide/claude/'>Claude 가이드</a>를 보세요.", "en": "Yes. Claude supports custom connectors on every plan, Free included; the Free plan allows one custom connector. See the <a href='/guide/claude/'>Claude guide</a>."}},
+          {"id": "mobile", "q": {"ko": "모바일에서도 쓸 수 있나요?", "en": "Can I use it on mobile?"}, "a": {"ko": "Claude는 웹·데스크톱에서 추가한 커넥터를 iOS·Android 앱에서 쓸 수 있습니다. Gemini는 웹에서 연결하면 모바일에서도 쓸 수 있습니다(미국·영어 등 조건 충족 시). ChatGPT는 추가가 웹에서만 되고 모바일 사용은 공식 문서에 안내가 없습니다. Grok은 개발자 API라 해당하지 않습니다.", "en": "Claude: connectors added on the web or desktop work in the iOS and Android apps. Gemini: connect on the web, then use it on mobile (if you meet the US and English requirements). ChatGPT: adding is web only and mobile use is not covered by the docs. Grok: a developer API, so not applicable."}},
+          {"id": "mcp-and-skill", "q": {"ko": "MCP와 스킬을 둘 다 설치해야 하나요?", "en": "Do I need both MCP and the skill?"}, "a": {"ko": "아니요. MCP 연결만으로 FELPRA 데이터를 쓸 수 있습니다. 스킬은 AI가 데이터를 인용하는 방법(기준 시각, 면책 문장 등)을 알려 주는 선택 사항입니다. <a href='/guide/skills/'>스킬 설치</a>를 보세요.", "en": "No. The MCP connection alone gives you FELPRA's data. The skill is optional guidance on how the AI quotes it (data time, disclaimer). See <a href='/guide/skills/'>Skills</a>."}},
+          {"id": "not-called", "q": {"ko": "연결했는데 FELPRA가 호출되지 않아요.", "en": "I connected it but FELPRA is not being called."}, "a": {"ko": "대화에서 FELPRA를 켰는지 먼저 봅니다 — Claude는 대화창 + › Connectors, ChatGPT와 Gemini는 <b>@</b>로 고릅니다. 질문에 ‘FELPRA로’를 넣어 요청하고, 주소가 <code>{mcp_url}</code>인지, 무료 한도(IP 기준 하루 {free_daily}회·분당 {free_minute}회)를 넘지 않았는지 확인합니다.", "en": "First check that FELPRA is on in that chat: + › Connectors in Claude, <b>@</b> in ChatGPT and Gemini. Ask with “Use FELPRA to …”, check the address is <code>{mcp_url}</code>, and that you are within the free limit ({free_daily} a day, {free_minute} a minute per IP)."}},
+          {"id": "no-menu", "q": {"ko": "설정 메뉴가 보이지 않아요.", "en": "I can't find the menu."}, "a": {"ko": "요금제·관리자·지역 조건 때문일 수 있습니다. ChatGPT는 Business·Enterprise·Edu에서 관리자가 추가하고, Claude Team·Enterprise는 조직 소유자가 먼저 추가합니다. Gemini 맞춤 앱은 미국에 있는 만 18세 이상 개인 계정이 영어로 쓸 때만 보입니다. 화면은 각 회사가 바꿀 수 있어 서비스별 가이드의 공식 문서 링크가 우선입니다.", "en": "It may be your plan, admin settings or region. In ChatGPT, admins add it on Business and Enterprise/Edu; on Claude Team and Enterprise an owner adds it first; Gemini custom apps appear only for personal accounts of adults in the US using English. Screens change, so the official docs linked in each guide take precedence."}},
+          {"id": "freshness", "q": {"ko": "데이터는 언제 업데이트되나요?", "en": "How fresh is the data?"}, "a": {"ko": "위치지도 판단은 실시간 시세로 다시 계산합니다 — 코인은 15분마다, 국내·미국 주식은 장중 5분마다입니다. 장이 닫혀 있으면 마지막 확정 봉 기준입니다. 거시 레짐은 하루 한 번 갱신됩니다. 답에 실린 decision_at·data_as_of(데이터 기준 시각)와 basis(intraday 장중, last_session 직전 거래일, delayed 지연)로 확인하세요.", "en": "Position map readings are recomputed from live prices: every 15 minutes for crypto and every 5 minutes for Korean and US stocks in session; outside the session the last closed bar is used. Macro regimes update once a day. Check decision_at, data_as_of and basis (intraday, last_session, delayed) in the answer."}},
+          {"id": "real-money", "q": {"ko": "실제 돈으로 자동매매를 하나요?", "en": "Does it trade real money automatically?"}, "a": {"ko": "아니요. FELPRA MCP는 데이터를 읽는 도구만 제공하며 주문을 내거나 자동매매를 하지 않습니다. FELPRA가 보여 주는 포지션·거래·손익은 실시간 시세로 체결을 가정한 모의 거래(페이퍼 트레이딩) 기록이고 수수료·세금은 빠져 있습니다.", "en": "No. FELPRA's MCP server only offers tools that read data; it places no orders and does no automated trading. The positions, trades and P&amp;L it shows are paper trading (simulated fills at live prices), without fees or taxes."}},
+          {"id": "account", "q": {"ko": "증권·거래소 계좌 정보를 입력해야 하나요?", "en": "Do I need to enter brokerage or exchange account details?"}, "a": {"ko": "아니요. FELPRA는 계좌 번호, 계좌 비밀번호, 거래소 키를 묻지 않습니다. FELPRA라며 이런 정보를 요구하는 곳이 있다면 응하지 마세요.", "en": "No. FELPRA never asks for account numbers, account passwords or exchange keys. If anything claiming to be FELPRA asks for them, do not respond."}},
+          {"id": "disconnect", "q": {"ko": "연결을 해제하려면 어떻게 하나요?", "en": "How do I disconnect?"}, "a": {"ko": "Claude: claude.ai/customize/connectors/yours › ⋯ › Remove. ChatGPT: 설정 › 플러그인에서 끄거나 삭제. Gemini: 설정 › Connected Apps › Custom apps › More details › Remove app. Grok API: 요청의 tools에서 FELPRA를 뺍니다. 자세한 내용은 서비스별 가이드의 ‘연결 해제’에 있습니다.", "en": "Claude: claude.ai/customize/connectors/yours › ⋯ › Remove. ChatGPT: Settings › Plugins, turn it off or remove it. Gemini: Settings › Connected Apps › Custom apps › More details › Remove app. Grok API: drop FELPRA from the request's tools. Details are under “Disconnect” in each guide."}},
+          {"id": "fees", "q": {"ko": "AI 이용료와 FELPRA 이용료는 따로인가요?", "en": "Are AI fees and FELPRA fees separate?"}, "a": {"ko": "네. ChatGPT·Claude·Gemini 구독료나 Grok API 토큰 요금은 각 회사에 냅니다. FELPRA 무료 등급은 무료입니다.", "en": "Yes. Subscriptions to ChatGPT, Claude or Gemini and Grok API token charges are paid to those companies. FELPRA's free plan is free."}},
+          {"id": "logs", "q": {"ko": "연결하면 FELPRA에 어떤 정보가 남나요?", "en": "What does FELPRA record when I use it?"}, "a": {"ko": "요청마다 IP 주소, 클라이언트 종류(User-agent), 호출한 도구 이름, 허용 목록에 있는 인자 요약(종목·시장 등)이 기록됩니다. 질문 원문 같은 자유 입력은 요청 기록에 저장하지 않습니다(검색 도구의 검색어는 60자까지 90일 보관). IP 같은 식별 항목은 90일 뒤 되돌릴 수 없게 바꾸거나 지웁니다. 자세한 항목과 기간은 <a href='https://felpra.ai/privacy' data-xlang>개인정보처리방침</a>에 있습니다.", "en": "Each request records the IP address, client type (user-agent), the tool name and an allow-listed summary of its arguments (symbol, market and so on). Free-form input such as your question is not stored in the request log (the search tool's query is kept up to 60 characters for 90 days). Identifying items such as the IP are irreversibly replaced or deleted after 90 days. See the <a href='https://felpra.ai/privacy' data-xlang>privacy policy</a> for details."}},
+          {"id": "advice", "q": {"ko": "FELPRA 답을 투자 판단에 그대로 써도 되나요?", "en": "Can I act on FELPRA's answers?"}, "a": {"ko": "FELPRA는 시장 맥락과 기록을 주는 연구용 정보이며 투자 권유가 아닙니다. 역할 판단은 고정 규칙에 따른 분류이고 확률이나 수익 보장이 아닙니다. 투자 판단과 그 결과의 책임은 이용자에게 있습니다.", "en": "FELPRA is research information that gives market context and records, not investment advice. Role readings are fixed-rule classifications, not probabilities or promises. Investment decisions and their outcomes are your responsibility."}}
+        ]}
+      ]
+    },
+    "blog": {
+      "schema": "collection",
+      "seo_title": {"ko": "FELPRA 블로그 둘러보기", "en": "FELPRA blog"},
+      "description": {"ko": "FELPRA가 매일 공개하는 시장 기록과 매매 일지, 방법론, 원장 앵커를 블로그(blog.felpra.ai)에서 읽는 방법.", "en": "Where to read FELPRA's daily market records, trading journal, methodology and ledger anchors on blog.felpra.ai."},
+      "label": "GUIDE · BLOG",
+      "h1": {"ko": "블로그에서 FELPRA 기록 읽기", "en": "Read FELPRA's records on the blog"},
+      "lead": {"ko": "FELPRA는 매일 시장 기록과 모의 거래 일지를 블로그에 공개합니다. AI에 연결하기 전에 어떤 데이터를 주는지 먼저 읽어 보기 좋습니다.", "en": "FELPRA publishes market records and its paper-trading journal on the blog every day — a good way to see what the data looks like before you connect it."},
+      "blocks": [
+        {"t": "links", "id": "blog-links", "h": {"ko": "블로그 메뉴", "en": "On the blog"}, "items": [
+          {"blog": "", "evt": "blog_visit", "label": {"ko": "데일리 리포트", "en": "Daily Reads"}, "desc": {"ko": "매일 올라오는 시장 리포트 첫 화면.", "en": "The front page of the daily reports."}},
+          {"blog": "market/", "evt": "blog_visit", "label": {"ko": "시장", "en": "Market"}, "desc": {"ko": "거시·주식·코인의 날마다의 레짐 기록.", "en": "Daily regime reads across macro, equities and crypto."}},
+          {"blog": "journal/", "evt": "blog_visit", "label": {"ko": "매매 일지", "en": "Journal"}, "desc": {"ko": "그날 청산한 모의 거래를 하나씩, 손실 거래까지.", "en": "Each day's closed paper trades, one by one, losing trades included."}},
+          {"blog": "spotlight/", "evt": "blog_visit", "label": {"ko": "스포트라이트", "en": "Spotlight"}, "desc": {"ko": "거래량이 크게 늘어난 종목을 고르는 주간 스크린.", "en": "A weekly screen of names with unusual volume."}},
+          {"blog": "methodology/", "evt": "blog_visit", "label": {"ko": "방법론", "en": "Methodology"}, "desc": {"ko": "체결·수수료·집계 기간을 어떻게 다루는지, 숫자를 좋게 보이게 하는 가정까지.", "en": "How fills, fees and reporting windows are modeled, including the assumptions that flatter the numbers."}},
+          {"blog": "anchors/", "evt": "blog_visit", "label": {"ko": "원장 앵커", "en": "Ledger anchors"}, "desc": {"ko": "해시 체인을 비트코인 블록체인 시각으로 고정한 공개 앵커(OpenTimestamps).", "en": "Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps."}}
+        ], "note": {"ko": "블로그 언어는 이 사이트 언어를 따라갑니다(영어는 /en/).", "en": "Blog links follow this site's language (English lives under /en/)."}}
+      ]
+    },
+    "youtube": {
+      "schema": "collection",
+      "seo_title": {"ko": "FELPRA 유튜브 24시간 방송", "en": "FELPRA on YouTube — 24/7 stream"},
+      "description": {"ko": "FELPRA 유튜브 채널(@FELPRA2026)의 24시간 라이브 방송을 보는 방법.", "en": "How to watch FELPRA's 24/7 live stream on YouTube (@FELPRA2026)."},
+      "label": "GUIDE · YOUTUBE",
+      "h1": {"ko": "유튜브 24시간 방송", "en": "The 24/7 YouTube stream"},
+      "lead": {"ko": "FELPRA는 유튜브에서 24시간 라이브 방송을 합니다. 연결 전에 FELPRA가 시장을 어떻게 읽는지 화면으로 볼 수 있습니다.", "en": "FELPRA streams live on YouTube around the clock — a way to watch how it reads the markets before you connect it."},
+      "blocks": [
+        {"t": "links", "id": "yt-links", "h": {"ko": "보러 가기", "en": "Watch"}, "items": [
+          {"href": "https://www.youtube.com/@FELPRA2026/live", "ext": true, "evt": "youtube_visit", "label": {"ko": "라이브 방송 보기", "en": "Watch the live stream"}, "desc": {"ko": "youtube.com/@FELPRA2026/live", "en": "youtube.com/@FELPRA2026/live"}},
+          {"href": "https://www.youtube.com/@FELPRA2026", "ext": true, "evt": "youtube_visit", "label": {"ko": "채널", "en": "Channel"}, "desc": {"ko": "youtube.com/@FELPRA2026", "en": "youtube.com/@FELPRA2026"}}
+        ], "note": {"ko": "방송은 유튜브(Google) 페이지에서 열리며, 유튜브의 이용약관과 개인정보 정책이 적용됩니다. 방송 내용도 투자 권유가 아닙니다.", "en": "The stream opens on YouTube (Google), where YouTube's terms and privacy policy apply. The stream is not investment advice either."}}
+      ]
+    }
+  },
+  "instagram_page": {
+    "schema": "collection",
+    "seo_title": {"ko": "인스타툰으로 보는 FELPRA 연결 가이드", "en": "FELPRA connection guide in comics"},
+    "description": {"ko": "ChatGPT·Claude·Gemini·Grok에 FELPRA를 연결하는 방법과 스킬 설치를 인스타툰으로 봅니다. 각 회차는 글로 된 가이드와 같은 내용입니다.", "en": "Comics on connecting FELPRA to ChatGPT, Claude, Gemini and Grok and installing the skill. Each episode matches a written guide."},
+    "label": "GUIDE · COMICS",
+    "h1": {"ko": "인스타툰으로 보는 연결 가이드", "en": "The connection guide in comics"},
+    "lead": {"ko": "연결 방법을 짧은 만화로 정리했습니다. 단계별 설명과 공식 문서 링크는 각 서비스의 글 가이드에 있습니다.", "en": "Short comics on how to connect. Step-by-step text and official doc links are in each service's written guide."},
+    "blocks": [
+      {"t": "links", "id": "text-guides", "h": {"ko": "글로 된 가이드", "en": "Written guides"}, "items": [
+        {"href": "/guide/chatgpt/", "label": "ChatGPT"},
+        {"href": "/guide/claude/", "label": "Claude"},
+        {"href": "/guide/gemini/", "label": "Gemini"},
+        {"href": "/guide/grok/", "label": "Grok"},
+        {"href": "/guide/skills/", "label": {"ko": "스킬 설치", "en": "Skills"}}
+      ]}
+    ]
+  }
+}
