@@ -294,7 +294,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <div class="ask-list">
       <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">Today’s overview of all three markets</span><span class="ask-c">get_daily_brief · 1 call</span></div>
       <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">One stock or coin</span><span class="ask-c">get_symbol_context · 1 call</span></div>
-      <div class="ask"><span class="ask-q" lang="ko">“예측 잘 맞아?”</span><span class="ask-w">How far the record can be trusted</span><span class="ask-c">get_prediction_accuracy → get_ledger_integrity · 2–3 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">How far the record can be trusted</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 2 calls</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">The reasons behind one reading</span><span class="ask-c">get_symbol_context → explain_decision · 2–3 calls</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">Sector and theme rotation</span><span class="ask-c">get_group_context → get_market_context · 2 calls</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">Rates, the dollar, VIX and the other macro factors</span><span class="ask-c">get_macro_context → get_market_context · 1–2 calls</span></div>
@@ -310,7 +310,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
       <li>Reports an empty result as empty instead of filling the gap.</li>
       <li>Ends the answer with a one-line disclaimer.</li>
     </ul>
-    <p class="hint">FELPRA’s current track record, weak spots included, comes live from the <code>get_system_card</code> tool; this page does not quote it.</p>
+    <p class="hint">Measured hit-rate tables are on the Pro plan. On the free plan FELPRA serves the prediction ledger itself: each prediction with its recorded outcome, and a daily hash chain that exposes later edits.</p>
   </section>
 
   <section id="en-files">
@@ -392,7 +392,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <div class="ask-list">
       <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">오늘 세 시장 개요</span><span class="ask-c">get_daily_brief · 1회</span></div>
       <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">종목 하나</span><span class="ask-c">get_symbol_context · 1회</span></div>
-      <div class="ask"><span class="ask-q" lang="ko">“예측 잘 맞아?”</span><span class="ask-w">기록을 얼마나 믿을 수 있는지</span><span class="ask-c">get_prediction_accuracy → get_ledger_integrity · 2~3회</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">기록을 얼마나 믿을 수 있는지</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 2회</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">한 판단의 근거</span><span class="ask-c">get_symbol_context → explain_decision · 2~3회</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">섹터·테마 순환</span><span class="ask-c">get_group_context → get_market_context · 2회</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">금리·달러·VIX 등 거시 요인</span><span class="ask-c">get_macro_context → get_market_context · 1~2회</span></div>
@@ -408,7 +408,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
       <li>빈 결과는 빈 결과로 전하고, 다른 것으로 채우지 않습니다.</li>
       <li>답 끝에 면책 문장을 한 줄 붙입니다.</li>
     </ul>
-    <p class="hint">FELPRA의 현재 성적은 약점까지 <code>get_system_card</code> 툴이 실시간으로 보여 줍니다. 이 페이지에는 적지 않습니다.</p>
+    <p class="hint">측정된 적중률 표는 Pro 플랜에서 제공합니다. 무료 플랜에서는 예측 원장을 그대로 보여 줍니다. 예측마다 기록된 결과와, 나중에 고치면 드러나는 날짜별 해시 체인입니다.</p>
   </section>
 
   <section id="ko-files">
