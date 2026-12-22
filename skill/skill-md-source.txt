@@ -11,7 +11,7 @@ description: Market context from FELPRA Trading Intelligence, a remote MCP serve
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.3.4"
+  version: "1.3.6"
 ---
 
 # FELPRA Trading Intelligence
@@ -23,7 +23,7 @@ What it offers is context and a checkable record, not a claim of edge — this s
 pass both on without inflating them.
 
 Public beta run by an individual: no SLA, paper trading only, `is_investment_advice: false`.
-Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/connect.md`.
+The server address and the setup for any client are in `references/connect.md`.
 
 ## Before the first call
 
@@ -45,7 +45,7 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 
 ## Ground rules, and why they exist
 
-1. **No absolute prices.** FELPRA serves none — no OHLCV, quote, entry or exit price (source-data
+1. **No absolute prices.** FELPRA serves none — no OHLCV, quote or trade price (source-data
    licences; see `self.change_basis_note`). The price-derived numbers are percent moves: `change_pct`,
    a group's `price_change_pct`, a macro instrument's last session return, and `profit_loss_pct` on
    paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still answer the question:
@@ -93,7 +93,7 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
    time can fall on the next day. Where `data_as_of` is `null` (`get_signals` for a market), write "as
    of the last session". A role whose `bar.state` is `forming` reads a bar that is still open:
    provisional.
-7. **Empty is an answer.** `[]` sections, `null` values and `gaps[]` are the system declining to
+7. **Empty is an answer.** Empty sections, `null` values and `gaps[]` are the system declining to
    assert. Report the gap; do not fill it with your own ranking or another model's view, and never
    present outside data as FELPRA's. A zero beside `status: "not_served"` is missing data, not zero.
 8. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
@@ -134,7 +134,7 @@ position map is recomputed every 15 minutes for crypto and every 5 minutes for s
 re-call seconds later cannot contain anything new. Limits and degradation:
 `references/x402-and-limits.md`.
 
-For a quick question, pass `view: "compact"` to `get_daily_brief` and the five context tools; a
+For a quick question, pass `view` = `compact` to `get_daily_brief` and the five context tools; a
 question about which way a market or the macro backdrop is leaning is one. Compact keeps the
 summaries, `headline`, `meta`, `self`, the position map with its evidence, `gaps`, and at most three
 links per section, and leaves out methodology text (`response_view.omitted` lists what). Read
@@ -179,7 +179,7 @@ response:
   change is a percent move since the previous daily close. They can point opposite ways; do not explain
   one by the other.
 - `gaps[]` — what is untracked, stale, withheld or retired. "No link stored" is not "no relationship",
-  and neither is a link you did not receive — cut by `limit` or the compact view
+  and neither is a link you did not receive — dropped by `limit` or the compact view
   (`meta.sections.*.truncated`) or by the 32 KB budget (`payload_budget.trimmed`) — or one marked
   stale. Say which it is.
 - Lead-lag links (`relation: leads` / `lags`) — a correlation of past returns at a lag, not a cause.
@@ -217,7 +217,7 @@ response:
 |---|---|---|
 | role state (`direction`, or `state` in `get_signals`) | `UP` / `DOWN` / `NEUTRAL` / `INSUFFICIENT` | result of that role's fixed rule — never "buy"/"sell" |
 | `evidence_state` | `DIRECTIONAL` / `NEUTRAL` / `INSUFFICIENT` | whether the role had enough to read; `INSUFFICIENT` overrides `direction` |
-| `conditions[]`, `evidence[]` | e.g. `macd<signal`, `adx>=20` | the conditions behind the result, and the indicator values the rule read. `regime_confidence_c` describes how settled the label is; it is not the chance that the reading is right |
+| `conditions[]`, `evidence[]` | for example `macd<signal`, `adx>=20` | the conditions behind the result, and the indicator values the rule read. `regime_confidence_c` describes how settled the label is; it is not the chance that the reading is right |
 | `bar.state` | `forming` / `confirmed` / `closed` | whether the bar the role read is still open |
 | `horizon_bars` | integer | the span, in bars of that role's interval, the reading is about — not a forecast window with a known hit rate |
 | `resolution.status` | `resolved` / `ambiguous` / `not_covered` | entity lookup; on `ambiguous` re-call once with a candidate or ask — never guess |
@@ -237,7 +237,7 @@ response:
 - **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
   hold with its time stamp, never loop.
 - **`truncated` / `payload_budget`** — the response hit a size budget. Narrow the query (`symbol`,
-  `interval`, smaller `limit`, or `view: "compact"` on the brief and context tools); raising `limit`
+  `interval`, smaller `limit`, or `view` = `compact` on the brief and context tools); raising `limit`
   pays again for the same trim.
 - **Empty result with a `note`** — a coverage gap, not an outage. Report "not tracked" for what was
   looked up: an empty `search` means no ticker, company, tool or resource matched. `search` does not
@@ -253,7 +253,7 @@ response:
 | `references/tools-catalog.md` | the 17 free tools: parameters, defaults, returned fields, plan notes |
 | `references/calibration-and-integrity.md` | how the roles are computed, what is and is not measured, hash-chain verification — for "how is this computed" and record questions; a quick brief or symbol answer does not need it |
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
-| `references/connect.md` | connecting a client, or calling the endpoint without MCP |
+| `references/connect.md` | the server address, connecting a client, or calling the server without MCP |
 
 Written against server `2.0.0` as served to the free plan on 2026-12-22 (17 tools, position map rules
 `candle-roles/1`). If the live tool list or a response disagrees with these files, the live server is
