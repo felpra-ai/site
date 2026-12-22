@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FELPRA agent skill — FELPRA</title>
-<meta name="description" content="The FELPRA agent skill in the open Agent Skills format (SKILL.md): how an AI agent reads FELPRA market regime, signal bias and a self-measured track record and quotes them honestly. For any agent that supports skills; one plugin in Claude. No prices, no buy/sell advice. AI 에이전트용 FELPRA 스킬.">
+<meta name="description" content="The FELPRA agent skill in the open Agent Skills format (SKILL.md): how an AI agent reads FELPRA market regime, position map readings and the prediction ledger and quotes them honestly. For any agent that supports skills; one plugin in Claude. No prices, no buy/sell advice. AI 에이전트용 FELPRA 스킬.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://felpra.ai/skill/">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
@@ -234,9 +234,9 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
 <div class="doc">
 
 <article data-l="en" lang="en">
-  <div class="section-label">Agent skill · v<span data-skill="version">1.3.3</span></div>
+  <div class="section-label">Agent skill · v<span data-skill="version">1.3.4</span></div>
   <h1 class="section-title">FELPRA skill for AI agents</h1>
-  <p class="lead">A skill in the open Agent Skills format (a folder with a <code>SKILL.md</code>) that teaches an AI agent to read FELPRA’s market regime, signal bias and lead-lag context, together with its self-measured track record, and to quote them honestly. Use it with the FELPRA connector in any agent that supports skills; in Claude, one plugin installs both.</p>
+  <p class="lead">A skill in the open Agent Skills format (a folder with a <code>SKILL.md</code>) that teaches an AI agent to read FELPRA’s market regime, position map and lead-lag context, together with its prediction ledger, and to quote them honestly. Use it with the FELPRA connector in any agent that supports skills; in Claude, one plugin installs both.</p>
   <p class="nope"><b>Not provided:</b>absolute prices · buy or sell advice · order placement</p>
   <div class="cta-row">
     <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>Download the skill (ZIP)</a>
@@ -294,9 +294,9 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <div class="ask-list">
       <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">Today’s overview of all three markets</span><span class="ask-c">get_daily_brief · 1 call</span></div>
       <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">One stock or coin</span><span class="ask-c">get_symbol_context · 1 call</span></div>
-      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">How far the record can be trusted</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 2 calls</span></div>
-      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">The reasons behind one reading</span><span class="ask-c">get_symbol_context → explain_decision · 2–3 calls</span></div>
-      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">Sector and theme rotation</span><span class="ask-c">get_group_context → get_market_context · 2 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">How far the record can be trusted</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 1–3 calls</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read down on the daily?”</span><span class="ask-w">The conditions behind one reading</span><span class="ask-c">get_symbol_context · 1 call</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">Sector and theme rotation</span><span class="ask-c">get_market_context → get_regime_changes · 1–2 calls</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">Rates, the dollar, VIX and the other macro factors</span><span class="ask-c">get_macro_context → get_market_context · 1–2 calls</span></div>
     </div>
   </section>
@@ -305,7 +305,8 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <h2><span class="num">03</span>What the skill does</h2>
     <ul>
       <li>Makes the fewest FELPRA calls the question needs.</li>
-      <li>Quotes a hit rate only together with its baseline and sample size.</li>
+      <li>Gives the four position map readings (timing, trend, swing, regime) as they are, without adding them into one verdict.</li>
+      <li>Makes up no hit rate where none is published. Where there is one, it comes with its baseline and sample size.</li>
       <li>Dates each number by the data’s own timestamp, not by the time you asked.</li>
       <li>Reports an empty result as empty instead of filling the gap.</li>
       <li>Ends the answer with a one-line disclaimer.</li>
@@ -316,25 +317,25 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
   <section id="en-files">
     <h2><span class="num">04</span>Verify</h2>
     <dl class="fields">
-      <div class="field"><dt>Version</dt><dd><span data-skill="version">1.3.3</span> · updated <span data-skill="updated">2026-12-08</span></dd></div>
-      <div class="field"><dt>Files</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a> (latest) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.3.3.zip" download>felpra-trading-intelligence-1.3.3.zip</a> (this version; its address does not change)</dd></div>
-      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">fc5acd74cbf02abac3204798c0b3e264b9cb62c4e728e1b96afdb2978dc1c90d</code><br>Every file: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. Check a download with <code>sha256sum</code> (Linux), <code>shasum -a 256</code> (macOS) or <code>certutil -hashfile &lt;file&gt; SHA256</code> (Windows).</dd></div>
+      <div class="field"><dt>Version</dt><dd><span data-skill="version">1.3.4</span> · updated <span data-skill="updated">2026-12-22</span></dd></div>
+      <div class="field"><dt>Files</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a> (latest) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.3.4.zip" download>felpra-trading-intelligence-1.3.4.zip</a> (this version; its address does not change)</dd></div>
+      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">fd38138abee09336b93938675bc6516f340980fa44f3e5ce7fa898da60b0c0c2</code><br>Every file: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. Check a download with <code>sha256sum</code> (Linux), <code>shasum -a 256</code> (macOS) or <code>certutil -hashfile &lt;file&gt; SHA256</code> (Windows).</dd></div>
       <div class="field"><dt>Read it first</dt><dd><a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a> as plain text</dd></div>
-      <div class="field"><dt>Source</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · tag <code data-skill="tag">felpra--v1.3.3</code>. Building that tag with <code>tools/build_zip.sh</code> gives the same SHA-256.</dd></div>
+      <div class="field"><dt>Source</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · tag <code data-skill="tag">felpra--v1.3.4</code>. Building that tag with <code>tools/build_zip.sh</code> gives the same SHA-256.</dd></div>
     </dl>
   </section>
 
   <section id="en-disclaimer">
     <h2><span class="num">05</span>Disclaimer</h2>
-    <p>FELPRA is a public beta service run by an individual, with no SLA. It provides market context and the measured past hit rates of its own signals. It does not recommend buying or selling any financial instrument and cannot place orders. Positions, trades and P&amp;L are paper trading: simulated fills, not real money, with fees and taxes not included. Past hit rates and results do not guarantee future outcomes, and investment decisions and their outcomes are the user’s responsibility. While you use the skill, the symbols, markets and keywords in your questions go to api.felpra.ai as tool calls; see the <a href="https://felpra.ai/privacy" data-xlang>Privacy policy</a> and <a href="https://felpra.ai/terms" data-xlang>Terms</a>.</p>
+    <p>FELPRA is a public beta service run by an individual, with no SLA. It provides market context and a record of its own macro predictions. It does not recommend buying or selling any financial instrument and cannot place orders. Positions, trades and P&amp;L are paper trading: simulated fills, not real money, with fees and taxes not included. Past results do not guarantee future outcomes, and investment decisions and their outcomes are the user’s responsibility. While you use the skill, the symbols, markets and keywords in your questions go to api.felpra.ai as tool calls; see the <a href="https://felpra.ai/privacy" data-xlang>Privacy policy</a> and <a href="https://felpra.ai/terms" data-xlang>Terms</a>.</p>
   </section>
   </div>
 </article>
 
 <article data-l="ko" lang="ko">
-  <div class="section-label">에이전트 스킬 · v<span data-skill="version">1.3.3</span></div>
+  <div class="section-label">에이전트 스킬 · v<span data-skill="version">1.3.4</span></div>
   <h1 class="section-title">AI 에이전트용 FELPRA 스킬</h1>
-  <p class="lead">공개 Agent Skills 형식(<code>SKILL.md</code>가 든 폴더)의 스킬입니다. AI 에이전트가 FELPRA의 시장 레짐·시그널 방향·선후행 맥락과 자체 측정 성적을 읽고 정직하게 인용하도록 알려 줍니다. 스킬을 지원하는 에이전트라면 FELPRA 커넥터와 함께 쓸 수 있고, Claude에서는 플러그인 하나로 둘 다 설치됩니다.</p>
+  <p class="lead">공개 Agent Skills 형식(<code>SKILL.md</code>가 든 폴더)의 스킬입니다. AI 에이전트가 FELPRA의 시장 레짐·위치지도·선후행 맥락과 예측 원장을 읽고 정직하게 인용하도록 알려 줍니다. 스킬을 지원하는 에이전트라면 FELPRA 커넥터와 함께 쓸 수 있고, Claude에서는 플러그인 하나로 둘 다 설치됩니다.</p>
   <p class="nope"><b>제공하지 않는 것:</b>절대 가격 · 매수·매도 조언 · 주문 실행</p>
   <div class="cta-row">
     <a class="primary" href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>스킬 내려받기 (ZIP)</a>
@@ -392,9 +393,9 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <div class="ask-list">
       <div class="ask"><span class="ask-q" lang="ko">“오늘 장 어때?”</span><span class="ask-w">오늘 세 시장 개요</span><span class="ask-c">get_daily_brief · 1회</span></div>
       <div class="ask"><span class="ask-q" lang="ko">“삼성전자 시그널 어때?”</span><span class="ask-w">종목 하나</span><span class="ask-c">get_symbol_context · 1회</span></div>
-      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">기록을 얼마나 믿을 수 있는지</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 2회</span></div>
-      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read bearish?”</span><span class="ask-w">한 판단의 근거</span><span class="ask-c">get_symbol_context → explain_decision · 2~3회</span></div>
-      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">섹터·테마 순환</span><span class="ask-c">get_group_context → get_market_context · 2회</span></div>
+      <div class="ask"><span class="ask-q" lang="ko">“예측 기록 믿어도 돼?”</span><span class="ask-w">기록을 얼마나 믿을 수 있는지</span><span class="ask-c">get_ledger_integrity → get_resolved_predictions · 1~3회</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Why does NVDA read down on the daily?”</span><span class="ask-w">한 판단의 근거 조건</span><span class="ask-c">get_symbol_context · 1회</span></div>
+      <div class="ask"><span class="ask-q" lang="en">“Which sectors are rotating?”</span><span class="ask-w">섹터·테마 순환</span><span class="ask-c">get_market_context → get_regime_changes · 1~2회</span></div>
       <div class="ask"><span class="ask-q" lang="en">“Is macro risk-on?”</span><span class="ask-w">금리·달러·VIX 등 거시 요인</span><span class="ask-c">get_macro_context → get_market_context · 1~2회</span></div>
     </div>
   </section>
@@ -403,7 +404,8 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
     <h2><span class="num">03</span>스킬이 하는 일</h2>
     <ul>
       <li>질문에 필요한 만큼만 FELPRA를 호출합니다.</li>
-      <li>적중률은 기준선·표본 수와 함께만 인용합니다.</li>
+      <li>위치지도의 네 판단(타이밍·추세·스윙·레짐)을 하나로 합치지 않고 그대로 전합니다.</li>
+      <li>공개되지 않은 적중률은 지어내지 않습니다. 있을 때는 기준선·표본 수와 함께만 인용합니다.</li>
       <li>숫자의 시각은 물어본 시각이 아니라 데이터 기준으로 적습니다.</li>
       <li>빈 결과는 빈 결과로 전하고, 다른 것으로 채우지 않습니다.</li>
       <li>답 끝에 면책 문장을 한 줄 붙입니다.</li>
@@ -414,17 +416,17 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
   <section id="ko-files">
     <h2><span class="num">04</span>검증</h2>
     <dl class="fields">
-      <div class="field"><dt>버전</dt><dd><span data-skill="version">1.3.3</span> · 갱신 <span data-skill="updated">2026-12-08</span></dd></div>
-      <div class="field"><dt>파일</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a>(최신) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.3.3.zip" download>felpra-trading-intelligence-1.3.3.zip</a>(이 버전 — 주소가 바뀌지 않습니다)</dd></div>
-      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">fc5acd74cbf02abac3204798c0b3e264b9cb62c4e728e1b96afdb2978dc1c90d</code><br>전체 파일: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. 내려받은 파일은 <code>sha256sum</code>(Linux), <code>shasum -a 256</code>(macOS), <code>certutil -hashfile &lt;파일&gt; SHA256</code>(Windows)으로 확인합니다.</dd></div>
+      <div class="field"><dt>버전</dt><dd><span data-skill="version">1.3.4</span> · 갱신 <span data-skill="updated">2026-12-22</span></dd></div>
+      <div class="field"><dt>파일</dt><dd><a href="https://felpra.ai/skill/felpra-trading-intelligence.zip" download>felpra-trading-intelligence.zip</a>(최신) · <a data-skill="pinned" href="https://felpra.ai/skill/felpra-trading-intelligence-1.3.4.zip" download>felpra-trading-intelligence-1.3.4.zip</a>(이 버전 — 주소가 바뀌지 않습니다)</dd></div>
+      <div class="field"><dt>SHA-256</dt><dd><code class="sha" data-skill="sha256">fd38138abee09336b93938675bc6516f340980fa44f3e5ce7fa898da60b0c0c2</code><br>전체 파일: <a href="https://felpra.ai/skill/SHA256SUMS">SHA256SUMS</a>. 내려받은 파일은 <code>sha256sum</code>(Linux), <code>shasum -a 256</code>(macOS), <code>certutil -hashfile &lt;파일&gt; SHA256</code>(Windows)으로 확인합니다.</dd></div>
       <div class="field"><dt>먼저 읽기</dt><dd><a href="https://felpra.ai/skill/SKILL.md">SKILL.md</a> 원문(텍스트)</dd></div>
-      <div class="field"><dt>소스</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · 태그 <code data-skill="tag">felpra--v1.3.3</code>. 이 태그를 <code>tools/build_zip.sh</code>로 빌드하면 같은 SHA-256이 나옵니다.</dd></div>
+      <div class="field"><dt>소스</dt><dd><a href="https://github.com/felpra-ai/felpra-skills" target="_blank" rel="noopener">github.com/felpra-ai/felpra-skills ↗</a> · 태그 <code data-skill="tag">felpra--v1.3.4</code>. 이 태그를 <code>tools/build_zip.sh</code>로 빌드하면 같은 SHA-256이 나옵니다.</dd></div>
     </dl>
   </section>
 
   <section id="ko-disclaimer">
     <h2><span class="num">05</span>면책</h2>
-    <p>FELPRA는 개인이 운영하는 공개 베타 서비스이며 SLA가 없습니다. 시장 맥락과 자체 시그널의 과거 적중률을 제공할 뿐, 어떤 금융상품의 매수·매도도 권유하지 않으며 주문을 낼 수 없습니다. 포지션·거래·손익은 페이퍼 트레이딩(실제 돈이 아닌 모의 체결, 수수료·세금 미반영)입니다. 과거 적중률과 성과는 미래 결과를 보장하지 않으며, 투자 판단과 그 결과는 이용자에게 책임이 있습니다. 스킬을 쓰는 동안 질문 속 종목·시장·키워드는 툴 호출로 api.felpra.ai에 전달됩니다. <a href="https://felpra.ai/privacy" data-xlang>개인정보처리방침</a>과 <a href="https://felpra.ai/terms" data-xlang>이용약관</a>을 확인하세요.</p>
+    <p>FELPRA는 개인이 운영하는 공개 베타 서비스이며 SLA가 없습니다. 시장 맥락과 자체 거시 예측의 기록을 제공할 뿐, 어떤 금융상품의 매수·매도도 권유하지 않으며 주문을 낼 수 없습니다. 포지션·거래·손익은 페이퍼 트레이딩(실제 돈이 아닌 모의 체결, 수수료·세금 미반영)입니다. 과거 성과는 미래 결과를 보장하지 않으며, 투자 판단과 그 결과는 이용자에게 책임이 있습니다. 스킬을 쓰는 동안 질문 속 종목·시장·키워드는 툴 호출로 api.felpra.ai에 전달됩니다. <a href="https://felpra.ai/privacy" data-xlang>개인정보처리방침</a>과 <a href="https://felpra.ai/terms" data-xlang>이용약관</a>을 확인하세요.</p>
   </section>
   </div>
 </article>

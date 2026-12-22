@@ -7,19 +7,20 @@ layout: null
 ---
 ---
 name: felpra-trading-intelligence
-description: Market context and self-measured track record from FELPRA Trading Intelligence, a remote MCP server covering crypto, Korean stocks, US stocks and eight macro categories. Use this skill whenever FELPRA tools are connected and the user asks how a market, sector, coin or ticker is doing ("how's the market today", "오늘 장 어때", "비트코인 어때", "삼성전자 시그널", "why is X bullish", "which sectors are rotating", "is macro risk-on"), asks about rates, the dollar, VIX, credit or liquidity, asks if a headline ran or for its source, time or link (only titles FELPRA collected; no links or fact checks), or asks how far the forecasts can be trusted ("예측 잘 맞아?", "is the track record real or edited"). Also use it before quoting any FELPRA number, even in a casual follow-up - it explains how to read regime, bias, skill_status and hit rates against their baselines, how many calls a question deserves, and what FELPRA does not provide (no absolute prices, no buy/sell advice, no order placement).
+description: Market context from FELPRA Trading Intelligence, a remote MCP server covering crypto, Korean stocks, US stocks and eight macro categories. Use this skill whenever FELPRA tools are connected and the user asks how a market, sector, coin or ticker is doing ("how's the market today", "오늘 장 어때", "비트코인 어때", "삼성전자 시그널", "why does X read down", "which sectors are rotating", "is macro risk-on", "what changed since yesterday"), asks about rates, the dollar, VIX, credit or liquidity, asks if a headline ran or for its source or time, or asks how far the record can be trusted ("예측 잘 맞아?", "was the ledger edited later"). Also use it before quoting any FELPRA number, even in a casual follow-up - it explains how to read the position map's four roles, regimes and lead-lag links, which time to cite, how many calls a question deserves, and what FELPRA does not provide (no absolute prices, no buy/sell advice, no order placement, no hit rate for the position map).
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.3.3"
+  version: "1.3.4"
 ---
 
 # FELPRA Trading Intelligence
 
-FELPRA is a remote MCP server that computes market regime, signal bias and lead-lag context from live
-prices, writes each forecast to a hash-chained ledger before the outcome is known, and reports how its
-own past calls scored against honest baselines. What it offers is measurement, not a claim of edge —
-this skill exists so that you pass that measurement on without inflating it.
+FELPRA is a remote MCP server that computes market context from live prices: a position map (four
+independent direction readings per symbol), market regimes, lead-lag links and tagged news. It also
+keeps a hash-chained ledger of macro regime predictions, written before their outcomes are known.
+What it offers is context and a checkable record, not a claim of edge — this skill exists so that you
+pass both on without inflating them.
 
 Public beta run by an individual: no SLA, paper trading only, `is_investment_advice: false`.
 Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/connect.md`.
@@ -27,123 +28,130 @@ Endpoint `https://api.felpra.ai/mcp`; setup for any client is in `references/con
 ## Before the first call
 
 - The tools appear under whatever name the user gave the connector (`…get_daily_brief`,
-  `…get_symbol_context`, 22 in all). Match on the tool name, not the prefix.
+  `…get_symbol_context`). Match on the tool name, not the prefix. The free plan lists 17 tools and
+  every recipe in this skill runs on those; a Pro key lists more.
 - If no FELPRA tool is available, say the connector is not connected and offer the steps in
   `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
   the web or from this skill.
-- The first FELPRA call of a conversation is `get_system_card`. The server's instructions say
-  "Start here: call `get_system_card` first"; the tool's description gives its use as
-  "at the start of a session with FELPRA, or when asked how reliable FELPRA is". Make that call once
-  and reuse the card rather than calling it per question: it is current for
-  `ai_summary_ttl_seconds` (900 s) after `ai_summary_generated_at`, and a re-call inside that span
-  returns the same card. After that span, call it again only when the user asks how reliable FELPRA
-  is (its coverage, data freshness or track record). From the card, read
-  `freshness.degraded_components`, `track_record` cells (worst first, none hidden),
-  `track_record.windows_summary` and `corrections[]`.
-- Figures inside the reference files are dated examples that show shape and magnitude. Several were
-  out of date within hours of being written. Quote only what a live response returned in this
-  conversation.
+- The first FELPRA call of a conversation is `get_system_card` — the server's instructions say to call
+  it first. Make that call once and reuse the card rather than calling it per question: it is current
+  for `ai_summary_ttl_seconds` (900 s) after `ai_summary_generated_at`, and a re-call inside that span
+  returns the same card. After that span, call it again only when the user asks what FELPRA covers or
+  whether its data is fresh. From the card's `full_data`, read `freshness.degraded_components`,
+  `freshness.retired_components` (engines stopped on purpose, each with its `successor`), `coverage`
+  and `plans`. It carries no performance results.
+- Figures inside the reference files are dated examples that show shape. Quote only what a live
+  response returned in this conversation.
 
 ## Ground rules, and why they exist
 
 1. **No absolute prices.** FELPRA serves none — no OHLCV, quote, entry or exit price (source-data
-   licences; see `self.change_basis_note`). The only price-derived numbers are `change_pct` and
-   `profit_loss_pct` on paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still
-   answer the question: with a web or quote tool, look the price up separately and label it "not from
-   FELPRA" with its source and time; without one, name a quote source. Never back a price out of a
-   percent change. The same holds for a commodity or other macro instrument: FELPRA's macro figures
-   are regime stages, directions and correlations of past returns, not quotes, and no figure for a
-   related instrument (a tracked futures contract, an ETF, the category's regime) stands in for the
-   quote of the thing asked about — name it for what it is.
-2. **Context, not a call.** FELPRA has no account access and cannot place orders, and nothing it
-   measures has yet shown predictive skill, so a bias is a description. Do not turn regime, bias or a
-   score into "buy", "sell", "long", "short", "entry", "target" or "now is the time". Asked whether to
-   trade something, hand over regime, bias, the measured hit rate with its baseline, and the disclaimer.
-   Leave out buying tactics as well: splitting a purchase, position size, stop-losses or when to act,
-   even phrased as general advice.
-3. **A score ranks; it does not predict.** `signal_score` (about −1..1; above +0.1 is logged as an UP
-   call, below −0.1 as DOWN) is served only inside `detail` because no score cell has proven an edge.
-   Raw `confidence` is an indicator-quality heuristic, and learned confidence (marked
-   `learned_data_sufficiency`) is data sufficiency — how many strategies matched — and sits near 1.0
-   on most rows. Call none of them "probability" or "confidence that it goes up", and do not rank
-   symbols by score yourself.
-4. **A hit rate travels with its baseline.** Regimes are sticky, so always guessing the common
-   outcome already scores high; a bare "65% accurate" can be worse than that. Any hit rate you repeat
-   carries baseline, sample size and status — "hit {x} vs majority baseline {y}, n={n}, `no_skill`".
-   If you cannot give the baseline, drop the number — including old figures quoted inside
-   `corrections[]` texts: give the direction of the change, not the bare number. Cell counts come in
-   two grains, and each response names its own in `cell_grain`: the system card counts (market,
-   interval) cells, `meta.skill_cells` in the brief counts (market, interval, regime) cells — say
-   which one "0 of N" refers to. A cell with `anti: true` is worse than its baseline beyond the
-   bound — say "below baseline", not just `no_skill`. These cells are descriptive; the one test fixed
-   before results is `track_record.signal_skill_prereg`: quote its `status` and `valid_days` per
-   market, and never compute or guess a skill figure between its checkpoints.
-5. **Track-record windows are fixed in advance; quote `all_time` first.** Where a response carries
-   windows (`full_data.windows`, `track_record.windows_summary`), they come in one order —
-   `all_time`, calendar years, `trailing_90d`, `trailing_30d` — never chosen or sorted by result.
-   Give `all_time` first and a recent window beside it, each with its dates and `n`, and name any
-   method change its `epochs_inside` lists. A window marked `insufficient_sample` or
-   `not_yet_available` is reported as such, not swapped for a better-looking one.
-6. **Stamp numbers with the data time.** Use `meta.data_as_of` (`meta.data_as_of_by_market` on a
-   multi-market brief), a headline's `as_of`, or the section's own `as_of`, plus `meta.basis`.
-   `meta.computed_at` is often just when the response was assembled
-   (`computed_at_basis: response_assembled`). One stamp per block of numbers that share it is
-   enough. A closed market (`market_data: last_session_close`) is "as of the {date} session", not
-   "now"; `bar_state: forming` means the bar is still open and the reading is provisional.
-7. **Empty is an answer.** Empty rankings, `[]` sections and `gaps[]` are the system declining to
+   licences; see `self.change_basis_note`). The price-derived numbers are percent moves: `change_pct`,
+   a group's `price_change_pct`, a macro instrument's last session return, and `profit_loss_pct` on
+   paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still answer the question:
+   with a web or quote tool, look the price up separately and label it "not from FELPRA" with its
+   source and time; without one, name a quote source. Never back a price out of a percent change, and
+   never let a figure for a related instrument (a futures contract, an ETF, the category's regime)
+   stand in for the quote of the thing asked about.
+2. **Context, not a call.** FELPRA has no account access and cannot place orders. Do not turn a role
+   direction or a regime into "buy", "sell", "long", "short", "entry", "target" or "now is the time".
+   Asked whether to trade something, hand over the four roles, the regime, the fact that no hit rate
+   is published for them, and the disclaimer. Leave out buying tactics as well: splitting a purchase,
+   position size, stop-losses or when to act, even phrased as general advice.
+3. **Four roles, four readings, no total.** The position map reads each symbol on four intervals —
+   `timing`, `trend`, `swing`, `regime` (crypto 15m / 30m / 240m / 1d; Korean and US stocks 5m / 15m /
+   30m / 1d) — and each role applies its own fixed indicator rule to its own interval. `UP`, `DOWN`
+   and `NEUTRAL` are the outcome of that rule: not a probability, not a forecast, not a strength.
+   There is no combined score, so do not add, average or vote the roles into one ("3 of 4 are up, so
+   bullish"), and do not rank symbols by them. When roles disagree, name the disagreement.
+   `INSUFFICIENT` means the role had too little evidence to read; it is not `NEUTRAL`. In
+   `get_symbol_context` check a role's `evidence_state` before its `direction`: an insufficient role
+   still shows `direction: "NEUTRAL"`.
+4. **No hit rate is published for these readings, so state none.** As of 2026-12-22 that holds on
+   every plan. FELPRA's measured hit-rate tables (macro prediction accuracy, signal and sector
+   calibration, the strategy leaderboard) are Pro tools and describe other outputs. Asked "how
+   accurate is it?" on the free plan, say that no hit rate is published there, and offer what can be
+   checked: the prediction ledger and its hash chain (W7). A tally you make from ledger rows is your
+   own arithmetic without a baseline — regimes are sticky, so always guessing the common outcome
+   already scores high. Leave it out. If a response does carry a hit rate, repeat it only with its
+   baseline, sample size and dates.
+5. **The old signal engine is history.** It was stopped on 2026-12-11 and the position map replaced
+   it. `signal: null`, `signals: []`, empty ranking lists and `gaps` with `reason: "engine_retired"`
+   are the expected state, not an outage. Values that belonged to it — `bias`, `signal_score`,
+   `confidence`, an observation marked `legacy_combined_signal_snapshot`, everything
+   `explain_decision` returns under `included`, and every trade closed by that date — are its last
+   records. Quote one only when the user asks about the past, with its date, and never beside a
+   current role as if both were current.
+6. **Stamp numbers with the data time.** Three times travel with a position map reading: the time of
+   the newest bar it used (`meta.current_basis.data_as_of`), the cycle's decision time
+   (`meta.current_basis.decision_at`; `position_map.meta.as_of` beside market-level counts), and
+   `meta.computed_at`, which is often only when the response was assembled. Cite the data time, or the
+   decision time where the data time is `null`, as it is for market-level counts. Every other section
+   has its own `as_of`. One stamp per block of numbers that share it is enough. With
+   `basis: last_session` the market is closed: write "as of the {date} session", not "now". Take that
+   date from `data_as_of`, never from `decision_at`: the cycle keeps running after the close, so its
+   time can fall on the next day. Where `data_as_of` is `null` (`get_signals` for a market), write "as
+   of the last session". A role whose `bar.state` is `forming` reads a bar that is still open:
+   provisional.
+7. **Empty is an answer.** `[]` sections, `null` values and `gaps[]` are the system declining to
    assert. Report the gap; do not fill it with your own ranking or another model's view, and never
-   present outside data as FELPRA's.
+   present outside data as FELPRA's. A zero beside `status: "not_served"` is missing data, not zero.
 8. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
    Paper-trading figures are simulated fills without fees or taxes — say so when you quote them.
 
 ## Pick the smallest chain
 
-The first call of a chain answers *what*. A further call is justified only by *why* or *how
-reliable* — extra calls re-serve the same cache, spend a quota shared per IP, and dilute the answer.
-The counts below exclude the conversation's opening `get_system_card` call ("Before the first
-call"); a row of 0 calls needs no card.
+The first call of a chain answers *what*. A further call is justified only by a part of the question
+the first one left open — extra calls re-serve the same cache, spend a quota shared per IP, and dilute
+the answer. The counts below exclude the conversation's opening `get_system_card` call ("Before the
+first call"); a row of 0 calls needs no card.
 
 | Question | Chain | Calls |
 |---|---|---|
 | "How's the market?" / "오늘 장 어때" | `get_daily_brief` | 1 |
 | "What about X?" / "X 시그널" | `get_symbol_context` | 1 |
+| "Why does X read up / down?" | `get_symbol_context` — each role carries its `conditions` and `evidence`; if X does not read that way, say so first (W3) | 1 |
 | "Which ticker is X?" / "Does FELPRA cover X?" | `search` — tickers, company names, tools and resources; it does not look in news | 1 |
-| "Should I buy X?" / "Will X go up?" | `get_symbol_context`, then rule 2 | 1 |
+| "Should I buy X?" / "Will X go up?" | `get_symbol_context`, then rules 2–4 | 1 |
 | "What's X trading at?" (a stock, coin or commodity) | none from FELPRA — rule 1 (separate quote lookup if you have a tool) | 0 |
 | "Place an order" | none — FELPRA cannot; say so and stop | 0 |
-| "Why does X read bullish / bearish?" | `get_symbol_context` → `explain_decision(include=["roles"])` | 2–3 |
-| "Which sectors are rotating?" | `get_group_context` → `get_market_context` | 2 |
+| "Which stocks read up on the daily?" | `get_signals` with `interval` and `bias_filter` — an alphabetical list, not a ranking (W2b) | 1 |
+| "Which sectors are rotating?" | `get_market_context`, full view with `limit: 25` (where each group stands) → `get_regime_changes` (what moved) (W4) | 1–2 |
+| "How is this sector doing?" | `get_group_context` | 1 |
 | "Is macro risk-on?" / rates, dollar, VIX | `get_macro_context` → `get_market_context`, compact view | 1–2 |
 | "Why is the global backdrop risk-off?" | `fetch("resource:market://global/summary")` (W5) | 1 |
 | "Does copper lead X?" / "구리가 삼성전자에 영향 줘?" | `get_symbol_context` in the full view → `get_macro_context` with `instrument` only if asked what else copper leads (W5b) | 1 (+1) |
 | "Which stocks are linked to this factor or news?" | its context tool in the full view, not compact — for one macro instrument `get_macro_context` with `instrument` (W5b step 3); for news W6 | 1 (+1) |
-| "What does this news mean?" / a disclosure, an event, a topic | `get_news_context` with the id or keyword (W6) | 1–2 |
-| "Is the track record real / tamper-proof?" | `get_prediction_accuracy` → `get_ledger_integrity` (+ two `get_resolved_predictions` calls with `format: "canonical"` to recompute one day, three if that day passes 500 rows, when proof is asked for and you can run code) | 2–3 (+2–3) |
-| "How did the paper book do? Where did it lose?" | `get_performance_metrics` → `get_trade_history` | 2 |
+| "What does this news mean?" / a disclosure, an event, a topic | `get_news_context` with the id or keyword (W6); a market's last hour of news: `get_market_context` with `news_minutes` | 1–2 |
+| "What changed since yesterday?" | `get_regime_changes` | 1 (+1) |
+| "예측 잘 맞아?" / "Is the record real / tamper-proof?" | `get_ledger_integrity` → `get_resolved_predictions` for the rows themselves (to recompute one day when proof is asked for and you can run code: two calls with `format: "canonical"`, three if that day passes 500 rows) | 1–3 |
+| "How did the paper trades do?" | `get_trade_history` — closed trades of the stopped engine (W8) | 1 |
 
 Recipes with reading order and answer skeletons: `references/workflows.md`.
 
-Reuse what you already hold: responses state `ai_summary_ttl_seconds` (30–900 s), and the engine
-recomputes crypto every 15 minutes and stocks every 5 minutes in session, so a re-call seconds later
-cannot contain anything new. Limits and degradation: `references/x402-and-limits.md`.
+Reuse what you already hold: most responses state `ai_summary_ttl_seconds` (30–900 s), and the
+position map is recomputed every 15 minutes for crypto and every 5 minutes for stocks in session, so a
+re-call seconds later cannot contain anything new. Limits and degradation:
+`references/x402-and-limits.md`.
 
 For a quick question, pass `view: "compact"` to `get_daily_brief` and the five context tools; a
 question about which way a market or the macro backdrop is leaning is one. Compact keeps the
-summaries, `headline`, `meta`, `self` with its `conflicts`, `gaps` and skill status, at most three
+summaries, `headline`, `meta`, `self`, the position map with its evidence, `gaps`, and at most three
 links per section, and leaves out methodology text (`response_view.omitted` lists what). Read
-`headline`, `meta`, any `conflicts[]` on the signals and `gaps` first. Use `view: "full"`, the
-default, when the user asks how something is measured, wants every link, asks about one particular
-link, or asks which individual symbols a factor, group or news item touches — compact keeps only the
-first three links per section, and market-level links often come first. In those cases call the
-full view first, not compact and then full.
+`headline`, `meta` and `gaps` first (on the brief, `ai_summary`, `meta` and `full_data.gaps`). Use
+`view: "full"`, the default, when the user asks how something is measured, wants every link, asks
+about one particular link, or asks which individual symbols a factor, group or news item touches —
+compact keeps only the first three links per section, and market-level links often come first. In
+those cases call the full view first, not compact and then full.
 
 For news, make one call per keyword: pick the word most likely to appear in a title (an English
 keyword matches whole words, a Korean one any part of a title) and try a second keyword only if the
 first finds nothing usable — two news calls at most, plus `get_market_context` only when asked how a
-market is positioned. Say which keywords you searched. Quote an item's title, source and time;
-FELPRA serves no article text or URL, so present none as FELPRA's. A keyword count is not an event
-calendar: infer no event date from headlines. No matching title means the titles FELPRA collected in
-that window lack it, not that the article or event does not exist.
+market is positioned. Say which keywords you searched. Quote an item's title, source and time, and its
+link only where that item carries a `url`: many do not, so say FELPRA served no link rather than
+supplying one from elsewhere as FELPRA's. No article text is served, and a title is not a fact check.
+A keyword count is not an event calendar: infer no event date from headlines. No matching title means
+the titles FELPRA collected in that window lack it, not that the article or event does not exist.
 
 ## Four things called "regime"
 
@@ -151,41 +159,42 @@ They measure different things and routinely disagree for the same symbol. Name w
 
 | Field | Where | What it is |
 |---|---|---|
-| `macro_regime.regime` / `global_macro_regime` | brief, context tools | engine-wide `risk_on` / `neutral` / `risk_off`; `regime_score` 0.5–1 is strength of label agreement, not a probability |
-| `structure_regime` / `market_regime` | market, symbol context | one market's structure stage, built from its groups' regime stages — not a price return |
-| `regime_label` | symbol signal | 7-stage relative position of a composite indicator within its own recent bars — "regime stage", not "trend" |
-| `hierarchy.engine_regime` | `explain_decision` roles | the engine's bull / bear / neutral label for the regime role — not a bias |
+| `macro_regime.regime` / `global_macro_regime` | brief, context tools | engine-wide `risk_on` / `neutral` / `risk_off`; its score (0.5–1) is strength of label agreement, not a probability |
+| `structure_regime` / `market_regime` | market, symbol context | one market's structure stage, built from its groups' regime stages — not a price return; its `score` is on the 1–7 stage scale (4 = middle) |
+| the position map's `regime` role | symbol context, `get_signals` | that symbol's daily-bar reading: `UP` / `DOWN` / `NEUTRAL` / `INSUFFICIENT` |
+| `regime_dominant` / `regime_avg` / `direction` | group and macro context | average 7-stage position (4 = middle) of the group's members or the category's instruments — a relative position, not a move. `regime_avg` blends the 1d, 1w and 1M bars; `direction_1d` is the daily one alone, so the two can disagree |
 
 Macro labels describe the instrument's own direction; `risk_implication` is the engine's mapping to
-risk assets. `upstream` macro links on a market are tuned priors (`evidence.kind: hypothesis`), not
-findings.
+risk assets, and `null` where it has no single one (`risk_implication_reason`). `upstream` macro links
+on a market are tuned priors (`evidence.kind: hypothesis`), not findings.
 
 ## Check the other side before you answer
 
 A one-sided read is the most common way this data misleads. The counter-evidence ships in the same
 response:
 
-- `conflicts[]` on a signal — e.g. positive bias next to a bearish regime stage. State both; the note
-  usually says they measure different things and that this is not a reversal signal.
-- `gaps[]` — what is untracked, stale or withheld. "No link stored" is not "no relationship", and
-  neither is a link you did not receive — cut by `limit` or the compact view
+- Roles that disagree — timing down while the daily regime role is up is worth saying plainly, with
+  the intervals. It is not a reversal signal.
+- A role direction next to `self.change.change_pct` — the role reads indicators on its interval, the
+  change is a percent move since the previous daily close. They can point opposite ways; do not explain
+  one by the other.
+- `gaps[]` — what is untracked, stale, withheld or retired. "No link stored" is not "no relationship",
+  and neither is a link you did not receive — cut by `limit` or the compact view
   (`meta.sections.*.truncated`) or by the 32 KB budget (`payload_budget.trimmed`) — or one marked
   stale. Say which it is.
 - Lead-lag links (`relation: leads` / `lags`) — a correlation of past returns at a lag, not a cause.
   The same stored link reads `leads` from one side and `lags` from the other; quote it once.
   `validation.scope` says what its forward test covered — for macro, ETF and group links, all such
   links in that market together, not this one link.
-- `skill_status` and `reliability.verdict` — if the cell is `no_skill` or `below_baseline`, that
-  sentence comes before any hit-rate figure, not after.
-- Timeframe disagreement (`self.signal.*`, or `included.roles`) — short interval positive while a
-  longer one is negative is worth saying plainly.
-- `explain_decision().overall_assessment.evidence_basis.historical_class` — if the pooled history is
-  `weak`, say weak, and say it is pooled across symbols.
-- Per-market splits — a blended paper win rate can hide one market losing while two win.
-- Paper win rate next to skill cells — the win rate is the share of simulated trades that closed with
-  a gain (fees not included), so it runs high in sessions when the whole market rose; a skill cell
-  asks whether 24 h direction calls beat the majority-class baseline. When both appear, say in one
-  line that they answer different questions.
+- A group's `direction` next to its `price_change` — a slow stage average against one day's weighted
+  move, often from a few members (`members_priced` of `members_total`). Give both or name the one you
+  use. `reliability.verdict: below_baseline` in `get_group_context` means past calls of that kind did
+  worse than always guessing the common outcome: say it before the direction. `get_market_context`
+  carries no verdict; describe its groups as slow relative positions.
+- Counts per role (`breadth`) — give `INSUFFICIENT` with the rest. In crypto it can be most of the
+  symbols, and "18 up, 30 down" without the 388 unread ones misleads. If a role you leave out leans
+  much harder than the ones you give, mention it. Three markets rarely lean the same way, so give a
+  line each instead of one blend.
 
 ## Shape of the answer
 
@@ -193,9 +202,9 @@ response:
   `_next_actions[].rationale` in English; `summary_for_user`, `_followup_questions_for_user` and the
   brief's `narrative` in Korean. Restate it, do not paste it. Keep enum labels but gloss them —
   "`sideways_bearish` (a relative-position stage, not a trend call)".
-- Lead with the state in one or two sentences. Then one sentence of measurement: hit rate vs
-  baseline, n, status. Then only the caveats that apply here (conflict, gap, closed market,
-  correction). Then the disclaimer.
+- Lead with the state in one or two sentences: the roles with their intervals, or the counts per role.
+  Then one sentence on what it is worth: a fixed-rule reading with no published hit rate. Then only
+  the caveats that apply here (disagreement, gap, closed market). Then the disclaimer.
 - A quick question deserves four to six sentences — about 1,000 characters at most, without section
   headings. Say the reliability point once, not after every number, and keep field names out unless
   the user is building against the API.
@@ -206,19 +215,23 @@ response:
 
 | Field | Values | Meaning |
 |---|---|---|
-| `bias` | `positive` / `neutral` / `negative` | sign of the score by the ±0.1 rule — never "buy"/"sell" |
-| `skill_status` | `skill_proven` / `no_skill` / `insufficient_sample` | cell beat the majority baseline beyond its CI, or not |
-| `edge_ci_low` / `edge_ci_high`, `anti` | bounds / `true` / `false` / `null` | one-sided 95% bounds of `edge`; `anti` = upper bound below 0 (worse than baseline); `null` on snapshots before 2026-12-02 |
-| `signal_skill_prereg.cells[*].status` | `not_started` / `monitoring` / `proven` / `not_detected` / `anti` | pre-registered test; statistics only at the 60- and 120-valid-day checkpoints |
-| `reliability.verdict` | `skill` / `near_baseline` / `below_baseline` / `insufficient` | same-score-bucket 24 h outcome vs baseline |
+| role state (`direction`, or `state` in `get_signals`) | `UP` / `DOWN` / `NEUTRAL` / `INSUFFICIENT` | result of that role's fixed rule — never "buy"/"sell" |
+| `evidence_state` | `DIRECTIONAL` / `NEUTRAL` / `INSUFFICIENT` | whether the role had enough to read; `INSUFFICIENT` overrides `direction` |
+| `conditions[]`, `evidence[]` | e.g. `macd<signal`, `adx>=20` | the conditions behind the result, and the indicator values the rule read. `regime_confidence_c` describes how settled the label is; it is not the chance that the reading is right |
+| `bar.state` | `forming` / `confirmed` / `closed` | whether the bar the role read is still open |
+| `horizon_bars` | integer | the span, in bars of that role's interval, the reading is about — not a forecast window with a known hit rate |
 | `resolution.status` | `resolved` / `ambiguous` / `not_covered` | entity lookup; on `ambiguous` re-call once with a candidate or ask — never guess |
-| `meta.market_data` | `real_time` / `last_session_close` / `null` | price-layer state; `last_session_close` = market shut |
 | `meta.basis` | `intraday` / `last_session` / `delayed` / `always_open` / `per_market` / `not_applicable` / `intraday_unverified` | time basis of the number you quote |
-| `intervals[*].quality.status` | `ok` / `withheld` / `degenerate` / `non_monotone` | calibration cell usability |
-| `freshness.components.*` | `ok` `on_time` `pending` `market_closed` (healthy) / `stale` `late` `empty` `unknown` (degraded) | pipeline health |
+| `reliability.verdict` (groups) | `skill` / `near_baseline` / `below_baseline` / `insufficient` | past structure calls vs their baseline; the free plan shows the verdict and `n`, not the rate |
+| `validation.verdict` (links) | `SIGNIFICANT` / `NOT_SIGNIFICANT` | forward test of the pool named in `validation.scope` |
+| `gaps[].reason` | `engine_retired`, `stale`, `not_linked`, `data_unavailable`, … | why a section is empty |
+| `freshness.components.*` | `ok` `on_time` `pending` `market_closed` (healthy) / `stale` `late` `empty` `unknown` (degraded) / `retired` (stopped on purpose) | pipeline health |
 
 ## Errors and recovery
 
+- **`tier_blocked_pro` (HTTP 403)** — a Pro tool on a free connection. Do not retry it. Say that part
+  is on the Pro plan, once and without selling it, and answer from the free tools.
+  `tier_blocked_internal` means the tool is not offered on any public plan.
 - **`account_required` (HTTP 401)** — only `get_account_status` without a connected account. Not a
   data failure; skip that tool unless the user asks about their own plan or quota.
 - **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
@@ -237,14 +250,11 @@ response:
 | File | Read it for |
 |---|---|
 | `references/workflows.md` | reading order and answer skeleton per question type |
-| `references/tools-catalog.md` | all 22 tools: parameters, defaults, returned fields, plan notes |
-| `references/calibration-and-integrity.md` | audits, calibration questions, hash-chain verification, or a figure that looks inconsistent — a quick brief or single-symbol answer does not need it |
+| `references/tools-catalog.md` | the 17 free tools: parameters, defaults, returned fields, plan notes |
+| `references/calibration-and-integrity.md` | how the roles are computed, what is and is not measured, hash-chain verification — for "how is this computed" and record questions; a quick brief or symbol answer does not need it |
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | connecting a client, or calling the endpoint without MCP |
 
-Written against server `2.0.0` (22 tools) as updated on 2026-12-04 (`get_macro_context`
-`instrument`, the global summary's `overall_basis`, `validation.scope` in compact views; 2026-12-03:
-the signal judgment horizon, the two confidence definitions, frozen-input labels; 2026-12-01:
-track-record windows, `get_regime_changes`, the pre-registered skill test, `edge_ci_high`/`anti`,
-`view`; 2026-11-30: `resolved_day`, `format`, `bias_filter`). If the live tool list or a response
-disagrees with these files, the live server is right — follow it and say what differed.
+Written against server `2.0.0` as served to the free plan on 2026-12-22 (17 tools, position map rules
+`candle-roles/1`). If the live tool list or a response disagrees with these files, the live server is
+right — follow it and say what differed.
