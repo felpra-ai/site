@@ -1,6 +1,6 @@
 # FELPRA
 
-> FELPRA is a 24/7 market-reading system for crypto (Bithumb), Korean (KOSPI 200 + KOSDAQ 150) and US (S&P 500) markets — about 1,300 symbols plus 40+ macro instruments. Its purpose is to be a verifiable record of judgment: predictions are written to a timestamped ledger before outcomes are known, hash-chained daily (SHA-256) and anchored publicly, then scored after the fact. Position-map readings are computed from live market prices each cycle (crypto every 15 minutes; Korean and US stocks every 5 minutes while the market is open). Paper-trading records (trades, positions and P&L) are not published. Not investment advice.
+> FELPRA is a 24/7 market-reading system for crypto (Bithumb), Korean (KOSPI and KOSDAQ) and US (S&P 500) markets, plus macro instruments. Its purpose is to be a verifiable record of judgment: predictions are written to a timestamped ledger before outcomes are known, hash-chained daily (SHA-256) and anchored publicly, then scored after the fact. Position-map readings are computed from live market prices. Paper-trading records (trades, positions and P&L) are not published. Not investment advice.
 
 ## Connect (AI agents)
 
