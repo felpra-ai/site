@@ -3,24 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FELPRA — Verifiable Market Intelligence for AI Agents</title>
-<meta name="description" content="FELPRA reads macro regimes, market structure, crypto and Korean and US stocks 24/7, and records its predictions in a timestamped, hash-chained ledger that AI agents can verify over MCP. Computed from live market prices — not investment advice.">
+<title>FELPRA — Markets read by cat analysts, every judgment on the record</title>
+<meta name="description" content="FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock, and seals its predictions in a time-stamped, hash-chained ledger before the outcome is known. Ask it from your own AI over MCP, free and without an API key. Not investment advice.">
 <link rel="canonical" href="https://felpra.ai/">
-<meta name="theme-color" content="#1c1c24">
+<meta name="theme-color" content="#0a0c29">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FELPRA">
 <meta property="og:url" content="https://felpra.ai/">
-<meta property="og:title" content="FELPRA — Verifiable Market Intelligence for AI Agents">
-<meta property="og:description" content="24/7 market reads across crypto, Korean and US stocks — every prediction timestamped and hash-chained, served to AI agents over MCP. Not investment advice.">
-<meta property="og:image" content="https://felpra.ai/images/opt/og-image.png">
+<meta property="og:title" content="FELPRA — 고양이 애널리스트가 읽는 시장">
+<meta property="og:description" content="시장을 24시간 읽고, 모든 판단은 기록으로 남깁니다. 라이브 방송, Threads, 데일리 브리핑, 인스타툰, 그리고 내 AI에 연결하는 무료 MCP.">
+<meta property="og:image" content="https://felpra.ai/images/opt/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FELPRA — Verifiable Market Intelligence for AI Agents">
-<meta name="twitter:description" content="24/7 market reads across crypto, Korean and US stocks — every prediction timestamped and hash-chained, served to AI agents over MCP.">
-<meta name="twitter:image" content="https://felpra.ai/images/opt/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,7 +61,10 @@
   ]
 }
 </script>
+<link rel="preload" as="image" type="image/webp" media="(min-width:901px)" imagesrcset="https://felpra.ai/images/opt/office-1152.webp 1152w, https://felpra.ai/images/opt/office-1840.webp 1840w" imagesizes="min(141vh,1152px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(max-width:900px)" imagesrcset="https://felpra.ai/images/opt/office-m-750.webp 750w, https://felpra.ai/images/opt/office-m-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="preconnect" href="https://api.felpra.ai" crossorigin>
 <link href="https://felpra.ai/fonts.css" rel="stylesheet">
 <style>
 /* oqz:tokens v2 — reset, color tokens (dark default + light), type, base. Identical on every page.
@@ -102,326 +102,6 @@ b,strong{font-weight:600}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
 /* /oqz:tokens */
-
-.progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;background:var(--panel-bg)}
-.progress-bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .3s}
-
-
-.container{max-width:1080px;width:100%;margin:0 auto;padding:0 40px}
-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0;position:relative}
-.divider{text-align:center;color:var(--text-muted);font-size:11px;letter-spacing:3px;padding:40px 0;opacity:.3;font-weight:500}
-
-/* Hero */
-.hero{text-align:left;min-height:100vh}
-.hero-brand{display:flex;align-items:center;gap:16px;margin-bottom:40px}
-.hero-logo{width:63px;height:56px;filter:drop-shadow(0 0 12px rgba(212,168,83,0.3));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.hero-brand-text{font-size:18px;color:var(--amber);font-weight:600;letter-spacing:4px;text-transform:uppercase;text-shadow:0 0 8px rgba(212,168,83,0.3)}
-.hero-quote{font-size:15px;color:var(--gold);font-style:italic;margin-bottom:32px;line-height:1.8;text-shadow:0 0 12px rgba(196,155,111,0.15);opacity:.85}
-.hero-prompt{font-size:13px;color:var(--text-muted);margin-bottom:12px;opacity:.6;letter-spacing:1px}
-.hero-tagline{font-size:clamp(15px,1.9vw,19px);color:var(--gold);line-height:1.6;margin-bottom:18px;min-height:3.2em;font-weight:500;text-shadow:0 0 12px rgba(196,155,111,0.15)}
-.hero-title{font-size:clamp(30px,5vw,54px);font-weight:700;color:var(--text);line-height:1.15;margin-bottom:20px;letter-spacing:-.5px}
-.hero-tagline .cursor{display:inline-block;width:3px;height:.85em;background:var(--amber);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:text-bottom}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-subtitle{font-size:clamp(15px,2vw,20px);color:var(--amber);margin-bottom:28px;font-weight:500;text-shadow:0 0 16px rgba(212,168,83,0.2)}
-.hero-desc{font-size:15px;color:var(--text-muted);max-width:560px;margin-bottom:44px;line-height:1.9;font-weight:300}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;font-size:13px;font-weight:500;letter-spacing:1px;text-decoration:none;border:1px solid var(--amber);color:var(--amber);background:transparent;cursor:pointer;border-radius:8px;transition:all .25s;font-family:var(--font)}
-.btn:hover{background:rgba(212,168,83,0.1);box-shadow:0 0 12px rgba(212,168,83,0.15);transform:translateY(-1px)}
-.btn-tag{display:block;font-size:9px;letter-spacing:1px;opacity:.5;margin-top:2px;font-style:normal;font-weight:400}
-.btn-primary{background:var(--amber);color:var(--bg);font-weight:600}
-.btn-primary .btn-tag{opacity:.75}
-.btn-primary:hover{background:var(--gold);color:var(--bg)}
-.btn-secondary{border-color:var(--border);color:var(--text-muted)}
-.btn-secondary:hover{border-color:var(--text-muted);color:var(--text);background:rgba(255,255,255,0.03)}
-
-/* Chat */
-.chat-section{padding:60px 0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.section-label{font-size:11px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600;opacity:.8}
-.section-title{font-size:clamp(24px,3.5vw,38px);font-weight:700;margin-bottom:14px;color:var(--text)}
-.section-desc{font-size:14px;color:var(--text-muted);max-width:720px;line-height:1.9;margin-bottom:32px;font-weight:300}
-.chat-panel{background:var(--panel-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:16px}
-.chat-panel-header{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);font-weight:500}
-.chat-panel-header .channel{color:var(--amber);font-weight:600}
-.chat-panel-body{padding:0 0 16px;height:600px;overflow-y:scroll;position:relative;scrollbar-width:none;-ms-overflow-style:none}
-.chat-panel-body::-webkit-scrollbar{display:none}
-
-.msg{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;position:relative;overflow:hidden}
-.msg+.msg{border-top:1px solid rgba(255,255,255,0.02)}
-.msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;object-fit:cover;border:2px solid transparent}
-.msg-content{flex:1;min-width:0}
-.msg-header{display:flex;align-items:center;gap:8px;margin-bottom:3px}
-.msg-nick{font-size:13px;font-weight:600;letter-spacing:.5px}
-.msg-role{font-size:10px;color:var(--text-muted);opacity:.6;letter-spacing:.5px}
-
-/* Pretext bubble — accordion + typing + glow */
-.msg-bubble{
-  font-size:13px;color:var(--text);line-height:1.75;font-weight:300;
-  overflow:hidden;height:0;
-  transition:height .5s cubic-bezier(.22,1,.36,1),box-shadow .6s;
-  border-radius:6px;padding:0 4px;
-}
-.msg-bubble.expanding{
-  /* glow applied per-character color via JS */
-}
-.msg-bubble.done{
-  box-shadow:none !important;
-}
-.msg-bubble .hl{font-weight:500}
-.pretext-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted);opacity:.5;margin-top:8px;letter-spacing:.5px}
-.pretext-badge::before{content:'⚡'}
-
-/* Character grid */
-.char-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
-.char-card{text-align:center;padding:12px 16px 14px;transition:all .3s;background:transparent;border:none;border-radius:0}
-.char-card:hover{transform:scale(1.06)}
-.char-card img{animation:charIdle 3s ease-in-out infinite}
-@keyframes charIdle{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-4px) rotate(0.5deg)}50%{transform:translateY(-2px) rotate(-0.5deg)}75%{transform:translateY(-5px) rotate(0.3deg)}}
-.char-card img{width:140px;height:140px;border-radius:18px;object-fit:contain;margin-bottom:12px;border:none !important;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.5))}
-.char-card .name{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
-.char-card .role{font-size:10px;color:var(--text-muted);margin-top:3px}
-
-/* Architecture — visual flow */
-.arch-visual{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
-.arch-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-.arch-node{
-  padding:20px 24px;border:1px solid var(--border);border-radius:12px;
-  background:var(--panel-bg);text-align:center;
-  transition:all .4s;position:relative;
-}
-.arch-node:hover{transform:translateY(-2px)}
-.arch-node .label{font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
-.arch-node .sub{font-size:12px;color:var(--text-muted);margin-top:6px;font-weight:400}
-.arch-node.amber{border-color:rgba(212,168,83,0.4)}.arch-node.amber .label{color:var(--amber)}
-.arch-node.amber:hover{box-shadow:0 0 20px rgba(212,168,83,0.15)}
-.arch-node.blue{border-color:rgba(107,159,201,0.4)}.arch-node.blue .label{color:var(--blue)}
-.arch-node.blue:hover{box-shadow:0 0 20px rgba(107,159,201,0.15)}
-.arch-node.red{border-color:rgba(217,83,79,0.4)}.arch-node.red .label{color:var(--red)}
-.arch-node.red:hover{box-shadow:0 0 20px rgba(217,83,79,0.15)}
-.arch-node.green{border-color:rgba(92,184,92,0.4)}.arch-node.green .label{color:var(--green)}
-.arch-node.green:hover{box-shadow:0 0 20px rgba(92,184,92,0.15)}
-
-.arch-node.wide{width:100%;padding:20px 32px}
-.arch-arrow{
-  display:flex;align-items:center;justify-content:center;
-  height:36px;color:var(--amber);font-size:20px;
-  animation:arrowPulse 2.5s ease-in-out infinite;
-}
-@keyframes arrowPulse{
-  0%,100%{opacity:.2}
-  50%{opacity:.6}
-}
-.arch-merge{
-  display:flex;align-items:center;justify-content:center;
-  height:28px;position:relative;width:100%;
-}
-.arch-merge::before{
-  content:'';display:block;width:60%;height:1px;
-  background:linear-gradient(90deg,transparent,var(--border),transparent);
-}
-.arch-output{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;
-  padding:8px 0;
-}
-.arch-output-item{
-  padding:12px 0;border:1px solid var(--border);border-radius:10px;
-  background:var(--panel-bg);font-size:12px;font-weight:600;
-  letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;
-  transition:all .3s;text-align:center;
-}
-.arch-output-item:hover{color:var(--amber);border-color:rgba(212,168,83,0.4)}
-
-/* Live Status strip — public health endpoint mirror */
-.live-strip{margin-top:32px;padding:18px 22px;background:var(--panel-bg);border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
-.live-strip-pill{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:600}
-.live-strip-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite}
-.live-strip-pill.degraded{color:var(--amber)}
-.live-strip-pill.degraded .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.live-strip-pill.error{color:var(--red)}
-.live-strip-pill.error .dot{background:var(--red);box-shadow:0 0 8px var(--red);animation:none}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.live-strip-cell{display:flex;flex-direction:column;gap:2px;min-width:88px}
-.live-strip-label{font-size:9px;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;font-weight:500}
-.live-strip-value{font-size:14px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-.live-strip-value.amber{color:var(--amber)}
-.live-strip-meta{flex:1;text-align:right;font-size:10px;color:var(--text-muted);letter-spacing:1px;min-width:160px}
-[data-theme="light"] .live-strip-pill .dot{box-shadow:0 0 4px var(--green)}
-[data-theme="light"] .live-strip-pill.degraded .dot{box-shadow:0 0 4px var(--amber)}
-@media (max-width:720px){.live-strip{gap:12px 18px}.live-strip-meta{text-align:left;flex-basis:100%}}
-
-/* Connect via MCP — config snippet */
-.connect-card{margin-top:16px;background:var(--panel-bg);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
-.connect-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.connect-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:600}
-.connect-meta{font-size:10px;letter-spacing:1.5px;color:var(--text-muted)}
-.connect-snippet-wrap{position:relative}
-.connect-snippet{margin:0;padding:12px 14px;padding-right:96px;background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:6px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:11.5px;line-height:1.55;color:var(--text);white-space:pre;overflow-x:auto;max-width:100%}
-[data-theme="light"] .connect-snippet{background:rgba(0,0,0,0.04)}
-.connect-copy{position:absolute;top:8px;right:8px;background:var(--panel-bg);border:1px solid var(--border);color:var(--text-muted);padding:5px 10px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:var(--font);font-weight:500;transition:all .2s;z-index:1}
-.connect-copy:hover{color:var(--amber);border-color:var(--amber)}
-.connect-copy.copied{color:var(--green);border-color:rgba(92,184,92,0.4)}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:48px}
-.stat{text-align:center;padding:24px 16px;background:var(--panel-bg);border:1px solid var(--border);border-radius:10px}
-.stat-value{font-size:32px;font-weight:700;color:var(--amber);text-shadow:0 0 8px rgba(212,168,83,0.2)}
-.stat-label{font-size:11px;color:var(--text-muted);margin-top:6px;letter-spacing:1.5px;font-weight:500;text-transform:uppercase}
-
-/* Status */
-.status-list{margin-top:28px;background:var(--panel-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;max-width:100%}
-.status-item{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);transition:background .2s}
-.status-item:last-child{border-bottom:none}
-.status-item:hover{background:var(--hover)}
-.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.status-dot.active{background:var(--green);box-shadow:0 0 6px var(--green)}
-.status-dot.beta{background:var(--blue);box-shadow:0 0 6px var(--blue)}
-.status-dot.soon{background:var(--amber);box-shadow:0 0 6px var(--amber)}
-.status-dot.planned{background:var(--text-muted);opacity:.5}
-.status-name{flex:1;color:var(--text);font-size:14px;font-weight:400}
-.status-badge{font-size:10px;letter-spacing:1.5px;padding:3px 10px;border:1px solid;border-radius:4px;font-weight:500}
-.status-badge.active{color:var(--green);border-color:rgba(92,184,92,0.4)}
-.status-badge.beta{color:var(--blue);border-color:rgba(107,159,201,0.4)}
-.status-badge.soon{color:var(--amber);border-color:rgba(212,168,83,0.4)}
-.status-badge.planned{color:var(--text-muted);border-color:var(--border)}
-
-/* Link cards — evidence pages on the blog, and the four channels */
-.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin-top:28px}
-.content-card{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;background:var(--panel-bg);border:1px solid var(--border);border-radius:12px;text-decoration:none;transition:transform .25s,box-shadow .3s,border-color .3s;position:relative}
-.content-card:hover{transform:translateY(-3px);border-color:rgba(212,168,83,0.4);box-shadow:0 0 20px rgba(212,168,83,0.12)}
-.content-card .cc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.content-card .cc-name{font-size:15px;font-weight:600;letter-spacing:.5px;color:var(--text)}
-.content-card .cc-arrow{font-size:14px;color:var(--text-muted);transition:color .25s,transform .25s}
-.content-card:hover .cc-arrow{color:var(--amber);transform:translateX(3px)}
-.content-card .cc-desc{font-size:12px;color:var(--text-muted);line-height:1.7;font-weight:300}
-.content-card .cc-tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);font-weight:600;opacity:.8}
-@media(max-width:768px){.content-grid{grid-template-columns:repeat(2,1fr);gap:10px}.content-card{padding:16px 14px}}
-@media(max-width:480px){.content-grid{grid-template-columns:1fr}}
-
-
-/* Hero lead — plain-language "what is this" under the poem */
-.hero-lead{font-size:16px;color:var(--text-muted);max-width:660px;margin:0 0 36px;line-height:1.8;font-weight:400}
-.hero-note{margin-top:14px;font-size:11px;color:var(--text-muted);letter-spacing:.3px;line-height:1.7}
-.hero-note a{color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
-.hero-note a:hover{color:var(--amber)}
-
-/* Connect card — remote URL row */
-.connect-url{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--text-muted);letter-spacing:.3px}
-.connect-url code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:12px;color:var(--text);background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:5px;padding:4px 8px}
-[data-theme="light"] .connect-url code{background:rgba(0,0,0,0.04)}
-.connect-url .connect-copy{position:static}
-
-/* Architecture — parallel overlays */
-.arch-node .sub{line-height:1.5}
-.arch-lane-note{font-size:11px;color:var(--text-muted);text-align:center;letter-spacing:.5px;margin:2px 0 0;opacity:.8}
-.arch-node.dashed{border-style:dashed;background:transparent;padding:12px 24px}
-.arch-node.dashed .label{font-size:13px;color:var(--text-muted)}
-.arch-arrows{margin:0}
-.arch-arrows .arch-arrow{height:30px}
-
-/* Verify — trust anchor section */
-.verify-tools{margin-top:22px;font-size:12px;color:var(--text-muted);line-height:2}
-.verify-tools code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:11.5px;color:var(--text);background:var(--panel-bg);border:1px solid var(--border);border-radius:4px;padding:2px 7px;margin-right:4px;white-space:nowrap}
-
-/* Status — live-checked rows */
-.status-live{font-size:9px;letter-spacing:1px;color:var(--green);margin-left:8px;opacity:.8;text-transform:uppercase;font-weight:600}
-.status-detail{font-size:11px;color:var(--text-muted);margin-right:12px;font-variant-numeric:tabular-nums;text-align:right}
-.status-badge.delayed{color:var(--amber);border-color:rgba(212,168,83,0.4)}
-.status-badge.offline{color:var(--red);border-color:rgba(217,83,79,0.4)}
-.status-dot.delayed{background:var(--amber)}
-.status-dot.offline{background:var(--red)}
-.status-foot{margin-top:12px;font-size:11px;color:var(--text-muted);letter-spacing:.3px}
-.status-foot a{color:var(--text-muted)}
-@media(max-width:560px){.status-detail{display:none}}
-
-
-/* Reduced motion — no float/idle/typing/scanline flicker */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .reveal,.reveal-on .reveal{opacity:1;transform:none}
-}
-
-/* Light theme overrides */
-[data-theme="light"] .hero-brand-text{text-shadow:none}
-[data-theme="light"] .hero-logo{filter:brightness(0.3) drop-shadow(0 0 8px rgba(158,117,32,0.2))}
-[data-theme="light"] .hero-quote{text-shadow:none}
-[data-theme="light"] .stat-value{text-shadow:none}
-[data-theme="light"] .status-dot.active{box-shadow:0 0 4px var(--green)}
-[data-theme="light"] .status-dot.beta{box-shadow:0 0 4px var(--blue)}
-[data-theme="light"] .status-dot.soon{box-shadow:0 0 4px var(--amber)}
-[data-theme="light"] .arch-node:hover{transform:translateY(-2px)}
-[data-theme="light"] .loader-brand span{text-shadow:none}
-[data-theme="light"] .chat-panel{box-shadow:0 1px 4px rgba(0,0,0,0.06)}
-[data-theme="light"] .stat{box-shadow:0 1px 3px rgba(0,0,0,0.05)}
-[data-theme="light"] .msg-bubble.expanding{text-shadow:none}
-
-/* Smooth theme transition */
-body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loader{
-  transition:background-color .4s,color .4s,border-color .4s;
-}
-
-/* Reveal hides content only when the head script set html.reveal-on (interactive browsers).
-   Crawlers, headless/screenshot agents, no-JS, reduced-motion and print see every section at once. */
-.reveal-on .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.22,1,.36,1)}
-.reveal-on .reveal.visible{opacity:1;transform:translateY(0)}
-@media print{.reveal-on .reveal{opacity:1;transform:none}}
-
-.loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
-.loader.done{opacity:0;pointer-events:none}
-.loader-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.loader-brand img{width:40px;height:40px}
-.loader-brand span{font-size:14px;font-weight:600;color:var(--amber);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 8px rgba(212,168,83,0.3)}
-.loader-bar{width:200px;height:3px;background:var(--panel-bg);border-radius:2px;overflow:hidden}
-.loader-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--gold));width:0;transition:width .1s linear;border-radius:2px}
-.loader-pct{font-size:11px;color:var(--text-muted);margin-top:12px;letter-spacing:1px}
-.loader-pct::after{content:attr(data-msg)} /* drawn by CSS so text crawlers do not read "connecting..." as page copy */
-
-@media(max-width:768px){
-  .hero{padding-top:100px}.hero-logo{width:50px;height:44px}
-  .container{padding:0 16px}
-  section,.chat-section{padding:40px 0;min-height:auto}
-  .char-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .char-card{padding:8px 10px}.char-card img{width:72px;height:72px;border-radius:12px}
-  .arch-visual{overflow-x:hidden}
-  .arch-row{gap:8px}
-  .arch-node{padding:14px 8px;min-width:0}
-  .arch-node .label{font-size:11px;letter-spacing:.5px}
-  .arch-node.wide{padding:16px 12px}
-  .arch-output{grid-template-columns:repeat(2,1fr);gap:8px}
-  .arch-node .sub{font-size:10px}
-  .arch-node.dashed{padding:10px 12px}
-  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
-  .stat-value{font-size:26px}.stat{padding:16px 10px}
-  .msg-avatar{width:28px;height:28px}
-  .chat-panel-body{height:480px}
-}
-@media(max-width:480px){
-  .hero-actions{flex-direction:column}.btn{width:100%;justify-content:center}
-  .char-grid{grid-template-columns:repeat(2,1fr)}
-}
-/* Flow — the whole/part poem now introduces the architecture */
-.arch-poem{font-size:14px;color:var(--gold);font-style:italic;line-height:1.9;margin:-12px 0 8px;opacity:.85}
-[data-theme="light"] .arch-poem{opacity:1}
-
-/* Connect — for AI agents */
-.ask-group{margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}
-.ask-group + .ask-group{margin-top:30px}
-.ask-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px;padding-left:10px;border-left:2px solid var(--amber)}
-.ask-group-title{font-size:14.5px;font-weight:600;color:var(--text)}
-.ask-group-hint{font-size:12.5px;color:var(--text-muted)}
-.ask-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.ask-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--panel-bg);border:1px solid var(--border);border-radius:12px}
-.ask-q{font-size:15px;font-weight:600;color:var(--text)}
-.ask-card--agent .ask-q{font-size:13px;font-weight:500;line-height:1.7;padding:10px 12px;background:rgba(212,168,83,0.07);border-left:2px solid var(--amber);border-radius:0 6px 6px 0}
-.ask-what{font-size:12.5px;color:var(--text-muted);line-height:1.7;flex:1}
-.ask-tools{display:flex;flex-wrap:wrap;gap:6px}
-.ask-tools code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:11px;color:var(--amber);background:rgba(212,168,83,0.08);border:1px solid rgba(212,168,83,0.25);border-radius:4px;padding:2px 7px}
-#connect .connect-card{margin-top:22px}
-.connect-links{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
-.connect-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:12.5px;transition:color .2s,border-color .2s}
-.connect-links a:hover{color:var(--amber);border-color:var(--amber)}
-.connect-links a.connect-guide{color:var(--amber);border-color:var(--amber);font-weight:600}
-#content{min-height:auto;padding-bottom:40px;word-break:keep-all;overflow-wrap:anywhere}
 
 /* oqz:chrome-css v2 — shared header + footer for every felpra.ai / api.felpra.ai page.
    Same look as the blog header (blog src/styles/oqz-chrome.css). Keep this block byte-identical in every page.
@@ -477,6 +157,285 @@ body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loa
   .oqz-footer li a{min-height:44px}
 }
 /* /oqz:chrome-css */
+
+/* 첫 화면 전용. 밤의 사무실 그림으로 열고, 본문은 블로그와 같은 흰 바탕·딥틸·세리프로 잇는다.
+   밤 색과 앰버는 히어로, 상태 줄, 팀의 건물, 꼬리말에만 쓴다. */
+:root{--night:#131635;--on-night:#c9cce4;--lamp:#f9e5a6;--lamp-2:#d9a441;--slab:#2b2b4a;--wall:#faf0da;--wall-2:#f3e0bb;--floor:#b48a5c}
+[data-theme="dark"]{--slab:#3a3a5e;--wall:#6f5753;--wall-2:#86685a;--floor:#4f3b37}
+.container{max-width:1168px;width:100%;margin:0 auto;padding:0 24px}
+.skip{position:fixed;top:8px;left:8px;z-index:1001;padding:10px 16px;border-radius:4px;background:#fff;color:#17454f;font-weight:600;transform:translateY(-80px)}
+.skip:focus{transform:none}
+main a:focus-visible,main button:focus-visible,main summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ── 히어로 ── 건물 그림은 오른쪽 아래에 붙고, 왼쪽 끝은 같은 밤하늘 색으로 흐려진다.
+   건물의 왼쪽 벽(그림 너비의 21.5%)이 화면 가운데에 오게 두되, 넓은 화면에서는 그림을 오른쪽 끝에 붙인다. */
+.hero{--hh:max(min(88vh,720px),600px);--iw:calc(var(--hh)*1.6);position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0a0c29 0,#0f1235 10%,#141844 25%,#232051 40%,#372a61 50%,#4b3368 60%,#4d375c 70%,#452d51 80%,#352342 90%,#291b39 100%)}
+.hero-art{display:block;position:absolute;bottom:0;left:max(calc(50% - .205*var(--iw)),calc(100% - var(--iw)));width:var(--iw);height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 19%);mask-image:linear-gradient(90deg,transparent 0,#000 19%)}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:left bottom;animation:lights 1.4s ease-out both}
+@keyframes lights{from{filter:brightness(.42) saturate(.75)}to{filter:none}}
+.hero-in{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--hh);padding-top:80px;padding-bottom:40px}
+.hero-text{width:50%;max-width:560px;padding-right:24px}
+.hero-tag{color:var(--lamp);font-size:15px;font-weight:500}
+.hero h1{margin-top:12px;font-family:var(--serif);font-size:clamp(34px,3.75vw,48px);font-weight:600;line-height:1.27;letter-spacing:-.02em}
+.hero-lead{margin-top:18px;max-width:31em;color:rgba(255,255,255,.88);font-size:17px;line-height:1.75;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid transparent;border-radius:4px;font-family:var(--font);font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s}
+.btn small{font-size:13px;font-weight:400}
+.btn-lamp{background:var(--lamp);color:#1b1a3a}
+.btn-lamp:hover{background:#fff0c0}
+.btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-line small{color:rgba(255,255,255,.8)}
+.hero-more{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:8px;color:#fff;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:5px}
+.hero-more:hover{text-decoration-color:currentColor}
+.hero a:focus-visible,.now a:focus-visible{outline-color:#fff}
+
+/* 상태 줄 */
+.now{background:var(--night);color:#fff}
+.now .container{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;min-height:60px;padding-top:10px;padding-bottom:10px}
+.now dl{display:flex;flex-wrap:wrap;gap:4px 32px}
+.now dl div{display:flex;align-items:baseline;gap:9px}
+.now dt{color:var(--on-night);font-size:14px}
+.now dd{min-width:var(--w,2em);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.now-note{margin-left:auto;color:var(--on-night);font-size:13px}
+
+/* ── 구역 공통 ── */
+.sec{padding:72px 0}
+.sec-pale{background:var(--card-bg)}
+.sec h2{font-family:var(--serif);font-size:clamp(25px,2.9vw,34px);font-weight:600;line-height:1.38;letter-spacing:-.01em;text-wrap:balance}
+.sec-lead{max-width:44em;margin-top:10px;color:var(--text-muted);font-size:17px;line-height:1.8;text-wrap:pretty}
+.go{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:15px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:5px}
+.go:hover{text-decoration-color:currentColor}
+.gos{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:20px}
+.gos p{color:var(--text-muted);font-size:15px}
+
+/* ── 데일리 브리핑 ── 캐릭터 없이 표지와 표로 보여 준다. */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:32px}
+.issue{display:flex;flex-direction:column;min-height:392px;padding:28px 32px 26px;border-radius:3px;background:#17454f;color:#fff;text-decoration:none}
+.issue-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.28);color:#cfe0e4;font-size:14px}
+.issue-top b{color:#fff}
+.issue-title{margin-top:26px;font-family:var(--serif);font-size:clamp(24px,2.7vw,33px);font-weight:600;line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
+.issue-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:auto;padding-top:28px;color:#cfe0e4;font-size:15px}
+.issue-in>span{padding:9px 0;border-top:1px solid rgba(255,255,255,.2)}
+.issue-go{align-self:flex-start;margin-top:18px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:6px}
+.issue:hover .issue-go{text-decoration-color:currentColor}
+.lean{width:100%;border-collapse:collapse;font-size:15px}
+.lean caption{padding-bottom:12px;font-size:18px;font-weight:600;line-height:1.45;text-align:left}
+.lean thead th{padding:9px 4px;border-top:2px solid var(--text);border-bottom:1px solid var(--border);color:var(--text-muted);font-size:13px;font-weight:500}
+.lean thead th:first-child{text-align:left;padding-left:0}
+.lean tbody th{padding:9px 8px 9px 0;font-weight:500;text-align:left}
+.lean tbody th small{margin-left:7px;color:var(--text-muted);font-size:13px;font-weight:400}
+.lean td{width:21%;padding:0;text-align:center}
+.lean tbody tr{border-bottom:1px solid var(--border)}
+.lean td i{display:block;width:100%;height:2px;background:var(--border)}
+.lean td.on i{position:relative}
+.lean td.on i::after{content:'';position:absolute;top:50%;left:50%;width:15px;height:15px;border-radius:50%;background:var(--mark,var(--text-muted));transform:translate(-50%,-50%)}
+.lean .dn{--mark:var(--dn)}
+.lean .up{--mark:var(--up)}
+.lean-note{margin-top:12px;color:var(--text-muted);font-size:13px;line-height:1.65}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;list-style:none}
+.facts h3{font-size:17px;font-weight:600;line-height:1.5}
+.facts p{margin-top:4px;color:var(--text-muted);font-size:15px;line-height:1.7;text-wrap:pretty}
+
+/* ── 채널 ── 카드의 순서가 곧 이슈가 흐르는 순서다. */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px;list-style:none}
+.win{position:relative;display:flex;flex-direction:column;padding:0 18px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg)}
+.win-step{margin:0 -18px;padding:11px 18px;border-bottom:1px solid var(--border);color:var(--accent);font-size:14px;font-weight:600}
+.win:not(:last-child)::after{content:'';position:absolute;top:17px;right:-13px;width:8px;height:8px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:rotate(45deg)}
+.win h3{margin-top:16px;font-size:18px;font-weight:600;line-height:1.4}
+.win h3 small{display:block;color:var(--text-muted);font-size:13px;font-weight:400}
+.win>p:not(.win-step){margin-top:8px;font-size:15px;line-height:1.7;text-wrap:pretty}
+.win .win-new{color:var(--text-muted);font-size:14px}
+.win .go{align-self:flex-start;margin-top:auto;padding-top:6px}
+.pic{--h:116px;position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--h)*.92);height:var(--h);margin:18px auto 0}
+.pic::before{content:'';position:absolute;inset:16% 0 0;border-radius:999px 999px 4px 4px;background:var(--panel-bg)}
+.pic img{position:relative;width:auto;height:97%}
+.pic .mark{height:44%;margin-bottom:16%;filter:brightness(0);opacity:.78}
+[data-theme="dark"] .pic::before{background:#41545c}
+.win-live .pic::before,.win-mcp .pic::before{background:linear-gradient(180deg,var(--lamp),var(--lamp-2)) !important}
+.cover{position:relative;display:block;width:calc(var(--h)*.66);height:calc(var(--h)*.86);margin-bottom:calc(var(--h)*.06);background:#fff;border-radius:2px;box-shadow:0 calc(var(--h)*.03) calc(var(--h)*.12) rgba(0,0,0,.26);transform:rotate(-3deg);font-family:var(--serif);color:#fff;overflow:hidden}
+.cover i{position:absolute;display:block;left:11%;height:2.2%;background:#ccd5d7}
+.cover b{position:absolute;inset:0 0 auto;height:48%;padding:10% 11% 0;background:#17454f;font-size:calc(var(--h)*.098);font-weight:600;line-height:1.24}
+.cover b::after{content:'';position:absolute;left:11%;bottom:11%;width:22%;height:2%;background:#8fc6d1}
+.cover u{position:absolute;bottom:9%;width:9%;text-decoration:none}
+.win-mcp{border-color:#17454f;background:#17454f;color:#fff}
+.win-mcp .win-step{border-color:rgba(255,255,255,.24);color:#fff}
+.win-mcp h3 small{color:#cfe0e4}
+.win-mcp .go{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.win-mcp a:focus-visible{outline-color:#fff}
+
+/* ── 팀 ── 사무실 건물의 단면. 옥상 간판, 메인 사무실, 로비. */
+.tower{margin-top:32px;border:solid var(--slab);border-width:0 6px 10px;background:var(--bg)}
+.roof{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:end;margin:0 -6px;border-radius:6px 6px 0 0;color:#fff;background:radial-gradient(1.5px 1.5px at 8% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 41% 18%,#fff,transparent),radial-gradient(1px 1px at 55% 52%,#fff,transparent),radial-gradient(1.5px 1.5px at 71% 24%,#fff,transparent),radial-gradient(1px 1px at 93% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 16%,#fff,transparent),linear-gradient(180deg,#0f1235,#3a2d63)}
+.sign{position:relative;justify-self:center;padding:134px 0 0;font-size:clamp(30px,4.6vw,50px);line-height:1;color:var(--lamp);white-space:nowrap}
+.sign b{display:block;padding:0 6px 12px;border-bottom:5px solid #6d6787;letter-spacing:.01em;text-shadow:0 0 14px rgba(249,200,110,.65)}
+.sign::after{content:'';display:block;height:26px;background:linear-gradient(90deg,transparent 12%,#6d6787 12% 13%,transparent 13% 87%,#6d6787 87% 88%,transparent 88%)}
+.sign img{position:absolute;top:26px;left:11%;width:auto;height:112px}
+.roof .who{align-self:center;padding:28px 24px}
+.roof .bio{color:var(--on-night)}
+.room{position:relative;z-index:1;height:0;color:var(--text);font-size:14px;font-weight:600;line-height:1.5}
+.room span span{position:absolute;top:14px;left:14px;padding:3px 10px;border-radius:3px;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.floor{border-top:6px solid var(--slab);box-shadow:inset 0 1px 0 var(--lamp-2)}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none}
+.cat{display:flex;flex-direction:column}
+.cat+.cat .who{border-left:1px solid var(--border)}
+.fig{display:flex;align-items:flex-end;justify-content:center;height:196px;border-bottom:7px solid var(--floor);background:linear-gradient(0deg,var(--wall-2) 0 31%,var(--floor) 31% calc(31% + 2px),var(--wall) calc(31% + 2px))}
+.fig img{width:auto;height:132px;transition:transform .25s ease}
+.cat:first-child:last-child .fig img,.cat-chair .fig img{height:152px}
+.cat:hover .fig img{transform:translateY(-5px)}
+.who{flex:1;padding:14px 16px 20px}
+.nm{font-size:18px;font-weight:600;line-height:1.4}
+.job{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500}
+.job::before{content:'';flex:none;width:10px;height:10px;border-radius:2px;background:var(--c)}
+.bio{margin-top:7px;color:var(--text-muted);font-size:14px;line-height:1.65;text-wrap:pretty}
+.lobby{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.lobby .cast{grid-template-columns:repeat(3,minmax(0,1fr))}
+.talk{padding:20px 22px 16px;border-left:1px solid var(--border);background:var(--card-bg)}
+.talk h3{font-size:15px;font-weight:600}
+.talk ul{list-style:none}
+.talk li{margin-top:12px;font-size:15px;line-height:1.5}
+.talk p{display:flex;align-items:center;gap:10px;min-height:38px}
+.talk img{flex:none;width:32px;height:32px;border-radius:50%;background:var(--wall-2);object-fit:cover}
+.talk q{quotes:none}
+.talk p+p{padding-left:26px}
+
+/* ── 검증 ── */
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:32px;border-top:2px solid var(--text);list-style:none}
+.proofs li{display:flex;flex-direction:column;padding:20px 0 8px;border-bottom:1px solid var(--border)}
+.proofs h3{font-size:18px;font-weight:600;line-height:1.45}
+.proofs p{margin-top:6px;color:var(--text-muted);font-size:15px;line-height:1.7;text-wrap:pretty}
+.proofs code{color:var(--text);font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.proofs .go{margin-top:auto;align-self:flex-start}
+.flow{margin-top:36px;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+.flow summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 22px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.flow summary::-webkit-details-marker,.json summary::-webkit-details-marker{display:none}
+.flow summary::after,.json summary::after{content:'';flex:none;width:9px;height:9px;margin:-4px 3px 0 auto;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s}
+.flow[open] summary::after,.json[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
+.flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:6px 22px 26px;counter-reset:s;list-style:none}
+.flow li{position:relative;padding-top:16px;border-top:2px solid var(--accent)}
+.flow li:not(:last-child)::after{content:'';position:absolute;top:-6px;right:-14px;width:8px;height:8px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+.flow h3{font-size:16px;font-weight:600}
+.flow p{margin-top:6px;color:var(--text-muted);font-size:15px;line-height:1.7;text-wrap:pretty}
+.status{margin-top:44px}
+.status h3{font-size:20px;font-weight:600}
+.status dl{margin-top:12px;border-top:1px solid var(--border)}
+.status dl div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.6fr);gap:4px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border)}
+.status dt{font-weight:500}
+.status dd{font-size:15px}
+.st{display:flex;align-items:center;gap:8px;font-weight:500}
+.st::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--mid)}
+.st[data-s="ok"]::before{background:var(--green)}
+.st[data-s="bad"]::before{background:var(--red)}
+.st+dd{color:var(--text-muted)}
+.status p{margin-top:12px;color:var(--text-muted);font-size:14px}
+.status p a{color:var(--accent);text-underline-offset:4px}
+
+/* ── 연결 ── */
+.conn{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px;margin-top:32px}
+.url{padding:26px 28px 28px;border-radius:4px;background:#17454f;color:#fff}
+.url p{font-size:15px;line-height:1.7}
+.copy-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.url code{flex:1 1 260px;display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:3px;background:rgba(255,255,255,.1);font-family:var(--mono);font-size:17px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.copy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--mid);border-radius:4px;background:transparent;color:var(--text);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s}
+.copy:hover{border-color:currentColor}
+.url .copy{min-height:52px;min-width:8.6em;border-color:#fff;background:#fff;color:#17454f;font-weight:600}
+.url .copy:hover{background:#e8f0f1}
+.url .copy:focus-visible{outline-color:#fff}
+.json{margin-top:16px;border:1px solid var(--border);border-radius:4px}
+.json summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 18px;font-size:15px;font-weight:500;cursor:pointer;list-style:none}
+.json-in{padding:0 18px 18px}
+.json pre{overflow-x:auto;padding:16px 18px;border-radius:3px;background:var(--card-bg);font-family:var(--mono);font-size:14px;line-height:1.65}
+.json .copy{margin-top:12px}
+.asks-h{margin-top:36px;font-size:20px;font-weight:600}
+.asks{margin-top:12px;border-top:1px solid var(--border);list-style:none}
+.asks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.asks p{font-size:16px;line-height:1.7;text-wrap:pretty}
+.asks code{color:var(--text-muted);font-family:var(--mono);font-size:13px}
+.asks .copy{grid-row:1/3;grid-column:2}
+.free{align-self:start;padding:24px 26px 16px;border-top:2px solid var(--text);background:var(--card-bg)}
+.free h3{font-size:20px;font-weight:600}
+.free ul{margin-top:10px;list-style:none}
+.free li{padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:1.7}
+.free .gos{flex-direction:column;align-items:flex-start;margin-top:10px}
+
+/* 꼬리말은 다시 밤으로 */
+.oqz-footer{--accent:#f9e5a6;--text-muted:#c9cce4;margin-top:0;border-top:0;background:var(--night);color:#fff}
+
+/* 맨 위에서는 머리글이 밤하늘 위에 뜬다. 조금만 내려도 다른 화면과 같은 머리글이 된다. */
+.oqz-header:not(.scrolled):not(.open){--accent:#fff;--text-muted:rgba(255,255,255,.86);--text:#fff;--border:rgba(255,255,255,.4);--hover:rgba(255,255,255,.1);--bg:#131635;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.oqz-header:not(.scrolled):not(.open) .oqz-brand img{filter:none}
+
+@media(max-width:1080px){
+  .loop{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .win{grid-column:span 2}
+  .win:nth-child(n+4){grid-column:span 3}
+  .win:nth-child(3)::after{display:none}
+}
+@media(max-width:900px){
+  .hero{background:#1c1740}
+  .hero-art{position:relative;left:0;width:100%;height:auto;aspect-ratio:15/8;margin-top:56px;-webkit-mask-image:none;mask-image:none}
+  .hero-in{min-height:0;padding-top:24px;padding-bottom:28px}
+  .hero-text{width:auto;max-width:36em;padding-right:0}
+  .hero h1{font-size:clamp(31px,6vw,44px)}
+  .oqz-header:not(.scrolled):not(.open){background:#0a0c29}
+  .now-note{margin-left:0}
+  .brief{grid-template-columns:minmax(0,1fr);gap:32px}
+  .issue{min-height:0}
+  .issue-title{min-height:2.9em}
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li:nth-child(2)::after{display:none}
+  .conn{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .container{padding-left:20px;padding-right:20px}
+  .sec{padding:52px 0}
+  .sec-lead{font-size:16px;line-height:1.75}
+  .hero-lead{margin-top:14px;font-size:16px}
+  .cta{margin-top:22px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .now dl{gap:2px 18px}
+  .now dl div{gap:7px}
+  .now dt{font-size:13px}
+  .now dd{font-size:15px}
+  .issue{padding:22px 20px 24px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:32px}
+  .loop{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+  .win,.win:nth-child(n+4){grid-column:auto}
+  .win{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}
+  .win>*{grid-column:1/-1}
+  .win h3{grid-column:1;grid-row:2;align-self:center;margin-top:14px;font-size:20px}
+  .pic{--h:92px;grid-column:2;grid-row:2;margin:14px 0 0}
+  .win:not(:last-child)::after,.win:nth-child(3)::after{display:block;top:auto;right:auto;bottom:-13px;left:50%;transform:translateX(-50%) rotate(135deg)}
+  .tower{border-width:0 4px 8px}
+  .roof{grid-template-columns:minmax(0,1fr);margin:0 -4px}
+  .sign{padding-top:112px;font-size:clamp(30px,9.6vw,44px)}
+  .sign img{top:24px;height:92px}
+  .roof .who{padding:14px 18px 22px}
+  .room{height:auto;padding:12px 16px 10px;border-bottom:1px solid var(--border);font-size:15px}
+  .room span span{position:static;padding:0;background:none;box-shadow:none}
+  .cast,.lobby,.lobby .cast{grid-template-columns:minmax(0,1fr)}
+  .cat{display:grid;grid-template-columns:112px minmax(0,1fr)}
+  .cat+.cat{border-top:0}
+  .cat+.cat .who{border-left:0}
+  .fig{height:100%;min-height:124px;border-bottom-width:5px}
+  .fig img,.cat-chair .fig img{height:100px}
+  .who{align-self:center;padding:14px 14px 14px 16px}
+  .cat .who{height:100%;border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
+  .talk{padding:18px 16px 18px;border-left:0}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .flow summary{padding:8px 16px}
+  .flow ol{grid-template-columns:minmax(0,1fr);padding:6px 16px 22px}
+  .flow li::after{display:none}
+  .status dl div{grid-template-columns:minmax(0,1fr) auto}
+  .status dl div dd:last-child{grid-column:1/-1}
+  .url{padding:22px 18px}
+  .url code{font-size:15px;padding:0 14px}
+  .url .copy{flex:1 1 100%}
+  .asks li{grid-template-columns:minmax(0,1fr)}
+  .asks .copy{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}
+  .conn{gap:32px}
+}
 </style>
 <script>
 /* oqz:boot v1 — theme + language before first paint. Identical on every page. No backslashes.
@@ -499,22 +458,9 @@ body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loa
   root.lang = lang;
 })();
 </script>
-<script>/* reveal-on — scroll-in animation only for interactive browsers; crawlers, headless/screenshot agents
-   and reduced-motion users get every section visible from the first paint. Runs before <body> so nothing flashes. */
-(function(){try{var ua=navigator.userAgent||'';
-if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse/i.test(ua))return;
-if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
 </head>
 <body>
-
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-brand"><img src="images/opt/logo-128.webp" alt=""><span>FELPRA</span></div>
-  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
-  <div class="loader-pct" id="loaderPct" data-msg="connecting..."></div>
-</div>
-
-<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ko">본문으로 건너뛰기</span></a>
 <!-- oqz:chrome-header v1 — identical on every felpra.ai / api.felpra.ai page -->
 <header class="oqz-header" id="oqzHeader">
   <a class="oqz-brand" href="https://felpra.ai/" data-anchor="hero" data-xlang><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28"><span>FELPRA</span></a>
@@ -532,210 +478,227 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
 </header>
 <!-- /oqz:chrome-header -->
 
-<!-- Hero -->
-<section class="hero" id="hero">
-  <div class="container">
-    <div class="hero-brand">
-      <img src="images/opt/logo-128.webp" alt="" class="hero-logo">
-      <div class="hero-brand-text">FELPRA · 펠프라</div>
-    </div>
-    <p class="hero-tagline"><span id="heroTyping">While AI reads the markets,<br>go experience the world.</span><span class="cursor"></span></p>
-    <h1 class="hero-title" data-i18n="hero_title">Verifiable market intelligence<br>for AI agents</h1>
-    <p class="hero-lead" data-i18n="hero_lead">FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock — and records its predictions with timestamps before the outcome is known, sealing each day into a SHA-256 hash chain, so people and AI agents can check the record for themselves.</p>
-    <div class="hero-actions">
-      <a href="#connect" data-anchor="connect" class="btn btn-primary"><span data-i18n="cta_connect">Connect via MCP</span><span class="btn-tag" data-i18n="cta_connect_tag">No API key</span></a>
-      <a href="#verify" data-anchor="verify" class="btn"><span data-i18n="cta_verify">Check the record</span><span class="btn-tag" data-i18n="cta_verify_tag">Ledger · hypothesis checks</span></a>
-      <a href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener" class="btn btn-secondary">▶ Live<span class="btn-tag">YouTube ↗</span></a>
-      <a href="https://github.com/felpra-ai/felpra-trading-mcp" target="_blank" rel="noopener" class="btn btn-secondary">GitHub<span class="btn-tag">↗</span></a>
-    </div>
+<main id="main">
 
-    <!-- Live status — fed by GET https://api.felpra.ai/health every 60s -->
-    <div class="live-strip" id="liveStrip" aria-live="polite">
-      <div class="live-strip-pill" id="liveStripPill">
-        <span class="dot"></span><span id="liveStripPillText">LIVE</span>
+<!-- 히어로 -->
+<section class="hero" id="hero" aria-labelledby="h-hero">
+  <picture class="hero-art">
+    <source type="image/webp" media="(max-width:900px)" srcset="https://felpra.ai/images/opt/office-m-750.webp 750w, https://felpra.ai/images/opt/office-m-1200.webp 1200w" sizes="100vw" width="1200" height="800">
+    <img src="https://felpra.ai/images/opt/office-1152.webp" srcset="https://felpra.ai/images/opt/office-1152.webp 1152w, https://felpra.ai/images/opt/office-1840.webp 1840w" sizes="min(141vh,1152px)" width="1152" height="720" alt="" fetchpriority="high">
+  </picture>
+  <div class="container hero-in">
+    <div class="hero-text">
+      <p class="hero-tag"><span data-l="en">FELPRA OFFICE, live around the clock</span><span data-l="ko">FELPRA OFFICE, 24시간 라이브</span></p>
+      <h1 id="h-hero"><span data-l="en">Markets read by<br>cat analysts,<br>every judgment<br>on the record</span><span data-l="ko">고양이 애널리스트가<br>읽는 시장,<br>모든 판단은<br>기록으로 남습니다</span></h1>
+      <p class="hero-lead"><span data-l="en">FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock. Predictions are time-stamped and sealed in a ledger before the outcome is known, and anyone can recompute them.</span><span data-l="ko">FELPRA는 거시 국면과 시장 구조, 코인과 국내·미국 주식을 24시간 읽습니다. 예측은 결과가 나오기 전에 시간을 찍어 원장에 봉인하고, 누구나 다시 계산할 수 있게 공개합니다.</span></p>
+      <div class="cta">
+        <a class="btn btn-lamp" href="#connect" data-anchor="connect"><span data-l="en">Connect free via MCP</span><span data-l="ko">MCP로 무료 연결</span> <small><span data-l="en">No API key</span><span data-l="ko">API 키 불필요</span></small></a>
+        <a class="btn btn-line" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener noreferrer"><span data-l="en">Watch live now</span><span data-l="ko">지금 라이브 보기</span> <small>YouTube</small></a>
       </div>
-      <div class="live-strip-cell">
-        <span class="live-strip-label" data-i18n="live_regime">Regime</span>
-        <span class="live-strip-value amber" id="liveRegime">—</span>
-      </div>
-      <div class="live-strip-cell">
-        <span class="live-strip-label" data-i18n="live_signals">Per-symbol engine</span>
-        <span class="live-strip-value" id="liveSignals">—</span>
-      </div>
-      <div class="live-strip-cell">
-        <span class="live-strip-label" data-i18n="live_tools">MCP Tools</span>
-        <span class="live-strip-value" id="liveTools">—</span>
-      </div>
-      <div class="live-strip-meta" id="liveMeta">
-        <span data-i18n="live_meta_loading">Live values from <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> (JSON)</span>
-      </div>
+      <a class="hero-more" href="#briefing" data-anchor="briefing"><span data-l="en">Read today’s briefing first</span><span data-l="ko">오늘의 브리핑 먼저 보기</span></a>
+      <p class="oqz-sr"><span data-l="en">Picture: the FELPRA OFFICE at night. A crow sits on the rooftop sign, a tiger is at the head desk, and cats are working at their desks and chatting in the lounge.</span><span data-l="ko">그림: 밤의 FELPRA OFFICE. 옥상 간판에 까마귀가 앉아 있고, 의장석에는 호랑이가, 책상과 휴게실에는 고양이들이 있습니다.</span></p>
     </div>
-
-    <p class="hero-note" data-i18n="hero_note">Position map readings are computed from live market prices. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a></p>
   </div>
 </section>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Agents -->
-<div class="chat-section" id="team">
+<div class="now">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="agent_label">FELPRA Agents</div>
-      <h2 class="section-title" data-i18n="agent_title">AI agents for every market</h2>
-      <div class="section-desc" data-i18n="agent_desc">They read the movements of different markets and connect them into a single flow of judgment.</div>
-    </div>
-    <div class="char-grid reveal" id="charGrid"></div>
-    <div class="stats reveal">
-      <div class="stat"><div class="stat-value" data-target="9">9</div><div class="stat-label" data-i18n="stat_agents">Agents</div></div>
-      <div class="stat"><div class="stat-value" data-target="3">3</div><div class="stat-label" data-i18n="stat_markets">Markets</div></div>
-      <div class="stat"><div class="stat-value" data-target="2">2</div><div class="stat-label" data-i18n="stat_briefings">Briefings a day</div></div>
-      <div class="stat"><div class="stat-value">24/7</div><div class="stat-label" data-i18n="stat_live">Live</div></div>
-    </div>
+    <dl>
+      <div style="--w:4em"><dt><span data-l="en">Regime</span><span data-l="ko">시장 국면</span></dt><dd id="nowRegime">—</dd></div>
+      <div><dt><span data-l="en">MCP tools</span><span data-l="ko">MCP 도구</span></dt><dd id="nowTools">—</dd></div>
+      <div><dt><span data-l="en">Server</span><span data-l="ko">서버</span></dt><dd id="nowServer">—</dd></div>
+    </dl>
+    <p class="now-note"><span id="nowAt"></span> <span data-l="en">Not investment advice.</span><span data-l="ko">투자 자문이 아닙니다.</span></p>
   </div>
 </div>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Chat -->
-<div class="chat-section" id="chat">
+<!-- 데일리 브리핑: 전문 자료라 캐릭터를 두지 않는다 -->
+<section class="sec" id="briefing" aria-labelledby="h-brief">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="chat_label">Meet the Team</div>
-      <h2 class="section-title" data-i18n="chat_title">They never stop talking about markets</h2>
-      <div class="section-desc" data-i18n="chat_desc">Nine AI agents. Each with their own personality, their own market, and a lot of opinions.</div>
-    </div>
-    <div class="chat-panel reveal" id="chatPanel">
-      <div class="chat-panel-header">
-        <span class="channel">#felpra</span>
-        <span data-i18n="chat_online">— 9 agents online</span>
+    <h2 id="h-brief"><span data-l="en">A briefing twice a day, with the evidence</span><span data-l="ko">하루 두 번, 근거까지 적는 데일리 브리핑</span></h2>
+    <p class="sec-lead"><span data-l="en">What moved in Korean, US and crypto markets, and what to check next. Out every day at 08:00 and 16:30 Korea time.</span><span data-l="ko">국내·미국·코인 시장에서 무엇이 움직였고 다음에 무엇을 확인할지 정리합니다. 매일 오전 8시와 오후 4시 30분에 나옵니다.</span></p>
+    <div class="brief">
+      <a class="issue" id="issue" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/">
+        <span class="issue-top"><b>FELPRA Daily Briefing</b> <span id="issueNo"><span data-l="en">Latest issue</span><span data-l="ko">최신 호</span></span></span>
+        <span class="issue-title" id="issueTitle"><span data-l="en">What moved, and what should we check next?</span><span data-l="ko">무엇이 움직였고, 다음에 무엇을 확인해야 할까요?</span></span>
+        <span class="issue-in"><span><span data-l="en">Moves by market</span><span data-l="ko">시장별 등락률</span></span><span><span data-l="en">Hypotheses that came due</span><span data-l="ko">때가 된 가설 확인</span></span><span><span data-l="en">What changed</span><span data-l="ko">달라진 것</span></span><span><span data-l="en">What to check next</span><span data-l="ko">다음에 확인할 것</span></span></span>
+        <span class="issue-go"><span data-l="en">Read the briefing</span><span data-l="ko">브리핑 읽기</span></span>
+      </a>
+      <div>
+        <table class="lean" id="lean">
+          <caption><span data-l="en">Which way do the eight macro areas lean right now?</span><span data-l="ko">거시 여덟 분야는 지금 어느 쪽인가요?</span></caption>
+          <thead><tr><th scope="col"><span data-l="en">Area</span><span data-l="ko">분야</span></th><th scope="col"><span data-l="en">Falling</span><span data-l="ko">내리는 쪽</span></th><th scope="col"><span data-l="en">Neutral</span><span data-l="ko">중립</span></th><th scope="col"><span data-l="en">Rising</span><span data-l="ko">오르는 쪽</span></th></tr></thead>
+          <tbody>
+            <tr data-area="vix"><th scope="row"><span data-l="en">Volatility<small>VIX and peers</small></span><span data-l="ko">변동성<small>VIX 등</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="credit"><th scope="row"><span data-l="en">Credit<small>corporate bonds</small></span><span data-l="ko">신용<small>회사채</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="bonds"><th scope="row"><span data-l="en">Bond yields</span><span data-l="ko">채권 금리</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="forex"><th scope="row"><span data-l="en">US dollar</span><span data-l="ko">달러</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="commodities"><th scope="row"><span data-l="en">Commodities</span><span data-l="ko">원자재</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="energy"><th scope="row"><span data-l="en">Energy</span><span data-l="ko">에너지</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="liquidity"><th scope="row"><span data-l="en">Liquidity<small>Treasuries</small></span><span data-l="ko">유동성<small>미국 국채</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+            <tr data-area="inflation"><th scope="row"><span data-l="en">Inflation-linked assets</span><span data-l="ko">물가 관련 자산</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+          </tbody>
+        </table>
+        <p class="lean-note"><span data-l="en">Shows the direction of each group of indicators, not a view on stock prices.</span><span data-l="ko">지표 자체의 방향이며 주가 전망이 아닙니다.</span> <span id="leanAt"></span></p>
       </div>
-      <div class="chat-panel-body" id="chatBody"></div>
+    </div>
+    <ul class="facts">
+      <li><h3><span data-l="en">Values you can look up yourself</span><span data-l="ko">독자도 다시 조회할 수 있는 값</span></h3><p><span data-l="en">Only values from the free MCP go in, so anyone can run the same lookup.</span><span data-l="ko">무료 MCP로 조회한 값만 싣습니다. 누구나 같은 도구로 확인할 수 있습니다.</span></p></li>
+      <li><h3><span data-l="en">The hypothesis comes before the outcome</span><span data-l="ko">결과보다 먼저 적는 가설</span></h3><p><span data-l="en">Each one says in advance what would confirm it and what would refute it.</span><span data-l="ko">무엇이 나오면 맞고 무엇이 나오면 틀린 것인지 미리 적어 둡니다.</span></p></li>
+      <li><h3><span data-l="en">Wrong ones stay on the page</span><span data-l="ko">틀려도 지우지 않는 기록</span></h3><p><span data-l="en">Every hypothesis is checked at the stated time, and refuted ones are kept.</span><span data-l="ko">정한 시각에 확인하고, 반증된 가설도 그대로 남깁니다.</span></p></li>
+    </ul>
+    <div class="gos">
+      <a class="go" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/"><span data-l="en">All briefings</span><span data-l="ko">지난 브리핑 모두 보기</span></a>
+      <a class="go" href="https://blog.felpra.ai/en/checks/" data-blog-path="checks/"><span data-l="en">How the hypotheses turned out</span><span data-l="ko">가설이 맞았는지 보기</span></a>
+      <a class="go" href="https://blog.felpra.ai/en/about/" data-blog-path="about/"><span data-l="en">About the briefing</span><span data-l="ko">브리핑 소개</span></a>
     </div>
   </div>
-</div>
+</section>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Architecture -->
-<div class="chat-section" id="flow">
+<!-- 채널 -->
+<section class="sec sec-pale" id="channels" aria-labelledby="h-ch">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="arch_label">FELPRA's Perspective</div>
-      <h2 class="section-title" data-i18n="arch_title">From the big picture to a single stock</h2>
-      <div class="section-desc" data-i18n="arch_desc">The global macro regime and market structure are read by two independent loops running in parallel. Each symbol's position map is read from its own price data; the macro and market-structure reads sit beside it as context and do not change the reading — and every prediction is written down before the outcome is known.</div>
-      <p class="arch-poem" data-i18n="hero_desc">The whole lives in the part,<br>and the part embraces the whole.<br>Macro currents flow into small details,<br>and small details reflect the greater tide.<br>— In a single glance, see it all.</p>
-    </div>
-    <div class="arch-visual reveal">
-      <!-- Inputs -->
-      <div class="arch-row">
-        <div class="arch-node amber"><div class="label">Macro</div><div class="sub" data-i18n="arch_in_macro">Bonds · FX · Commodities · VIX</div></div>
-        <div class="arch-node blue"><div class="label">ETF / Index</div><div class="sub" data-i18n="arch_in_etf">Sectors & market structure</div></div>
-        <div class="arch-node red"><div class="label">Individual</div><div class="sub" data-i18n="arch_in_ind">Crypto · Korean &amp; US stocks</div></div>
-      </div>
-      <div class="arch-row arch-arrows"><div class="arch-arrow">▼</div><div class="arch-arrow">▼</div><div class="arch-arrow">▼</div></div>
-      <!-- Parallel engines -->
-      <div class="arch-row">
-        <div class="arch-node amber"><div class="label">Global Regime</div><div class="sub" data-i18n="arch_eng_regime">Independent loop</div></div>
-        <div class="arch-node blue"><div class="label">Market Structure</div><div class="sub" data-i18n="arch_eng_struct">Independent loop</div></div>
-        <div class="arch-node red"><div class="label">Position Map</div><div class="sub" data-i18n="arch_eng_signal">Four roles, each judged on its own</div></div>
-      </div>
-      <div class="arch-merge"></div>
-      <p class="arch-lane-note" data-i18n="arch_merge_note">two context loops, in parallel — shown beside each symbol's reading, not mixed into it</p>
-      <div class="arch-arrow">▼</div>
-      <div class="arch-node dashed wide"><div class="label" data-i18n="arch_llm">+ LLM agents — explain, debate, add context</div><div class="sub" data-i18n="arch_llm_sub">grounded in engine numbers — they explain the readings and do not feed the position map's decisions</div></div>
-      <div class="arch-arrow">▼</div>
-      <div class="arch-node amber wide"><div class="label" data-i18n="arch_ledger">Timestamped Ledger</div><div class="sub" data-i18n="arch_ledger_sub">predictions logged before outcomes · daily SHA-256 hash chain · scored after the fact</div></div>
-      <div class="arch-arrow">▼</div>
-      <!-- Outputs -->
-      <div class="arch-output">
-        <div class="arch-output-item">MCP</div>
-        <div class="arch-output-item">API</div>
-        <div class="arch-output-item">Blog</div>
-        <div class="arch-output-item">Stream</div>
-      </div>
+    <h2 id="h-ch"><span data-l="en">Five windows on one story</span><span data-l="ko">하나의 이슈가 흐르는 다섯 개의 창</span></h2>
+    <p class="sec-lead"><span data-l="en">Notice it on the live stream, get it in brief on Threads, read the evidence in the briefing. Pick up the unfamiliar words from the comics, and ask your own AI when you want more.</span><span data-l="ko">라이브에서 알아채고, Threads로 짧게 받고, 브리핑에서 근거를 읽습니다. 낯선 말은 만화로 익히고, 더 궁금하면 내 AI로 직접 물어봅니다.</span></p>
+    <ol class="loop" aria-labelledby="h-ch">
+      <li class="win win-live">
+        <p class="win-step"><span data-l="en">Notice it</span><span data-l="ko">알아채기</span></p>
+        <div class="pic" aria-hidden="true"><img src="https://felpra.ai/images/opt/agents/qaz.webp" alt="" width="243" height="300" loading="lazy" decoding="async"></div>
+        <h3><span data-l="en">Live stream<small>YouTube</small></span><span data-l="ko">라이브 방송<small>유튜브</small></span></h3>
+        <p><span data-l="en">The cats’ finance office, on air around the clock. When the mood of the market changes, they talk it over on the spot. In Korean.</span><span data-l="ko">고양이들의 금융 사무실을 24시간 보여 드립니다. 시장 분위기가 바뀌면 그 자리에서 이야기합니다.</span></p>
+        <a class="go" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener noreferrer"><span data-l="en">Watch live</span><span data-l="ko">라이브 보기</span></a>
+      </li>
+      <li class="win">
+        <p class="win-step"><span data-l="en">Get it in brief</span><span data-l="ko">짧게 받기</span></p>
+        <div class="pic" aria-hidden="true"><img src="https://felpra.ai/images/opt/agents/kkamagwi.webp" alt="" width="245" height="300" loading="lazy" decoding="async"></div>
+        <h3>Threads<small>@felpra.ai</small></h3>
+        <p><span data-l="en">Short posts when something big moves. Turn on notifications to get them like a message. In Korean.</span><span data-l="ko">크게 움직인 일을 짧은 글로 전합니다. 알림을 켜 두면 톡처럼 받아볼 수 있습니다.</span></p>
+        <a class="go" href="https://www.threads.com/@felpra.ai" target="_blank" rel="noopener noreferrer"><span data-l="en">Open Threads</span><span data-l="ko">Threads 보기</span></a>
+      </li>
+      <li class="win">
+        <p class="win-step"><span data-l="en">Read the evidence</span><span data-l="ko">근거 읽기</span></p>
+        <div class="pic" aria-hidden="true"><span class="cover"><b>Daily<br>Briefing</b><i style="top:56%;width:78%"></i><i style="top:63%;width:62%"></i><u style="left:42%;height:12%;background:#b9483d"></u><u style="left:54%;height:20%;background:#b9483d"></u><u style="left:66%;height:9%;background:#3f6fa6"></u><u style="left:78%;height:16%;background:#b9483d"></u></span></div>
+        <h3><span data-l="en">Daily Briefing<small>Blog</small></span><span data-l="ko">데일리 브리핑<small>블로그</small></span></h3>
+        <p><span data-l="en">What moved, why we read it that way, and whether earlier hypotheses held up.</span><span data-l="ko">무엇이 움직였는지, 왜 그렇게 보는지, 지난 가설이 맞았는지까지 적습니다.</span></p>
+        <a class="go" href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Read the briefing</span><span data-l="ko">브리핑 읽기</span></a>
+      </li>
+      <li class="win">
+        <p class="win-step"><span data-l="en">Learn it the easy way</span><span data-l="ko">쉽게 익히기</span></p>
+        <div class="pic" aria-hidden="true"><img src="https://felpra.ai/images/opt/agents/kosot.webp" alt="" width="224" height="300" loading="lazy" decoding="async"></div>
+        <h3><span data-l="en">Comics<small>Instagram</small></span><span data-l="ko">인스타툰<small>인스타그램</small></span></h3>
+        <p><span data-l="en">Why the cats came together, and everyday money stories, drawn as comics. In Korean.</span><span data-l="ko">고양이들이 왜 모였는지, 그리고 생활 속 돈 이야기를 만화로 그립니다.</span></p>
+        <a class="go" href="https://www.instagram.com/felpra.ai/" target="_blank" rel="noopener noreferrer"><span data-l="en">Open the comics</span><span data-l="ko">인스타툰 보기</span></a>
+      </li>
+      <li class="win win-mcp">
+        <p class="win-step"><span data-l="en">Ask it yourself</span><span data-l="ko">직접 묻기</span></p>
+        <div class="pic" aria-hidden="true"><img class="mark" src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="128" height="116" loading="lazy" decoding="async"></div>
+        <h3>FELPRA MCP<small><span data-l="en">In your own AI</span><span data-l="ko">쓰고 있는 AI에서</span></small></h3>
+        <p><span data-l="en">Connect your AI and ask about the stocks and markets you follow. Free, no API key.</span><span data-l="ko">AI에 연결해 궁금한 종목과 시장을 직접 물어봅니다. 무료이고 API 키도 필요 없습니다.</span></p>
+        <a class="go" href="#connect" data-anchor="connect"><span data-l="en">Connect</span><span data-l="ko">연결하기</span></a>
+      </li>
+    </ol>
+    <div class="gos">
+      <p><span data-l="en">When something new happens, it starts again on the stream and Threads.</span><span data-l="ko">새로운 일이 생기면 다시 라이브와 Threads에서 시작됩니다.</span></p>
+      <a class="go" href="https://felpra.ai/start/" data-xlang><span data-l="en">Help me choose where to start</span><span data-l="ko">어디서부터 볼지 고르기</span></a>
     </div>
   </div>
-</div>
+</section>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Verify — the system's identity: a verifiable judgment record, not buy/sell calls -->
-<div class="chat-section" id="verify">
+<!-- 팀: 이름과 대표색은 캐릭터 설정(Content Studio)과 같다. 성격과 대사도 거기서 확정한 글을 줄이거나 그대로 옮겼다. -->
+<section class="sec" id="team" aria-labelledby="h-team">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="verify_label">Trust, verified</div>
-      <h2 class="section-title" data-i18n="verify_title">Don't take our word for it — check the record</h2>
-      <div class="section-desc" data-i18n="verify_desc">FELPRA doesn't sell buy/sell calls. It publishes timestamped judgments and calibrated probabilities — hits and misses alike — in a record that can't be quietly rewritten afterwards.</div>
+    <h2 id="h-team"><span data-l="en">Every market has its own analyst</span><span data-l="ko">시장마다 담당이 따로 있습니다</span></h2>
+    <p class="sec-lead"><span data-l="en">A tiger, seven cats and a crow, each at their own place in the FELPRA OFFICE, each reading the market they look after. On the live stream you can watch them work and talk.</span><span data-l="ko">호랑이 하나, 고양이 일곱, 까마귀 하나. 저마다 FELPRA OFFICE의 자기 자리에서 맡은 시장을 읽습니다. 라이브 방송에서 이 친구들이 일하고 이야기하는 모습을 볼 수 있습니다.</span></p>
+    <div class="tower">
+      <div class="roof">
+        <div class="sign" aria-hidden="true"><img src="https://felpra.ai/images/opt/agents/kkamagwi.webp" alt="" width="245" height="300" loading="lazy" decoding="async"><b>FELPRA OFFICE</b></div>
+        <div class="who" style="--c:#8f88ff"><h3 class="nm"><span data-l="en">Kkau</span><span data-l="ko">까우</span></h3><p class="job"><span data-l="en">Pattern watch</span><span data-l="ko">패턴 탐지</span></p><p class="bio"><span data-l="en">Watches from the rooftop sign and spots what looks odd in trading patterns.</span><span data-l="ko">옥상 간판에서 지켜보다가 거래 패턴의 이상한 점을 찾아냅니다.</span></p></div>
+      </div>
+      <div class="floor">
+        <p class="room"><span><span data-l="en">Main office</span><span data-l="ko">메인 사무실</span></span></p>
+        <ul class="cast">
+          <li class="cat" style="--c:#f59e0b"><div class="fig"><img src="https://felpra.ai/images/opt/agents/bengal.webp" alt="" width="234" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Bengal</span><span data-l="ko">벵갈</span></h3><p class="job"><span data-l="en">Crypto</span><span data-l="ko">코인</span></p><p class="bio"><span data-l="en">Quick and blunt. Looks first at whatever moved fastest.</span><span data-l="ko">빠르고 직설적입니다. 가장 빨리 움직인 것부터 봅니다.</span></p></div></li>
+          <li class="cat" style="--c:#3b82f6"><div class="fig"><img src="https://felpra.ai/images/opt/agents/mecoon.webp" alt="" width="258" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Maine</span><span data-l="ko">멘쿤</span></h3><p class="job"><span data-l="en">US stocks</span><span data-l="ko">미국 주식</span></p><p class="bio"><span data-l="en">Unhurried. Steps back from the day to see the week and the month.</span><span data-l="ko">느긋합니다. 하루 등락보다 한 주, 한 달의 큰 그림을 봅니다.</span></p></div></li>
+          <li class="cat cat-chair" style="--c:#ef4444"><div class="fig"><img src="https://felpra.ai/images/opt/agents/qaz.webp" alt="" width="243" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Beom</span><span data-l="ko">범</span></h3><p class="job"><span data-l="en">Orchestrator</span><span data-l="ko">오케스트레이터</span></p><p class="bio"><span data-l="en">Chairs the meeting. Gathers the team’s views and points at what is still unsettled.</span><span data-l="ko">회의를 이끕니다. 분석가들의 판단을 모아 남은 쟁점을 짚습니다.</span></p></div></li>
+          <li class="cat" style="--c:#06b6d4"><div class="fig"><img src="https://felpra.ai/images/opt/agents/siam.webp" alt="" width="228" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Siam</span><span data-l="ko">샤암</span></h3><p class="job"><span data-l="en">FX and liquidity</span><span data-l="ko">외환·유동성</span></p><p class="bio"><span data-l="en">Concise. The first to notice a small tremor in the dollar.</span><span data-l="ko">간결합니다. 달러와 유동성의 작은 떨림을 먼저 알아챕니다.</span></p></div></li>
+          <li class="cat" style="--c:#fb923c"><div class="fig"><img src="https://felpra.ai/images/opt/agents/kosot.webp" alt="" width="224" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Kosho</span><span data-l="ko">코숏</span></h3><p class="job"><span data-l="en">Korean stocks</span><span data-l="ko">국내 주식</span></p><p class="bio"><span data-l="en">Polite and careful. Dislikes exaggeration and starts from the evidence.</span><span data-l="ko">정중하고 꼼꼼합니다. 과장을 싫어하고 근거부터 짚습니다.</span></p></div></li>
+        </ul>
+      </div>
+      <div class="floor">
+        <p class="room"><span><span data-l="en">Lobby</span><span data-l="ko">로비·안내</span></span></p>
+        <div class="lobby">
+          <ul class="cast">
+            <li class="cat" style="--c:#8b5cf6"><div class="fig"><img src="https://felpra.ai/images/opt/agents/ruble.webp" alt="" width="228" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Ruble</span><span data-l="ko">러블</span></h3><p class="job"><span data-l="en">News and events</span><span data-l="ko">뉴스·이벤트</span></p><p class="bio"><span data-l="en">Tells you the mood of the day in one line, like a headline.</span><span data-l="ko">그날 분위기를 헤드라인처럼 한 줄로 먼저 전합니다.</span></p></div></li>
+            <li class="cat" style="--c:#64748b"><div class="fig"><img src="https://felpra.ai/images/opt/agents/bsot.webp" alt="" width="212" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Brit</span><span data-l="ko">브숏</span></h3><p class="job"><span data-l="en">Bonds and credit</span><span data-l="ko">채권·신용</span></p><p class="bio"><span data-l="en">Formal and conservative. Points to the risk first.</span><span data-l="ko">격식 있는 보수파입니다. 위험한 쪽을 먼저 짚습니다.</span></p></div></li>
+            <li class="cat" style="--c:#10b981"><div class="fig"><img src="https://felpra.ai/images/opt/agents/nowel.webp" alt="" width="267" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Noel</span><span data-l="ko">노웰</span></h3><p class="job"><span data-l="en">Commodities and inflation</span><span data-l="ko">원자재·물가</span></p><p class="bio"><span data-l="en">Follows oil, grain and gold as they spread into the markets.</span><span data-l="ko">유가와 곡물, 금이 금융으로 번지는 길을 따라갑니다.</span></p></div></li>
+          </ul>
+          <div class="talk">
+            <h3><span data-l="en">Overheard on the stream</span><span data-l="ko">방송에서 들리는 말</span></h3>
+            <ul>
+              <li><p><img src="https://felpra.ai/images/opt/avatars/kkamagwi.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Kkau:</span><span data-l="ko">까우:</span></span> <q><span data-l="en">Kosho, this is evidence!</span><span data-l="ko">코숏, 이거 증거야!</span></q></span></p><p><img src="https://felpra.ai/images/opt/avatars/kosot.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Kosho:</span><span data-l="ko">코숏:</span></span> <q><span data-l="en">That, if I may, is a bean.</span><span data-l="ko">그것은 콩이옵니다.</span></q></span></p></li>
+              <li><p><img src="https://felpra.ai/images/opt/avatars/kkamagwi.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Kkau:</span><span data-l="ko">까우:</span></span> <q><span data-l="en">Say it in three lines!</span><span data-l="ko">세 줄로 말해 줘!</span></q></span></p><p><img src="https://felpra.ai/images/opt/avatars/mecoon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Maine:</span><span data-l="ko">멘쿤:</span></span> <q><span data-l="en">The preface alone is three pages.</span><span data-l="ko">서론만 세 장입니다.</span></q></span></p></li>
+              <li><p><img src="https://felpra.ai/images/opt/avatars/kkamagwi.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Kkau:</span><span data-l="ko">까우:</span></span> <q><span data-l="en">Want to hear a joke?</span><span data-l="ko">농담 하나 해 줄까?</span></q></span></p><p><img src="https://felpra.ai/images/opt/avatars/bsot.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="oqz-sr"><span data-l="en">Brit:</span><span data-l="ko">브숏:</span></span> <q><span data-l="en">Submit the receipt first.</span><span data-l="ko">영수증부터 내십시오.</span></q></span></p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="content-grid reveal">
-      <a class="content-card" href="https://api.felpra.ai/ledger">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_ledger">Prediction Ledger</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_ledger_desc">A daily SHA-256 hash chain over every created and resolved prediction, with the recipe published so anyone can recompute it.</span>
-        <span class="cc-tag" data-i18n="verify_ledger_tag">Hash Chain</span>
-      </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/anchors/" data-blog-path="anchors/">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_anchors">Ledger Anchors</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_anchors_desc">Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps.</span>
-        <span class="cc-tag" data-i18n="verify_anchors_tag">OpenTimestamps</span>
-      </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/checks/" data-blog-path="checks/">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_checks">Hypothesis Checks</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_checks_desc">Hypotheses set down before the outcome, then checked at the stated time. Refuted and unconfirmed ones stay listed.</span>
-        <span class="cc-tag" data-i18n="verify_checks_tag">Daily Briefing</span>
-      </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_method">Methodology</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_method_desc">How the briefing fills in its figures and settles its hypotheses, and what it leaves out.</span>
-        <span class="cc-tag" data-i18n="verify_method_tag">Rules</span>
-      </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/corrections/" data-blog-path="corrections/">
-        <div class="cc-head"><span class="cc-name" data-i18n="verify_corr">Corrections</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="verify_corr_desc">Defects we found in our own record, and how they were fixed — disclosed in public.</span>
-        <span class="cc-tag" data-i18n="verify_corr_tag">Disclosure</span>
-      </a>
-    </div>
-    <div class="verify-tools reveal">
-      <span data-i18n="verify_tools">AI agents can run the same checks over MCP:</span>
-      <code>get_ledger_integrity</code> <code>get_resolved_predictions</code> <code>get_prediction_accuracy</code> (Pro)
+    <div class="gos"><a class="go" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener noreferrer"><span data-l="en">Look into the office right now</span><span data-l="ko">지금 사무실 들여다보기</span></a></div>
+  </div>
+</section>
+
+<!-- 검증 -->
+<section class="sec sec-pale" id="verify" aria-labelledby="h-verify">
+  <div class="container">
+    <h2 id="h-verify"><span data-l="en">The record over the claim</span><span data-l="ko">말보다 기록</span></h2>
+    <p class="sec-lead"><span data-l="en">FELPRA does not sell buy or sell calls. It publishes time-stamped judgments and their evidence, hits and misses alike, so that anyone can recompute them.</span><span data-l="ko">FELPRA는 매수·매도 결론을 팔지 않습니다. 시간을 찍은 판단과 근거를 맞힌 것과 틀린 것 모두 공개하고, 누구나 다시 계산할 수 있게 합니다.</span></p>
+    <ul class="proofs">
+      <li><h3><span data-l="en">Prediction ledger</span><span data-l="ko">예측 원장</span></h3><p><span data-l="en">Every prediction made and scored goes into a daily SHA-256 hash chain. The method is public, so anyone can recompute it.</span><span data-l="ko">만들고 채점한 모든 예측을 하루 단위 SHA-256 해시체인으로 묶습니다. 계산 방법이 공개돼 있어 누구나 다시 계산할 수 있습니다.</span></p><a class="go" href="https://api.felpra.ai/ledger"><span data-l="en">Open the ledger (JSON)</span><span data-l="ko">원장 보기 (JSON)</span></a></li>
+      <li><h3><span data-l="en">Ledger anchors</span><span data-l="ko">원장 앵커</span></h3><p><span data-l="en">Anchors of the hash chain are time-stamped to the Bitcoin blockchain with OpenTimestamps.</span><span data-l="ko">해시체인의 앵커를 OpenTimestamps로 비트코인 블록체인에 시각과 함께 남깁니다.</span></p><a class="go" href="https://blog.felpra.ai/en/anchors/" data-blog-path="anchors/"><span data-l="en">See the anchors</span><span data-l="ko">앵커 보기</span></a></li>
+      <li><h3><span data-l="en">Hypothesis checks</span><span data-l="ko">가설 점검 기록</span></h3><p><span data-l="en">Hypotheses set down before the outcome are checked at the stated time. Refuted and unconfirmed ones stay listed.</span><span data-l="ko">결과가 나오기 전에 적어 둔 가설을 정한 시각에 확인합니다. 반증된 것과 확인하지 못한 것도 남깁니다.</span></p><a class="go" href="https://blog.felpra.ai/en/checks/" data-blog-path="checks/"><span data-l="en">See the checks</span><span data-l="ko">점검 기록 보기</span></a></li>
+      <li><h3><span data-l="en">Methodology</span><span data-l="ko">방법론</span></h3><p><span data-l="en">The rules the briefing uses to fill in figures and settle hypotheses, and what it leaves out.</span><span data-l="ko">브리핑이 수치를 넣고 가설을 정산하는 규칙, 그리고 싣지 않는 것을 적었습니다.</span></p><a class="go" href="https://blog.felpra.ai/en/methodology/" data-blog-path="methodology/"><span data-l="en">Read the methodology</span><span data-l="ko">방법론 읽기</span></a></li>
+      <li><h3><span data-l="en">Corrections</span><span data-l="ko">정정 기록</span></h3><p><span data-l="en">Defects we found in our own record, and how each one was fixed.</span><span data-l="ko">우리 기록에서 찾은 결함과 고친 내역을 공개합니다.</span></p><a class="go" href="https://blog.felpra.ai/en/corrections/" data-blog-path="corrections/"><span data-l="en">See the corrections</span><span data-l="ko">정정 기록 보기</span></a></li>
+      <li><h3><span data-l="en">Check it over MCP</span><span data-l="ko">MCP로 직접 확인</span></h3><p><span data-l="en">Run the same checks from your own AI: <code>get_ledger_integrity</code>, <code>get_resolved_predictions</code>, and <code>get_prediction_accuracy</code> on Pro.</span><span data-l="ko">같은 검사를 내 AI에서 돌려 볼 수 있습니다. <code>get_ledger_integrity</code>, <code>get_resolved_predictions</code>, 그리고 Pro의 <code>get_prediction_accuracy</code>.</span></p><a class="go" href="#connect" data-anchor="connect"><span data-l="en">Connect your AI</span><span data-l="ko">내 AI 연결하기</span></a></li>
+    </ul>
+
+    <details class="flow" id="flow">
+      <summary><span data-l="en">How it works: from market data to the record</span><span data-l="ko">작동 방식: 시장 자료가 기록이 되기까지</span></summary>
+      <ol>
+        <li><h3><span data-l="en">Collect</span><span data-l="ko">모으기</span></h3><p><span data-l="en">Bonds, FX, commodities and volatility indexes; sectors and market structure; crypto, Korean and US stocks.</span><span data-l="ko">채권·외환·원자재·변동성 지수, 섹터와 시장 구조, 그리고 코인과 국내·미국 종목의 자료입니다.</span></p></li>
+        <li><h3><span data-l="en">Read separately</span><span data-l="ko">따로 읽기</span></h3><p><span data-l="en">The macro regime and market structure are read by two independent loops. A symbol’s position map is read from its own price data only; the other two sit beside it as context.</span><span data-l="ko">거시 국면과 시장 구조는 서로 독립된 두 갈래로 읽습니다. 종목의 위치지도는 그 종목의 가격 자료로만 읽고, 앞의 둘은 옆에 맥락으로 붙입니다.</span></p></li>
+        <li><h3><span data-l="en">Explain</span><span data-l="ko">풀어 말하기</span></h3><p><span data-l="en">The characters are LLM agents. They explain what the engine read, and do not feed into its judgment.</span><span data-l="ko">캐릭터들은 LLM 에이전트입니다. 엔진이 읽은 결과를 풀어 말할 뿐, 판단에는 들어가지 않습니다.</span></p></li>
+        <li><h3><span data-l="en">Record</span><span data-l="ko">기록하기</span></h3><p><span data-l="en">Predictions are written to the ledger before the outcome, sealed into a daily hash chain, and scored afterwards.</span><span data-l="ko">예측은 결과가 나오기 전에 원장에 적고, 하루 단위 해시체인으로 봉인한 뒤 나중에 채점합니다.</span></p></li>
+      </ol>
+    </details>
+
+    <div class="status" id="status">
+      <h3><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></h3>
+      <dl>
+        <div><dt><span data-l="en">Macro regime engine</span><span data-l="ko">거시 국면 엔진</span></dt><dd class="st" id="stRegime">—</dd><dd id="stRegimeMore"></dd></div>
+        <div><dt><span data-l="en">Prediction ledger</span><span data-l="ko">예측 원장</span></dt><dd class="st" id="stLedger">—</dd><dd><span data-l="en">sealed daily</span><span data-l="ko">하루 단위로 봉인</span></dd></div>
+        <div><dt><span data-l="en">MCP server</span><span data-l="ko">MCP 서버</span></dt><dd class="st" id="stMcp">—</dd><dd id="stMcpMore"></dd></div>
+        <div><dt><span data-l="en">Responses</span><span data-l="ko">응답 상태</span></dt><dd class="st" id="stServe">—</dd><dd id="stServeMore"></dd></div>
+      </dl>
+      <p><span data-l="en">Checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds.</span><span data-l="ko"><a href="https://api.felpra.ai/health">api.felpra.ai/health</a>를 60초마다 다시 확인합니다.</span> <span id="stAt"></span></p>
     </div>
   </div>
-</div>
+</section>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Connect — for AI agents: what you can ask (mapped to real tools) + how to connect -->
-<div class="chat-section" id="connect">
+<!-- 연결 -->
+<section class="sec" id="connect" aria-labelledby="h-conn">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="connect_section_label">For AI agents</div>
-      <h2 class="section-title" data-i18n="connect_title">Connect once, then just ask</h2>
-      <div class="section-desc" data-i18n="connect_desc">FELPRA is a remote MCP server. Add it once to Claude, ChatGPT, Cursor or VS Code — no API key on the free tier (1,500 calls/day); if your app shows a FELPRA connect screen, choose Connect free — and ask in plain language. Every answer carries a not-investment-advice disclaimer.</div>
-    </div>
-    <!-- Two sets of examples: how a person asks (a headline, a ticker) and how an agent likes to be briefed (scope, market, format). -->
-    <div class="ask-group reveal">
-      <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_human_title">How people ask</span><span class="ask-group-hint" data-i18n="ask_human_hint">A headline you saw today, or one ticker, is enough.</span></div>
-      <div class="ask-grid">
-        <div class="ask-card"><span class="ask-q" data-i18n="ask_h1_q">“Saw the Fed headlines today — what does it mean for markets?”</span><span class="ask-what" data-i18n="ask_h1_a">Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.</span><span class="ask-tools"><code>get_news_context</code> <code>get_macro_context</code></span></div>
-        <div class="ask-card"><span class="ask-q" data-i18n="ask_h2_q">“How’s Nvidia looking right now?”</span><span class="ask-what" data-i18n="ask_h2_a">Its four position map roles (timing, trend, swing, regime), the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.</span><span class="ask-tools"><code>get_symbol_context</code></span></div>
-        <div class="ask-card"><span class="ask-q" data-i18n="ask_h3_q">“Why is Bitcoin moving like this today?”</span><span class="ask-what" data-i18n="ask_h3_a">Today’s percent change and position map roles, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.</span><span class="ask-tools"><code>get_symbol_context</code> <code>get_market_context</code></span></div>
-      </div>
-    </div>
-    <div class="ask-group reveal">
-      <div class="ask-group-head"><span class="ask-group-title" data-i18n="ask_agent_title">What agents like</span><span class="ask-group-hint" data-i18n="ask_agent_hint">Spell out scope, market and output format for a tighter answer.</span></div>
-      <div class="ask-grid">
-        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a1_q">Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.</span><span class="ask-what" data-i18n="ask_a1_a">Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.</span><span class="ask-tools"><code>get_daily_brief</code></span></div>
-        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a2_q">Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.</span><span class="ask-what" data-i18n="ask_a2_a">On the Pro plan: per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.</span><span class="ask-tools"><code>get_prediction_accuracy</code></span></div>
-        <div class="ask-card ask-card--agent"><span class="ask-q" data-i18n="ask_a3_q">Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.</span><span class="ask-what" data-i18n="ask_a3_a">A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.</span><span class="ask-tools"><code>get_ledger_integrity</code> <code>get_resolved_predictions</code></span></div>
-      </div>
-    </div>
-    <div class="connect-card reveal">
-      <div class="connect-head">
-        <span class="connect-label" data-i18n="connect_label">Connect via MCP</span>
-        <span class="connect-meta" data-i18n="connect_meta">Claude Desktop config · no API key · free 1,500 calls/day</span>
-      </div>
-      <div class="connect-snippet-wrap">
-        <pre class="connect-snippet" id="connectSnippet">{
+    <h2 id="h-conn"><span data-l="en">Connect the AI you already use, then just ask</span><span data-l="ko">쓰던 AI에 연결하고, 평소 말투로 물어보세요</span></h2>
+    <p class="sec-lead"><span data-l="en">FELPRA is a remote MCP server. Paste one address and you can ask from Claude, ChatGPT, Cursor or VS Code.</span><span data-l="ko">FELPRA는 원격 MCP 서버입니다. 주소 하나를 붙여 넣으면 Claude·ChatGPT·Cursor·VS Code에서 바로 물어볼 수 있습니다.</span></p>
+    <div class="conn">
+      <div>
+        <div class="url">
+          <p><span data-l="en">Paste this into the connector settings of your AI app.</span><span data-l="ko">쓰는 앱의 커넥터(MCP) 설정에 이 주소를 붙여 넣으세요.</span></p>
+          <div class="copy-row"><code id="mcpUrl">https://api.felpra.ai/mcp</code><button class="copy" type="button" data-copy="mcpUrl"><span data-l="en">Copy address</span><span data-l="ko">주소 복사</span></button></div>
+        </div>
+        <details class="json">
+          <summary><span data-l="en">For apps that use a config file (Claude Desktop)</span><span data-l="ko">설정 파일로 연결하는 앱이라면 (Claude Desktop)</span></summary>
+          <div class="json-in">
+<pre id="mcpJson" tabindex="0">{
   "mcpServers": {
     "felpra": {
       "command": "npx",
@@ -743,86 +706,37 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
     }
   }
 }</pre>
-        <button class="connect-copy" type="button" data-copy-target="connectSnippet"
-                data-i18n="connect_copy">Copy config</button>
+            <button class="copy" type="button" data-copy="mcpJson"><span data-l="en">Copy config</span><span data-l="ko">설정 복사</span></button>
+          </div>
+        </details>
+        <h3 class="asks-h"><span data-l="en">Once connected, try asking</span><span data-l="ko">연결했다면 이렇게 물어보세요</span></h3>
+        <ul class="asks">
+          <li><p id="ask1"><span data-l="en">Use FELPRA to sum up today’s macro regime and the structure of crypto, Korean and US stocks, one line each, with the as-of time.</span><span data-l="ko">FELPRA MCP로 오늘 시장 국면과 코인·국내·미국 주식 구조를 한 줄씩, 기준 시각과 함께 정리해줘.</span></p><code>get_daily_brief</code><button class="copy" type="button" data-copy="ask1"><span data-l="en">Copy question</span><span data-l="ko">질문 복사</span></button></li>
+          <li><p id="ask2"><span data-l="en">Show the regime changes confirmed in the last 48 hours for US stock groups, with their data times.</span><span data-l="ko">최근 48시간 동안 확정된 레짐 변화 중 미국 주식 그룹에 해당하는 것을 데이터 시각과 함께 보여줘.</span></p><code>get_regime_changes</code><button class="copy" type="button" data-copy="ask2"><span data-l="en">Copy question</span><span data-l="ko">질문 복사</span></button></li>
+          <li><p id="ask3"><span data-l="en">Tell me which macro regimes and stocks today’s headlines are linked to, with the evidence.</span><span data-l="ko">오늘 뉴스 헤드라인과 연결된 매크로 국면과 관련 종목을 근거와 함께 알려줘.</span></p><code>get_news_context, get_macro_context</code><button class="copy" type="button" data-copy="ask3"><span data-l="en">Copy question</span><span data-l="ko">질문 복사</span></button></li>
+        </ul>
       </div>
-      <div class="connect-url">
-        <span data-i18n="connect_url_label">Remote URL — Claude.ai / ChatGPT connectors, Cursor, VS Code:</span>
-        <code id="connectUrl">https://api.felpra.ai/mcp</code>
-        <button class="connect-copy" type="button" data-copy-target="connectUrl"
-                data-i18n="connect_copy_url">Copy URL</button>
+      <div class="free">
+        <h3><span data-l="en">Free to start</span><span data-l="ko">무료로 시작합니다</span></h3>
+        <ul>
+          <li><span data-l="en">No API key needed.</span><span data-l="ko">API 키가 필요 없습니다.</span></li>
+          <li><span data-l="en">1,500 calls/day per IP, up to 60 a minute.</span><span data-l="ko">IP당 하루 1,500회, 분당 60회까지 쓸 수 있습니다.</span></li>
+          <li><span data-l="en">If your app shows a FELPRA connect screen, choose <b>Connect free</b>.</span><span data-l="ko">앱이 FELPRA 연결 화면을 띄우면 <b>무료로 연결</b>을 누르세요.</span></li>
+        </ul>
+        <div class="gos">
+          <a class="go" href="https://felpra.ai/guide/" data-xlang><span data-l="en">Step-by-step guide for your AI</span><span data-l="ko">AI별 연결 방법</span></a>
+          <a class="go" href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing and limits</span><span data-l="ko">요금과 호출 한도</span></a>
+          <a class="go" href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys (Pro)</span><span data-l="ko">API 키 (Pro)</span></a>
+          <a class="go" href="https://felpra.ai/skill/" data-xlang><span data-l="en">Agent skill</span><span data-l="ko">에이전트 스킬</span></a>
+          <a class="go" href="https://github.com/felpra-ai/felpra-trading-mcp#quick-start" target="_blank" rel="noopener noreferrer"><span data-l="en">Self-host with pip</span><span data-l="ko">pip로 직접 설치</span></a>
+        </div>
       </div>
     </div>
-    <div class="connect-links reveal">
-      <a class="connect-guide" href="https://felpra.ai/guide/" data-xlang data-i18n="connect_link_guide">Step-by-step guide for your AI →</a>
-      <a href="https://felpra.ai/skill/" data-xlang data-i18n="connect_link_skill">Agent skill →</a>
-      <a href="https://felpra.ai/pricing" data-xlang data-i18n="connect_link_pricing">Pricing &amp; limits →</a>
-      <a href="https://felpra.ai/keys" data-xlang data-i18n="connect_link_keys">API keys (Pro) →</a>
-      <a href="https://github.com/felpra-ai/felpra-trading-mcp#quick-start" target="_blank" rel="noopener" data-i18n="connect_link_selfhost">Self-host with pip ↗</a>
-    </div>
+    <p class="oqz-sr" id="copied" role="status"></p>
   </div>
-</div>
+</section>
 
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Status — rows marked LIVE are re-checked against api.felpra.ai/health every 60s -->
-<div class="chat-section" id="status">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="status_label">Right Now</div>
-      <h2 class="section-title" data-i18n="status_title">System status</h2>
-    </div>
-    <div class="status-list reveal">
-      <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_signals">Position Map — Crypto · Korea · US</div><div class="status-badge active">ACTIVE</div></div>
-      <div class="status-item" data-status="regime"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_regime">Global Regime Engine</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
-      <div class="status-item" data-status="ledger"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_ledger">Prediction Ledger</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
-      <div class="status-item" data-status="mcp"><div class="status-dot active"></div><div class="status-name"><span data-i18n="st_mcp">MCP Server — Claude · ChatGPT · Cursor</span><span class="status-live">● live</span></div><div class="status-detail"></div><div class="status-badge active">ACTIVE</div></div>
-      <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_llm">LLM Agents & Debate</div><div class="status-badge active">ACTIVE</div></div>
-      <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_blog">Daily Blog & YouTube 24/7 Stream</div><div class="status-badge active">ACTIVE</div></div>
-    </div>
-    <div class="status-foot reveal" data-i18n="status_foot">Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices.</div>
-  </div>
-</div>
-
-<div class="divider">─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─</div>
-
-<!-- Content — link cards out to blog.felpra.ai (published by Mac mini) -->
-<div class="chat-section" id="content">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label" data-i18n="content_label">Channels</div>
-      <h2 class="section-title" data-i18n="content_title">Follow it four ways</h2>
-      <div class="section-desc" data-i18n="content_desc">We follow the markets in four places. Start anywhere; each one leads to the others.</div>
-    </div>
-    <div class="content-grid reveal">
-      <a class="content-card" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener">
-        <div class="cc-head"><span class="cc-name" data-i18n="content_live">Live stream</span><span class="cc-arrow">↗</span></div>
-        <span class="cc-desc" data-i18n="content_live_desc">The cats’ finance office on YouTube, on air around the clock. In Korean.</span>
-        <span class="cc-tag" data-i18n="content_live_tag">24/7</span>
-      </a>
-      <a class="content-card" href="https://www.threads.com/@felpra.ai" target="_blank" rel="noopener">
-        <div class="cc-head"><span class="cc-name">Threads</span><span class="cc-arrow">↗</span></div>
-        <span class="cc-desc" data-i18n="content_threads_desc">Short posts when something big moves. In Korean.</span>
-        <span class="cc-tag" data-i18n="content_threads_tag">When it matters</span>
-      </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/">
-        <div class="cc-head"><span class="cc-name" data-i18n="content_briefing">Daily Briefing</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="content_briefing_desc">What moved in Korean, US and crypto markets, and what to check next. Every day at 08:00 and 16:30 Korea time.</span>
-        <span class="cc-tag" data-i18n="content_briefing_tag">Twice a day</span>
-      </a>
-      <a class="content-card" href="https://www.instagram.com/felpra.ai/" target="_blank" rel="noopener">
-        <div class="cc-head"><span class="cc-name" data-i18n="content_toon">Comics</span><span class="cc-arrow">↗</span></div>
-        <span class="cc-desc" data-i18n="content_toon_desc">The cats’ own story and everyday money stories, drawn on Instagram. In Korean.</span>
-        <span class="cc-tag" data-i18n="content_toon_tag">Stories</span>
-      </a>
-    </div>
-    <div class="connect-links reveal">
-      <a class="connect-guide" href="https://felpra.ai/start/" data-xlang data-i18n="content_start">Help me choose</a>
-      <a href="https://blog.felpra.ai/en/archive/" data-blog-path="archive/" data-i18n="content_archive">Earlier market reads</a>
-      <a href="https://blog.felpra.ai/en/about/" data-blog-path="about/" data-i18n="content_about">About the briefing</a>
-    </div>
-  </div>
-</div>
+</main>
 
 <!-- oqz:chrome-footer v1 — identical on every felpra.ai / api.felpra.ai page -->
 <footer class="oqz-footer">
@@ -993,767 +907,143 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
   onScroll();
 })();
 </script>
-
-<!-- Non-module: loading, typing, scroll, reveal, counters -->
 <script>
-// ═══ i18n ═══
-const I18N = {
-  hero_desc: {
-    en: 'The whole lives in the part,\nand the part embraces the whole.\nMacro currents flow into small details,\nand small details reflect the greater tide.\n— In a single glance, see it all.',
-    ko: '전체는 부분에 깃들고,\n부분은 다시 전체를 품는다.\n큰 흐름은 작은 결로 스며들고,\n작은 결은 다시 큰 흐름을 비춘다.\n— 한 번의 시선으로, 전체를 본다.'
-  },
-  hero_lead: {
-    en: 'FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock — and records its predictions with timestamps before the outcome is known, sealing each day into a SHA-256 hash chain, so people and AI agents can check the record for themselves.',
-    ko: 'FELPRA는 거시 레짐과 시장 구조, 그리고 코인·국내 주식·미국 주식을 24시간 읽습니다. 예측은 결과가 나오기 전에 타임스탬프와 함께 기록되고 하루 단위로 SHA-256 해시체인에 봉인되어, 사람도 AI 에이전트도 그 기록을 직접 검증할 수 있습니다.'
-  },
-  hero_note: {
-    en: 'Position map readings are computed from live market prices. Not investment advice. <a href="https://blog.felpra.ai/en/methodology/">How the numbers are produced →</a>',
-    ko: '위치지도 판독은 실시간 시세로 계산합니다. 투자 자문이 아닙니다. <a href="https://blog.felpra.ai/methodology/">수치 산출 방식 →</a>'
-  },
-  hero_title:      { en: 'Verifiable market intelligence\nfor AI agents', ko: 'AI 에이전트를 위한\n검증 가능한 시장 인텔리전스' },
-  cta_connect:     { en: 'Connect via MCP', ko: 'MCP로 연결' },
-  cta_connect_tag: { en: 'No API key', ko: 'API 키 불필요' },
-  cta_verify:      { en: 'Check the record', ko: '기록 확인하기' },
-  cta_verify_tag:  { en: 'Ledger · hypothesis checks', ko: '원장 · 가설 점검' },
-  // Connect — for AI agents
-  connect_section_label: { en: 'For AI agents', ko: 'AI 에이전트용' },
-  connect_title:   { en: 'Connect once, then just ask', ko: '한 번 연결하고, 그냥 물어보세요' },
-  connect_desc: {
-    en: 'FELPRA is a remote MCP server. Add it once to Claude, ChatGPT, Cursor or VS Code — no API key on the free tier (1,500 calls/day); if your app shows a FELPRA connect screen, choose Connect free — and ask in plain language. Every answer carries a not-investment-advice disclaimer.',
-    ko: 'FELPRA는 원격 MCP 서버입니다. Claude·ChatGPT·Cursor·VS Code에 한 번 추가하면(무료 티어는 API 키 없이 하루 1,500회 — 앱이 FELPRA 연결 화면을 띄우면 ‘무료로 연결’을 누르세요) 평소 말투로 물어보면 됩니다. 모든 답변에는 투자 자문이 아니라는 면책 문구가 붙습니다.'
-  },
-  // Examples, set 1 — how a person asks: a headline seen today, or one ticker. Context questions only (no buy/sell, no price).
-  ask_human_title: { en: 'How people ask', ko: '사람은 이렇게 묻습니다' },
-  ask_human_hint:  { en: 'A headline you saw today, or one ticker, is enough.', ko: '오늘 본 뉴스나 궁금한 종목 하나면 됩니다.' },
-  ask_h1_q: { en: '“Saw the Fed headlines today — what does it mean for markets?”', ko: '“오늘 금리 뉴스 나왔던데, 시장엔 어떤 영향이야?”' },
-  ask_h1_a: { en: 'Which markets and topics the matching headlines are tagged to, where the rates regime stands, and the markets and stocks linked to it — context with its evidence, not an impact call.', ko: '관련 헤드라인이 어느 시장·주제로 묶였는지, 금리 쪽 레짐과 거기 연결된 시장·종목까지. 영향을 단정하지 않고 근거가 달린 맥락을 줍니다.' },
-  ask_h2_q: { en: '“How’s Nvidia looking right now?”', ko: '“삼성전자 요즘 분위기 어때?”' },
-  ask_h2_a: { en: 'Its four position map roles (timing, trend, swing, regime), the regime of its group and market, the assets tracked as moving ahead of it, and recent headlines in one call. By name or ticker, for Korean and US stocks and coins.', ko: '그 종목의 위치지도 네 역할(타이밍·추세·스윙·레짐), 속한 그룹과 시장의 레짐, 선행 관계가 추적되는 자산, 최근 헤드라인을 한 번에. 이름이나 티커로, 한국·미국 종목과 코인 모두.' },
-  ask_h3_q: { en: '“Why is Bitcoin moving like this today?”', ko: '“비트코인 오늘 왜 이렇게 움직여?”' },
-  ask_h3_a: { en: 'Today’s percent change and position map roles, the crypto-market and macro regimes, and market-wide headlines — the setting it is moving in, not a single cause.', ko: '오늘 등락률과 위치지도 역할, 코인 시장과 거시 레짐, 시장 전체 헤드라인까지. 원인을 단정하지 않고 지금 놓인 맥락을 보여 줍니다.' },
-  // Examples, set 2 — how an agent likes to be briefed: scope, market and output format spelled out.
-  ask_agent_title: { en: 'What agents like', ko: '에이전트는 이런 요청을 좋아합니다' },
-  ask_agent_hint:  { en: 'Spell out scope, market and output format for a tighter answer.', ko: '범위·시장·출력 형식을 정해 주면 답이 또렷해집니다.' },
-  ask_a1_q: { en: 'Give me today’s brief as one line for the macro regime and one line each for crypto, Korean and US stocks. Put the as-of time next to every value, and don’t turn it into a buy or sell call.', ko: '오늘 브리프를 거시 레짐 한 줄, 코인·한국·미국 시장별 한 줄로 정리해 줘. 값마다 기준 시각을 붙이고, 매수·매도 결론은 내리지 마.' },
-  ask_a1_a: { en: 'Macro regime and, for each market, how many symbols each position map role reads as up, down or neutral — in one call.', ko: '거시 레짐과, 시장별로 위치지도 역할마다 상승·하락·중립으로 읽힌 종목 수를 한 번의 호출로.' },
-  ask_a2_q: { en: 'Show the hit rates of the macro predictions that target US stocks as a table. Give every cell its baseline and sample size, and keep the cells that lose to the baseline.', ko: '미국장 대상 거시 예측의 적중률을 표로 보여 줘. 칸마다 기준선과 표본 수를 같이 적고, 기준선보다 못한 칸도 빼지 마.' },
-  ask_a2_a: { en: 'On the Pro plan: per-cell hit rates next to persistence and majority-class baselines — cells below the baseline are returned as they are.', ko: 'Pro 플랜에서: 칸별 적중률을 persistence·다수결 기준선과 나란히 — 기준선에 못 미친 칸도 그대로 나옵니다.' },
-  ask_a3_q: { en: 'Recompute the latest day’s prediction-ledger hash from the raw rows and check that it matches the published chain.', ko: '가장 최근 하루치 예측 원장 해시를 원본 행으로 다시 계산해서, 공개된 체인 값과 일치하는지 확인해 줘.' },
-  ask_a3_a: { en: 'A daily SHA-256 chain over the prediction ledger, plus the raw rows to recompute it yourself.', ko: '예측 원장에 대한 일별 SHA-256 체인과, 직접 재계산할 수 있는 원본 행.' },
-  connect_link_guide:    { en: 'Step-by-step guide for your AI →', ko: 'AI별 연결 가이드 보기 →' },
-  connect_link_skill:    { en: 'Agent skill →', ko: '에이전트 스킬 →' },
-  connect_link_pricing:  { en: 'Pricing &amp; limits →', ko: '요금·호출 한도 →' },
-  connect_link_keys:     { en: 'API keys (Pro) →', ko: 'API 키(Pro) →' },
-  connect_link_selfhost: { en: 'Self-host with pip ↗', ko: 'pip로 직접 설치 ↗' },
-  chat_label:   { en: 'Meet the Team', ko: '팀을 소개합니다' },
-  chat_title:   { en: 'They never stop talking about markets', ko: '이 친구들, 시장 얘기를 멈출 줄 몰라요' },
-  chat_online:  { en: '— 9 agents online', ko: '— 에이전트 9명 접속 중' },
-  chat_desc:    { en: 'Nine AI agents. Each with their own personality, their own market, and a lot of opinions.', ko: '아홉 AI 에이전트. 각자의 성격, 각자의 시장, 그리고 할 말이 많은 친구들.' },
-  arch_label:   { en: 'FELPRA\'s Perspective', ko: 'FELPRA의 시선' },
-  arch_title:   { en: 'From the big picture to a single stock', ko: '큰 흐름에서 하나의 종목까지' },
-  arch_desc: {
-    en: 'The global macro regime and market structure are read by two independent loops running in parallel. Each symbol\'s position map is read from its own price data; the macro and market-structure reads sit beside it as context and do not change the reading — and every prediction is written down before the outcome is known.',
-    ko: '글로벌 거시 레짐과 시장 구조는 서로 독립된 두 루프가 병렬로 읽습니다. 종목의 위치지도는 그 종목의 가격 자료로만 읽고, 거시·시장 구조는 그 옆에 맥락으로 붙을 뿐 판독을 바꾸지 않습니다. 모든 예측은 결과가 나오기 전에 기록됩니다.'
-  },
-  arch_in_macro:   { en: 'Bonds · FX · Commodities · VIX', ko: '채권 · 외환 · 원자재 · VIX' },
-  arch_in_etf:     { en: 'Sectors &amp; market structure', ko: '섹터 · 시장 구조' },
-  arch_in_ind:     { en: 'Crypto · Korean &amp; US stocks', ko: '코인 · 국내 · 미국 종목' },
-  arch_eng_regime: { en: 'Independent loop', ko: '독립 루프' },
-  arch_eng_struct: { en: 'Independent loop', ko: '독립 루프' },
-  arch_eng_signal: { en: 'Four roles, each judged on its own', ko: '네 역할을 각각 따로 판단' },
-  arch_merge_note: { en: 'two context loops, in parallel — shown beside each symbol\'s reading, not mixed into it', ko: '두 맥락 루프는 병렬로 돌고, 종목별 판독 옆에 표시될 뿐 섞이지 않습니다' },
-  arch_llm:        { en: '+ LLM agents — explain, debate, add context', ko: '+ LLM 에이전트 — 해설 · 토론 · 맥락 보강' },
-  arch_llm_sub:    { en: 'grounded in engine numbers — they explain the readings and do not feed the position map\'s decisions', ko: '엔진 수치에 근거하며, 해설만 하고 위치지도 판단에는 들어가지 않습니다' },
-  arch_ledger:       { en: 'Timestamped Ledger', ko: '타임스탬프 원장' },
-  arch_ledger_sub:   { en: 'predictions logged before outcomes · daily SHA-256 hash chain · scored after the fact', ko: '결과 이전에 예측 기록 · 일별 SHA-256 해시체인 · 사후 채점' },
-  agent_label:  { en: 'FELPRA Agents', ko: 'FELPRA 에이전트' },
-  agent_title:  { en: 'AI agents for every market', ko: '각 시장을 맡은 AI 에이전트들' },
-  agent_desc:   { en: 'They read the movements of different markets and connect them into a single flow of judgment.', ko: '서로 다른 시장의 움직임을 읽고, 하나의 판단 흐름으로 연결합니다.' },
-  stat_agents: { en: 'Agents', ko: '에이전트' },
-  stat_markets: { en: 'Markets', ko: '시장' },
-  stat_briefings: { en: 'Briefings a day', ko: '하루 브리핑' },
-  stat_live:    { en: 'Live', ko: '상시 가동' },
-  // Verify — trust anchor
-  verify_label:  { en: 'Trust, verified', ko: '검증 가능한 신뢰' },
-  verify_title:  { en: 'Don\'t take our word for it — check the record', ko: '믿지 말고, 기록을 확인하세요' },
-  verify_desc: {
-    en: 'FELPRA doesn\'t sell buy/sell calls. It publishes timestamped judgments and calibrated probabilities — hits and misses alike — in a record that can\'t be quietly rewritten afterwards.',
-    ko: 'FELPRA는 매수·매도 결론을 팔지 않습니다. 타임스탬프가 찍힌 판단과 캘리브레이션된 확률을, 맞힌 것과 틀린 것 모두 사후에 몰래 고칠 수 없는 기록으로 공개합니다.'
-  },
-  verify_ledger:       { en: 'Prediction Ledger', ko: '예측 원장' },
-  verify_ledger_desc:  { en: 'A daily SHA-256 hash chain over every created and resolved prediction, with the recipe published so anyone can recompute it.', ko: '생성·채점된 모든 예측에 대한 일별 SHA-256 해시체인. 계산 방식이 공개되어 있어 누구나 재계산할 수 있습니다.' },
-  verify_ledger_tag:   { en: 'Hash Chain', ko: '해시체인' },
-  verify_anchors:      { en: 'Ledger Anchors', ko: '원장 앵커' },
-  verify_anchors_desc: { en: 'Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps.', ko: '해시체인의 공개 앵커. OpenTimestamps로 비트코인 블록체인에 타임스탬프됩니다.' },
-  verify_anchors_tag:  { en: 'OpenTimestamps', ko: 'OpenTimestamps' },
-  verify_checks:       { en: 'Hypothesis Checks', ko: '가설 점검 기록' },
-  verify_checks_desc:  { en: 'Hypotheses set down before the outcome, then checked at the stated time. Refuted and unconfirmed ones stay listed.', ko: '결과가 나오기 전에 적어 둔 가설을 정한 시각에 확인합니다. 반증된 것과 확인하지 못한 것도 남깁니다.' },
-  verify_checks_tag:   { en: 'Daily Briefing', ko: '데일리 브리핑' },
-  verify_method:       { en: 'Methodology', ko: '방법론' },
-  verify_method_desc:  { en: 'How the briefing fills in its figures and settles its hypotheses, and what it leaves out.', ko: '브리핑이 수치를 넣고 가설을 정산하는 규칙, 그리고 싣지 않는 것.' },
-  verify_method_tag:   { en: 'Rules', ko: '규칙' },
-  verify_corr:         { en: 'Corrections', ko: '정정 기록' },
-  verify_corr_desc:    { en: 'Defects we found in our own record, and how they were fixed — disclosed in public.', ko: '우리 기록에서 발견한 결함과 그 수정 내역을 공개합니다.' },
-  verify_corr_tag:     { en: 'Disclosure', ko: '공시' },
-  verify_tools:        { en: 'AI agents can run the same checks over MCP:', ko: 'AI 에이전트는 MCP로 같은 검증을 직접 실행할 수 있습니다:' },
-  // Status
-  status_label: { en: 'Right Now', ko: '지금 이 순간' },
-  status_title: { en: 'System status', ko: '시스템 상태' },
-  st_signals:   { en: 'Position Map — Crypto · Korea · US', ko: '위치지도 — 코인 · 국내 · 미국' },
-  st_regime:    { en: 'Global Regime Engine', ko: '글로벌 레짐 엔진' },
-  st_ledger:    { en: 'Prediction Ledger', ko: '예측 원장' },
-  st_mcp:       { en: 'MCP Server — Claude · ChatGPT · Cursor', ko: 'MCP 서버 — Claude · ChatGPT · Cursor' },
-  st_llm:       { en: 'LLM Agents &amp; Debate', ko: 'LLM 에이전트 · 토론' },
-  st_blog:      { en: 'Daily Blog &amp; YouTube 24/7 Stream', ko: '데일리 블로그 · 유튜브 24시간 방송' },
-  status_foot: {
-    en: 'Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices.',
-    ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 위치지도 판독과 예측은 실시간 시세로 계산합니다.'
-  },
-  // Content link cards → blog.felpra.ai
-  content_label:        { en: 'Channels', ko: '채널' },
-  content_title:        { en: 'Follow it four ways', ko: '네 곳에서 이어집니다' },
-  content_desc:         { en: 'We follow the markets in four places. Start anywhere; each one leads to the others.', ko: '시장 이야기를 네 곳에서 저마다 다르게 전합니다. 어디서 시작해도 나머지로 이어집니다.' },
-  content_live:          { en: 'Live stream', ko: '라이브 방송' },
-  content_live_desc:     { en: 'The cats’ finance office on YouTube, on air around the clock. In Korean.', ko: '고양이들의 금융 사무실을 유튜브에서 24시간 보여 드립니다.' },
-  content_live_tag:      { en: '24/7', ko: '24시간' },
-  content_threads_desc:  { en: 'Short posts when something big moves. In Korean.', ko: '크게 움직인 일을 짧은 글로 전합니다.' },
-  content_threads_tag:   { en: 'When it matters', ko: '중요할 때' },
-  content_briefing:      { en: 'Daily Briefing', ko: '데일리 브리핑' },
-  content_briefing_desc: { en: 'What moved in Korean, US and crypto markets, and what to check next. Every day at 08:00 and 16:30 Korea time.', ko: '국내·미국·코인 시장에서 무엇이 움직였고 다음에 무엇을 확인할지 정리합니다. 매일 오전 8시와 오후 4시 30분.' },
-  content_briefing_tag:  { en: 'Twice a day', ko: '하루 두 번' },
-  content_toon:          { en: 'Comics', ko: '인스타툰' },
-  content_toon_desc:     { en: 'The cats’ own story and everyday money stories, drawn on Instagram. In Korean.', ko: '고양이들 이야기와 생활 속 돈 이야기를 인스타그램에서 만화로 그립니다.' },
-  content_toon_tag:      { en: 'Stories', ko: '이야기' },
-  content_start:         { en: 'Help me choose', ko: '어디서부터 볼지 고르기' },
-  content_archive:       { en: 'Earlier market reads', ko: '지난 시황 보기' },
-  content_about:         { en: 'About the briefing', ko: '브리핑 소개' },
-  // Live status strip (hero) — fed by /health every 60s
-  live_regime:        { en: 'Regime',             ko: '레짐' },
-  live_signals:       { en: 'Per-symbol engine', ko: '종목 판단 엔진' },
-  live_tools:         { en: 'MCP Tools',          ko: 'MCP 툴' },
-  live_meta_loading: {
-    en: 'Live values from <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> (JSON)',
-    ko: '실시간 값 출처: <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> (JSON)'
-  },
-  live_meta_offline:  { en: 'offline',            ko: '오프라인' },
-  connect_label:      { en: 'Connect via MCP',    ko: 'MCP로 연결' },
-  connect_meta:       { en: 'Claude Desktop config · no API key · free 1,500 calls/day', ko: 'Claude Desktop 설정 · API 키 불필요 · 하루 1,500회 무료' },
-  connect_url_label:  { en: 'Remote URL — Claude.ai / ChatGPT connectors, Cursor, VS Code:', ko: '원격 URL — Claude.ai·ChatGPT 커넥터, Cursor, VS Code:' },
-  connect_copy:       { en: 'Copy config',        ko: '설정 복사' },
-  connect_copy_url:   { en: 'Copy URL',           ko: 'URL 복사' },
-  connect_copy_done:  { en: 'Copied ✓',           ko: '복사됨 ✓' },
-  connect_copy_fail:  { en: 'Failed',             ko: '실패' },
-};
+// 첫 화면: 언어 전환, 지금 상태(/health), 최신 브리핑(latest.json), 복사 단추.
+// 밖에서 온 값은 textContent 로만 넣는다. 못 읽은 값은 비우거나 '확인 지연'으로 두고, 나머지 화면은 그대로 보인다.
+var home = (function () {
+  var doc = document, root = doc.documentElement;
+  var BLOG = 'https://blog.felpra.ai/', HEALTH = 'https://api.felpra.ai/health';
+  var POLL = 60000, GRACE = 5 * POLL, FRESH = 6 * 3600000;       // 1분마다 확인, 마지막 정상값은 5분까지, 국면은 6시간까지 새것
+  var TITLES = { en: 'FELPRA — Markets read by cat analysts, every judgment on the record', ko: 'FELPRA — 고양이 애널리스트가 읽는 시장, 모든 판단은 기록으로' };
+  var REGIME = { risk_off: ['Risk-off', '위험회피'], neutral: ['Neutral', '중립'], risk_on: ['Risk-on', '위험선호'] };
+  var SIDE = { extreme_bearish: 0, bearish: 0, sideways_bearish: 0, neutral: 1, sideways_bullish: 2, bullish: 2, extreme_bullish: 2 };
+  var health = null, goodAt = 0, tried = false, issue = null;
 
-const HERO_TEXT = {
-  en: 'While AI reads the markets,\ngo experience the world.',
-  ko: 'AI가 시장을 읽는 동안,\n당신은 세상을 경험하러 떠나라.'
-};
-
-// localStorage can throw (blocked site data / private mode) — never let that kill the page.
-function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
-function lsSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function t(key){ const e = I18N[key]; return e ? (e[currentLang] || e.en) : key; }
-
-let currentLang = document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en';  // chosen by oqz:boot
-
-// ═══ Blog links — blog.felpra.ai has a full /en/ mirror (home, categories, rss).
-//     data-blog-path='' → home, 'briefing/' → section, 'rss.xml' → feed.
-//     data-blog-single = page without an /en/ twin (e.g. /about) — same URL in both languages.
-const BLOG_BASE = 'https://blog.felpra.ai/';
-function updateBlogLinks(lang) {
-  document.querySelectorAll('a[data-blog-path]').forEach(a => {
-    const prefix = (lang === 'en' && !a.hasAttribute('data-blog-single')) ? 'en/' : '';
-    a.href = BLOG_BASE + prefix + a.dataset.blogPath;
-  });
-}
-
-function setLang(lang) {
-  currentLang = lang;
-  lsSet('oqz-lang', lang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.lang = lang === 'ko' ? 'ko' : 'en';
-  document.getElementById('langEn').classList.toggle('active', lang === 'en');
-  document.getElementById('langKo').classList.toggle('active', lang === 'ko');
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (I18N[key] && I18N[key][lang]) {
-      el.innerHTML = I18N[key][lang].replace(/\n/g, '<br>');
-    }
-  });
-
-  // Blog links follow the site language (EN → blog /en/ mirror)
-  updateBlogLinks(lang);
-
-  // Re-run hero typing (initial run is scheduled below, after the loader)
-  if (window.__heroStarted) runHeroTyping();
-
-  // Live strip / status rows carry language-dependent text
-  if (typeof window.__rerenderLive === 'function') window.__rerenderLive();
-
-  // Re-render character grid with new language
-  if (typeof window.__renderCharGrid === 'function') window.__renderCharGrid();
-
-  // Re-run chat if visible
-  if (window.__chatStarted) {
-    const body = document.getElementById('chatBody');
-    if (body) { body.innerHTML = ''; window.__chatStarted = false; }
-    // will re-trigger via observer
-    const panel = document.getElementById('chatPanel');
-    if (panel && window.chatObs) window.chatObs.observe(panel);
+  function $(id) { return doc.getElementById(id); }
+  function ko() { return root.getAttribute('data-lang') === 'ko'; }
+  function t(en, kr) { return ko() ? kr : en; }
+  function put(id, text, state) {
+    var el = $(id);
+    el.textContent = text;
+    if (state) el.setAttribute('data-s', state); else el.removeAttribute('data-s');
   }
-}
-
-// ═══ Loading ═══
-(function(){
-  const fill=document.getElementById('loaderFill'),pct=document.getElementById('loaderPct'),loader=document.getElementById('loader');
-  if (REDUCED_MOTION) { loader.remove(); return; }
-  let p=0;const msgs=['connecting...','loading modules...','initializing agents...','ready.'];
-  const iv=setInterval(()=>{p+=Math.floor(Math.random()*18)+8;if(p>100)p=100;fill.style.width=p+'%';pct.dataset.msg=msgs[Math.min(Math.floor(p/30),3)];if(p>=100){clearInterval(iv);setTimeout(()=>{loader.classList.add('done');setTimeout(()=>loader.remove(),600)},300)}},140);
-})();
-
-// ═══ Hero typing ═══
-let heroTypingTimer = null;
-function runHeroTyping(){
-  window.__heroStarted = true;
-  if (heroTypingTimer) { clearTimeout(heroTypingTimer); heroTypingTimer = null; }
-  const text = HERO_TEXT[currentLang];
-  const el = document.getElementById('heroTyping');
-  if (!el) return;
-  if (REDUCED_MOTION) { el.innerHTML = text.replace(/\n/g,'<br>'); return; }
-  let i=0;
-  function type(){
-    if(i<=text.length){
-      el.innerHTML=text.slice(0,i).replace(/\n/g,'<br>');
-      i++;
-      heroTypingTimer=setTimeout(type,text[i-1]==='\n'?300:80);
-    }
+  // 한국 시각. 예: 12월 26일 01:44 / Dec 26, 01:44 KST
+  function kst(ms) {
+    var s = new Intl.DateTimeFormat(ko() ? 'ko-KR' : 'en-US', { timeZone: 'Asia/Seoul', month: ko() ? 'long' : 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ms);
+    return ko() ? s : s + ' KST';
   }
-  type();
-}
-setTimeout(runHeroTyping, 1000);
-
-// ═══ Scroll progress ═══
-window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;document.getElementById('progressFill').style.width=(max>0?h.scrollTop/max*100:0)+'%'},{passive:true});
-
-// ═══ Reveal ═══
-const revealObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
-window.addEventListener('beforeprint',()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')));
-
-// ═══ Counter — static HTML already holds the final value (crawlers / no-JS); animate up to it ═══
-const cobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,target=parseInt(el.dataset.target,10),suffix=el.dataset.suffix||'';let cur=0;const step=Math.max(1,Math.floor(target/40));const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=cur.toLocaleString('en-US')+suffix},30);cobs.unobserve(el)}})},{threshold:.5});
-if (!REDUCED_MOTION) document.querySelectorAll('.stat-value[data-target]').forEach(el=>cobs.observe(el));
-
-// ═══ Characters — shared by the Team grid (here) and the chat (module below).
-//     Kept in the classic script so the grid still renders if the chat's CDN import fails.
-//     Names follow the character registry (llm_factory/characters/registry.py); EN names are breed nicknames,
-//     except the tiger chair and the crow, whose EN names are their KO names romanized (범/Beom, 까우/Kkau — renamed 2026-11-25).
-const CHARS = {
-  orchestrator: { nick:{en:'Beom',ko:'범'},          color:'#ef4444', role:{en:'Orchestrator',ko:'오케스트레이터'},        img:'images/opt/agents/qaz.webp', avatar:'images/opt/avatars/qaz.webp' },
-  crypto:       { nick:{en:'Bengal',ko:'벵갈'},      color:'#F59E0B', role:{en:'Crypto',ko:'코인'},                       img:'images/opt/agents/bengal.webp', avatar:'images/opt/avatars/bengal.webp' },
-  kr_stock:     { nick:{en:'Kosho',ko:'코숏'},     color:'#FB923C', role:{en:'KR Stocks',ko:'국내 주식'},               img:'images/opt/agents/kosot.webp', avatar:'images/opt/avatars/kosot.webp' },
-  us_stock:     { nick:{en:'Maine',ko:'멘쿤'},       color:'#3B82F6', role:{en:'US Stocks',ko:'미국 주식'},               img:'images/opt/agents/mecoon.webp', avatar:'images/opt/avatars/mecoon.webp' },
-  commodity:    { nick:{en:'Noel',ko:'노웰'},        color:'#10B981', role:{en:'Commodity / Inflation',ko:'원자재/인플레'}, img:'images/opt/agents/nowel.webp', avatar:'images/opt/avatars/nowel.webp' },
-  forex:        { nick:{en:'Siam',ko:'샤암'},        color:'#06B6D4', role:{en:'Forex / Liquidity',ko:'외환/유동성'},     img:'images/opt/agents/siam.webp', avatar:'images/opt/avatars/siam.webp' },
-  bond:         { nick:{en:'Brit',ko:'브숏'},        color:'#64748B', role:{en:'Bond / Credit',ko:'채권/신용'},           img:'images/opt/agents/bsot.webp', avatar:'images/opt/avatars/bsot.webp' },
-  news:         { nick:{en:'Ruble',ko:'러블'},       color:'#8B5CF6', role:{en:'News & Events',ko:'뉴스/이벤트'},         img:'images/opt/agents/ruble.webp', avatar:'images/opt/avatars/ruble.webp' },
-  crow:         { nick:{en:'Kkau',ko:'까우'},        color:'#4338CA', role:{en:'Pattern Watch',ko:'패턴 탐지'},          img:'images/opt/agents/kkamagwi.webp', avatar:'images/opt/avatars/kkamagwi.webp' },
-};
-window.OQZ_CHARS = CHARS;
-
-function renderCharGrid() {
-  const grid = document.getElementById('charGrid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  const lang = currentLang;
-  for (const c of Object.values(CHARS)) {
-    const card = document.createElement('div');
-    card.className = 'char-card';
-    const gNick = c.nick[lang] || c.nick.en;
-    const delay = (Math.random() * -3).toFixed(2);
-    const dur = (2.5 + Math.random() * 1.5).toFixed(2);
-    card.innerHTML = `<img src="${c.img}" alt="${gNick} — ${c.role.en}" width="140" height="140" loading="lazy" decoding="async" style="border:2px solid ${c.color}33;animation-delay:${delay}s;animation-duration:${dur}s"><div class="name" style="color:${c.color}">${gNick}</div><div class="role">${c.role[lang]||c.role.en}</div>`;
-    card.onmouseenter = () => { card.querySelector('img').style.borderColor=c.color+'80'; card.style.boxShadow=`0 0 12px ${c.color}20`; };
-    card.onmouseleave = () => { card.querySelector('img').style.borderColor=c.color+'33'; card.style.boxShadow=''; };
-    grid.appendChild(card);
-  }
-}
-window.__renderCharGrid = renderCharGrid;
-
-// ═══ Init lang ═══
-setLang(currentLang);
-
-// ═══ Live Status — polls /health every 60s; also drives the "● live" rows in #status ═══
-(function(){
-  const HEALTH_URL      = 'https://api.felpra.ai/health';
-  const POLL_MS         = 60000;
-  const FAIL_GRACE_MS   = 5 * POLL_MS;          // keep the last good values for 5 minutes
-  const REGIME_FRESH_MS = 6 * 3600 * 1000;      // same 6h budget as the admin freshness probe
-
-  const $ = id => document.getElementById(id);
-  const stripPill = $('liveStripPill');
-  if (!stripPill) return;
-
-  let last = null;          // last good /health payload
-  let lastGoodAt = 0;
-  let offline = false;
-
-  function ago(iso){
-    const ts = Date.parse(iso || '');
-    if (isNaN(ts)) return { ms: Infinity, text: '—' };
-    const ms = Math.max(0, Date.now() - ts);
-    const s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60);
-    const ko = currentLang === 'ko';
-    const text = s < 60 ? (ko ? s + '초 전' : s + 's ago')
-               : m < 60 ? (ko ? m + '분 전' : m + 'm ago')
-               : (ko ? h + '시간 전' : h + 'h ago');
-    return { ms, text };
+  function asOf(ms) { return ms ? t('As of ' + kst(ms) + '.', kst(ms) + ' 기준.') : ''; }
+  function ago(ms) {
+    var m = Math.max(0, Math.floor((Date.now() - ms) / 60000)), h = Math.floor(m / 60);
+    if (m < 1) return t('updated just now', '방금 갱신');
+    if (h < 1) return t('updated ' + m + ' min ago', m + '분 전 갱신');
+    return t('updated ' + h + ' h ago', h + '시간 전 갱신');
   }
 
-  function setRow(key, state, detail){
-    const row = document.querySelector('.status-item[data-status="' + key + '"]');
-    if (!row) return;
-    const cls = { active: 'active', delayed: 'delayed', offline: 'offline', unknown: 'planned' }[state];
-    row.querySelector('.status-dot').className = 'status-dot ' + cls;
-    const badge = row.querySelector('.status-badge');
-    badge.className = 'status-badge ' + cls;
-    badge.textContent = state.toUpperCase();
-    const det = row.querySelector('.status-detail');
-    if (det) det.textContent = detail || '';
-  }
-
-  function render(){
-    const ko = currentLang === 'ko';
-    if (offline || !last) {
-      if (!offline) return;                     // first fetch still pending — keep static HTML
-      stripPill.classList.remove('degraded');
-      stripPill.classList.add('error');
-      $('liveStripPillText').textContent = 'OFFLINE';
-      $('liveMeta').textContent = t('live_meta_offline');
-      // /health is served by the MCP process itself: unreachable ⇒ MCP is down,
-      // the engines behind it are simply unobservable from here.
-      setRow('mcp', 'offline', '');
-      ['regime', 'ledger'].forEach(k => setRow(k, 'unknown', ''));
+  function showHealth() {
+    var d = health, late = d && Date.now() - goodAt > GRACE;
+    var delayed = t('Delayed', '확인 지연');
+    if (!d) {
+      if (!tried) return;                                          // 첫 응답을 기다리는 동안은 —
+      put('nowServer', delayed);
+      ['stRegime', 'stLedger', 'stMcp', 'stServe'].forEach(function (id) { put(id, delayed); });
+      put('leanAt', t('Current values could not be read.', '지금은 값을 읽지 못했습니다.'));
       return;
     }
-    const d = last;
-    stripPill.classList.remove('error', 'degraded');
-    if (d.degraded) stripPill.classList.add('degraded');
-    $('liveStripPillText').textContent = d.degraded ? 'DEGRADED' : 'LIVE';
+    var regime = d.regime || {}, name = REGIME[regime.overall], seen = Date.parse(regime.updated_at) || 0;
+    var fine = d.status === 'live' && d.serving_ok === true && d.degraded !== true;
+    var tools = typeof d.tools_count === 'number' ? d.tools_count : null;
+    put('nowRegime', name ? name[ko() ? 1 : 0] : '—');
+    put('nowTools', tools === null ? '—' : t(String(tools), tools + '개'));
+    put('nowServer', late ? delayed : fine ? t('OK', '정상') : t('Checking', '점검 중'));
+    put('nowAt', asOf(Date.parse(d.timestamp)));
 
-    const regime = (d.regime && d.regime.overall) || '—';
-    $('liveRegime').textContent = String(regime).replace(/_/g, '-').toUpperCase();
-    // [12-19] 옛 시그널 엔진은 12-11 에 멈췄다 — /health 는 그 엔진의 시그널 수(0)와 시장별 전환 표지(retired_markets ·
-    //   successor)를 낸다. 위치지도 회차 시각은 /health 에 없어 여기서는 엔진 이름만 보인다.
-    const ret = (d.signals && d.signals.retired_markets) || {};
-    const onMap = Object.values(ret).filter(r => r && r.successor === 'position_map').length >= 3;
-    $('liveSignals').textContent = onMap ? (ko ? '위치지도' : 'POSITION MAP') : '—';
-    $('liveTools').textContent = String(d.tools_count || '—');
+    var areas = regime.categories || {};
+    doc.querySelectorAll('#lean tr[data-area]').forEach(function (tr) {
+      var side = SIDE[areas[tr.getAttribute('data-area')]];
+      tr.querySelectorAll('td').forEach(function (td, i) {
+        var on = i === side;
+        td.className = on ? 'on' + (i === 0 ? ' dn' : i === 2 ? ' up' : '') : '';
+        if (on) td.setAttribute('aria-label', t('Yes', '해당')); else td.removeAttribute('aria-label');
+      });
+    });
+    put('leanAt', asOf(seen));
 
-    const reg = ago(d.regime && d.regime.updated_at);
-    $('liveMeta').textContent = reg.ms === Infinity
-      ? (ko ? '데이터 대기' : 'awaiting data')
-      : (ko ? '레짐 실행 ' : 'regime run ') + reg.text;
-
-    setRow('regime', reg.ms <= REGIME_FRESH_MS ? 'active' : 'delayed',
-      String(regime).replace(/_/g, '-').toUpperCase() + ' · ' + reg.text);
-
-    setRow('ledger', d.predictions ? 'active' : 'delayed', ko ? '기록 중' : 'recording');
-
-    setRow('mcp', d.degraded ? 'delayed' : 'active',
-      ko ? '툴 ' + (d.tools_count || '—') + '개' : (d.tools_count || '—') + ' tools');
-  }
-  window.__rerenderLive = render;
-
-  async function tick(){
-    try {
-      const ctrl = new AbortController();
-      const to = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(HEALTH_URL, { signal: ctrl.signal, cache: 'no-store' });
-      clearTimeout(to);
-      if (!res.ok) throw new Error('http ' + res.status);
-      const j = await res.json();
-      if (!j || typeof j !== 'object') throw new Error('bad payload');
-      last = j; lastGoodAt = Date.now(); offline = false;
-    } catch (e) {
-      if (Date.now() - lastGoodAt > FAIL_GRACE_MS) offline = true;
-    }
-    render();
+    var fresh = seen && Date.now() - seen < FRESH, ledger = d.predictions && typeof d.predictions.active_count === 'number';
+    put('stRegime', late ? delayed : fresh ? t('Running', '가동 중') : t('Late', '갱신 늦음'), late ? '' : fresh ? 'ok' : 'bad');
+    put('stRegimeMore', seen ? ago(seen) : '');
+    put('stLedger', late ? delayed : ledger && fine ? t('Recording', '기록 중') : t('Checking', '점검 중'), late ? '' : ledger && fine ? 'ok' : 'bad');
+    put('stMcp', late ? delayed : d.status === 'live' ? t('Running', '가동 중') : t('Checking', '점검 중'), late ? '' : d.status === 'live' ? 'ok' : 'bad');
+    put('stMcpMore', tools === null ? '' : t(tools + ' tools', '도구 ' + tools + '개'));
+    put('stServe', late ? delayed : fine ? t('OK', '정상') : t('Checking', '점검 중'), late ? '' : fine ? 'ok' : 'bad');
+    put('stServeMore', d.version ? t('version ', '버전 ') + d.version : '');
+    put('stAt', asOf(goodAt));
   }
 
-  tick();
-  setInterval(tick, POLL_MS);
+  function poll() {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 8000);
+    fetch(HEALTH, { signal: stop.signal, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('health ' + r.status); return r.json(); })
+      .then(function (d) { health = d; goodAt = Date.now(); })
+      .catch(function (e) { console.warn('상태를 읽지 못했습니다. 1분 뒤 다시 확인합니다:', e.message); })
+      .then(function () { clearTimeout(timer); tried = true; showHealth(); });
+  }
+
+  function showIssue() {
+    if (!issue) return;
+    var l = ko() ? 'ko' : 'en', day = /(20[0-9]{2})-([0-9]{2})-([0-9]{2})-(am|pm)/.exec(issue.url[l]);
+    $('issue').href = issue.url[l];
+    $('issueTitle').querySelectorAll('[data-l]').forEach(function (s) { s.textContent = issue.title[s.getAttribute('data-l')]; });
+    if (day) {
+      var d = Date.UTC(+day[1], day[2] - 1, +day[3]);
+      $('issueNo').textContent = new Intl.DateTimeFormat(ko() ? 'ko-KR' : 'en-US', { timeZone: 'UTC', month: ko() ? 'long' : 'short', day: 'numeric', weekday: 'long' }).format(d) + ' ' + (day[4] === 'am' ? t('morning', '오전') : t('afternoon', '오후'));
+    } else $('issueNo').textContent = issue.no;
+  }
+
+  function copy(btn) {
+    var src = $(btn.getAttribute('data-copy')), said = $('copied');
+    var text = (src.querySelector('[data-l="' + (ko() ? 'ko' : 'en') + '"]') || src).textContent;
+    var done = function (ok) {
+      var words = ok ? ['Copied', '복사했습니다'] : ['Press and hold to copy', '길게 눌러 복사해 주세요'];
+      if (!ok) { var r = doc.createRange(); r.selectNodeContents(src); getSelection().removeAllRanges(); getSelection().addRange(r); }
+      btn.querySelectorAll('[data-l]').forEach(function (s) {
+        if (!s.hasAttribute('data-was')) s.setAttribute('data-was', s.textContent);
+        s.textContent = words[s.getAttribute('data-l') === 'ko' ? 1 : 0];
+      });
+      said.textContent = words[ko() ? 1 : 0];
+      clearTimeout(btn.back);
+      btn.back = setTimeout(function () {
+        btn.querySelectorAll('[data-was]').forEach(function (s) { s.textContent = s.getAttribute('data-was'); });
+        said.textContent = '';
+      }, 2000);
+    };
+    if (!navigator.clipboard) { done(false); return; }
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function (e) { console.warn('복사하지 못했습니다:', e.message); done(false); });
+  }
+
+  function start() {
+    doc.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b); }); });
+    poll();
+    setInterval(function () { if (!doc.hidden) poll(); }, POLL);
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden && Date.now() - goodAt > POLL) poll(); });
+    fetch(BLOG + 'latest.json')
+      .then(function (r) { if (!r.ok) throw new Error('latest.json ' + r.status); return r.json(); })
+      .then(function (d) { issue = d.briefing; showIssue(); })
+      .catch(function (e) { console.warn('최신 호를 읽지 못해 브리핑 목록으로 잇습니다:', e.message); });
+  }
+  return { titles: TITLES, show: function () { showHealth(); showIssue(); }, start: start };
 })();
 
-// ═══ Copy buttons (MCP config + remote URL) ═══
-document.querySelectorAll('.connect-copy[data-copy-target]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const src = document.getElementById(btn.dataset.copyTarget);
-    const text = src ? src.textContent : '';
-    const key = btn.dataset.i18n;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (!ok) throw new Error('execCommand copy failed');
-      }
-      btn.textContent = t('connect_copy_done');
-      btn.classList.add('copied');
-    } catch (e) {
-      btn.textContent = t('connect_copy_fail');
-    }
-    setTimeout(() => { btn.textContent = t(key); btn.classList.remove('copied'); }, 2000);
-  });
-});
-</script>
-
-<!-- Module: Pretext + Chat -->
-<script type="module">
-// Pretext measures bubble height before typing. It's loaded from a CDN, so never let it block the
-// chat: if the import fails or hangs, bubbles are measured with a hidden DOM clone instead.
-let pretext = null;
-try {
-  pretext = await Promise.race([
-    import('https://esm.sh/@chenglou/pretext@0.0.3'),
-    new Promise((_, rej) => setTimeout(() => rej(new Error('pretext import timeout')), 4000)),
-  ]);
-} catch (e) {
-  console.warn('[felpra] pretext unavailable — using DOM measurement', e);
+function setLang(lang) {
+  var root = document.documentElement;
+  root.setAttribute('data-lang', lang);
+  root.lang = lang;
+  try { localStorage.setItem('oqz-lang', lang); } catch (e) {}
+  document.title = home.titles[lang];
+  home.show();
 }
-
-const CHARS = window.OQZ_CHARS;
-
-// ═══ Message pool: each slot has multiple variants, one picked at random per visit ═══
-// Claims here must match what the system actually does (coverage, cadence, verification status).
-const POOL = {
-  // --- Opening ---
-  opening: [
-    { who:'orchestrator', en:'Alright everyone, we have a visitor. Let\'s introduce ourselves — who we are and what we do. Keep it real.', ko:'자 모두 집합. 방문자 왔으니까 우리가 누구고 뭘 하는 시스템인지 각자 소개해보자. 자연스럽게.' },
-    { who:'orchestrator', en:'Team, someone\'s checking us out. Quick round — tell them what you do and why it matters.', ko:'팀, 누가 우리를 보고 있어. 한 바퀴 돌면서 각자 뭘 하는지, 왜 중요한지 얘기해봐.' },
-    { who:'orchestrator', en:'New visitor just arrived. Let\'s give them the full picture — from macro all the way down to individual stocks.', ko:'새 방문자가 왔어. 매크로부터 개별 종목까지, 우리 시스템 전체를 보여주자.' },
-    { who:'orchestrator', en:'Heads up — we\'re being watched. Everyone introduce your role. Don\'t hold back.', ko:'주목. 우릴 지켜보고 있어. 각자 역할을 소개해. 아끼지 말고.' },
-    { who:'orchestrator', en:'Someone wants to know what FELPRA does. Let\'s show them — each of you, explain your domain.', ko:'누군가 FELPRA가 뭐 하는지 알고 싶어해. 각자 맡은 영역을 설명해봐.' },
-  ],
-  // --- US Stock ---
-  us_stock_intro: [
-    { who:'us_stock', en:'I\'m in charge of US equities. I track the S&P 500 <span class="hl" style="color:#3B82F6">from the open to the close</span>. When the market regime shifts, I call it, and the call goes on the record.', ko:'난 미국 주식 전담이야. S&P 500을 <span class="hl" style="color:#3B82F6">개장부터 마감까지</span> 추적해. 시장 국면이 바뀌면 짚어내고, 그 판단은 기록으로 남아.' },
-    { who:'us_stock', en:'US market is my battlefield. The whole S&P 500, <span class="hl" style="color:#3B82F6">read side by side</span>, every single trading session. I don\'t sleep when New York is open.', ko:'미국 시장이 내 전쟁터야. S&P 500을 매 거래 세션마다 <span class="hl" style="color:#3B82F6">나란히 놓고 읽어</span>. 뉴욕이 열려 있는 한 난 안 자.' },
-    { who:'us_stock', en:'I cover the whole S&P 500, from the mega-caps on down. <span class="hl" style="color:#3B82F6">Regime detection</span> is my specialty — trending, ranging or turning volatile, I read which one we\'re in.', ko:'S&P 500 전체를 봐. 초대형주부터 끝까지. <span class="hl" style="color:#3B82F6">레짐 감지</span>가 내 특기야. 지금이 추세장인지, 횡보장인지, 변동성이 커지는 중인지 읽어내.' },
-    { who:'us_stock', en:'Every day the US market opens, I\'m already running. <span class="hl" style="color:#3B82F6">Continuous analysis</span> across the full S&P universe — momentum, trend, volatility.', ko:'매일 미국 시장이 열리면 난 이미 돌아가고 있어. S&P 전 종목에 대한 <span class="hl" style="color:#3B82F6">연속 분석</span>. 모멘텀, 추세, 변동성을 추적해.' },
-    { who:'us_stock', en:'I cover the biggest equity market on the planet. <span class="hl" style="color:#3B82F6">Full S&P 500 coverage</span>. When something moves, I see it — and I figure out if it\'s noise or a real regime shift.', ko:'지구상에서 가장 큰 주식 시장을 커버해. <span class="hl" style="color:#3B82F6">S&P 500 전수 분석</span>. 뭔가 움직이면 난 보여. 그리고 그게 노이즈인지 진짜 국면 전환인지 판단해.' },
-  ],
-  // --- KR Stock ---
-  kr_stock_intro: [
-    { who:'kr_stock', en:'Korean stocks are my domain — KOSPI and KOSDAQ. I specialize in <span class="hl" style="color:#d4a853">regime detection</span>, figuring out whether the market is trending, ranging, or about to turn volatile.', ko:'국내 주식은 내 영역이야. KOSPI랑 KOSDAQ. 내 전문은 <span class="hl" style="color:#d4a853">레짐 감지</span>야. 지금 시장이 추세장인지, 횡보장인지, 아니면 변동성이 터지려는 건지.' },
-    { who:'kr_stock', en:'I handle the Korean market end-to-end. <span class="hl" style="color:#d4a853">Understanding market context</span> is everything here — a strategy that works in a trending market will fail in a sideways one.', ko:'국내 시장은 처음부터 끝까지 내가 맡아. <span class="hl" style="color:#d4a853">시장 맥락을 이해하는 게</span> 여기선 전부야. 추세장에서 먹히는 전략이 횡보장에서는 망하거든.' },
-    { who:'kr_stock', en:'KOSPI, KOSDAQ — I read the pulse of Korea\'s markets. My focus is <span class="hl" style="color:#d4a853">classifying the current regime</span> so the right approach is applied at the right time.', ko:'KOSPI, KOSDAQ. 한국 시장의 맥박을 읽어. 내 핵심은 <span class="hl" style="color:#d4a853">현재 레짐을 분류</span>해서 적시에 맞는 접근법을 적용하는 거야.' },
-    { who:'kr_stock', en:'Korean equities are unique — they react to global flows differently. I track <span class="hl" style="color:#d4a853">local regime patterns</span> that only make sense in the Korean context.', ko:'한국 주식은 특이해. 글로벌 흐름에 대한 반응이 달라. 한국 맥락에서만 의미 있는 <span class="hl" style="color:#d4a853">로컬 레짐 패턴</span>을 추적하지.' },
-    { who:'kr_stock', en:'I\'m the Korea specialist. Every session I\'m reading whether it\'s a <span class="hl" style="color:#d4a853">trend day or a chop day</span>, and making sure the system responds accordingly.', ko:'난 한국 전문가야. 매 세션마다 오늘이 <span class="hl" style="color:#d4a853">추세일인지 횡보일인지</span> 읽고, 시스템이 그에 맞게 반응하도록 해.' },
-  ],
-  // --- Crypto ---
-  crypto_intro: [
-    { who:'crypto', en:'Crypto market never closes, so neither do I. I read the <span class="hl" style="color:#d4a853">position map around the clock</span> for the coins we track on Bithumb, whatever the market throws at me.', ko:'코인 시장은 절대 안 닫아. 그러니까 나도 절대 안 쉬어. 빗썸에서 추적하는 코인의 <span class="hl" style="color:#d4a853">위치지도를 24시간</span> 읽어. 시장이 뭘 던지든 다시 판독하지.' },
-    { who:'crypto', en:'24 hours, 7 days, 365 days. That\'s my schedule. While other markets sleep, I\'m still tracking <span class="hl" style="color:#d4a853">crypto price action</span> and updating the position map.', ko:'24시간, 7일, 365일. 그게 내 스케줄이야. 다른 시장이 잘 때도 난 <span class="hl" style="color:#d4a853">코인 가격 움직임</span>을 추적하고 위치지도를 새로 고쳐.' },
-    { who:'crypto', en:'Crypto is chaos — and I love it. <span class="hl" style="color:#d4a853">Non-stop monitoring</span>, four roles read every cycle, and no closing bell. The market doesn\'t rest, so I don\'t either.', ko:'코인은 카오스야. 그리고 난 그게 좋아. <span class="hl" style="color:#d4a853">멈추지 않는 모니터링</span>, 회차마다 읽는 네 역할, 마감 없음. 시장이 안 쉬니까 나도 안 쉬어.' },
-    { who:'crypto', en:'I handle digital assets — Bitcoin, Ethereum, altcoins. The <span class="hl" style="color:#d4a853">always-on nature of crypto</span> means I need to be faster and more adaptive than anyone else on the team.', ko:'디지털 자산을 담당해. 비트코인, 이더리움, 알트코인. <span class="hl" style="color:#d4a853">코인의 항시 운영 특성</span> 때문에 팀에서 누구보다 빠르고 적응력이 좋아야 해.' },
-    { who:'crypto', en:'The crypto market is my playground. <span class="hl" style="color:#d4a853">Round-the-clock analysis</span> — some of the biggest moves happen at 3am on a Sunday, and somebody has to be watching.', ko:'코인 시장은 내 놀이터야. <span class="hl" style="color:#d4a853">24시간 분석</span>. 큰 움직임이 일요일 새벽 3시에 나오기도 하거든. 누군가는 지켜봐야지.' },
-  ],
-  // --- Bond ---
-  bond_intro: [
-    { who:'bond', en:'I watch the bond market — yield curves, credit spreads, sovereign risk. These are the <span class="hl" style="color:#6b9fc9">macro risk signals</span> that tell you whether the world is in risk-on or risk-off mode.', ko:'채권 시장을 감시해. 수익률 커브, 신용 스프레드, 국가 리스크. 세상이 risk-on인지 risk-off인지 알려주는 <span class="hl" style="color:#6b9fc9">매크로 리스크 시그널</span>이야.' },
-    { who:'bond', en:'Bonds are the foundation. When <span class="hl" style="color:#6b9fc9">credit conditions tighten</span>, everything else feels it. I read those signals so every desk on the team sees the credit backdrop.', ko:'채권이 기초야. <span class="hl" style="color:#6b9fc9">신용 조건이 긴축</span>되면 나머지가 다 영향을 받아. 그 시그널을 읽어서 팀 전체가 신용 환경을 같이 보게 해.' },
-    { who:'bond', en:'I\'m the team\'s risk gauge. <span class="hl" style="color:#6b9fc9">Bond markets often price risk early</span> — I track whether that holds, and every macro-to-market call I make gets scored later.', ko:'난 팀의 리스크 계기판이야. <span class="hl" style="color:#6b9fc9">채권 시장은 리스크를 먼저 반영하곤 해</span>. 그게 정말 맞는지 추적하고, 내 거시→시장 예측은 전부 나중에 채점돼.' },
-    { who:'bond', en:'Yield curves, T-bills to long bonds, high-yield vs investment-grade — I track the signals most equity traders ignore. That\'s <span class="hl" style="color:#6b9fc9">context a stock screen leaves out</span>.', ko:'수익률 커브, 단기채부터 장기채, 하이일드 대 투자등급. 대부분의 주식 트레이더가 무시하는 시그널을 추적해. <span class="hl" style="color:#6b9fc9">주식 화면엔 안 나오는 맥락</span>이지.' },
-    { who:'bond', en:'The bond market is the world\'s biggest. I read its movements to understand <span class="hl" style="color:#6b9fc9">the macro backdrop</span> that every other market trades against.', ko:'채권 시장은 세계 최대 규모야. 그 움직임을 읽어서 다른 모든 시장이 거래하는 <span class="hl" style="color:#6b9fc9">매크로 배경</span>을 이해해.' },
-  ],
-  // --- Forex ---
-  forex_intro: [
-    { who:'forex', en:'Forex and global liquidity are mine. I track <span class="hl" style="color:#5cb85c">where the money is flowing</span> around the world and what that means for every other asset class.', ko:'외환이랑 글로벌 유동성은 내 담당이야. <span class="hl" style="color:#5cb85c">돈이 세계 어디로 흐르는지</span> 추적하고, 그게 다른 자산군에 뭘 의미하는지 읽어.' },
-    { who:'forex', en:'Currencies tell a story that stocks can\'t. <span class="hl" style="color:#5cb85c">Capital flows across borders</span> reveal what\'s really happening in the global economy. That\'s my job — reading the flow.', ko:'통화는 주식이 못 하는 이야기를 해. <span class="hl" style="color:#5cb85c">국경을 넘는 자본 흐름</span>이 글로벌 경제에서 진짜 무슨 일이 벌어지는지 보여줘. 그 흐름을 읽는 게 내 일이야.' },
-    { who:'forex', en:'I monitor the dollar index, yen, euro, won and yuan — <span class="hl" style="color:#5cb85c">every major FX move</span> gets factored into our regime analysis. Currency is the backbone of global finance.', ko:'달러 인덱스, 엔, 유로, 원, 위안을 모니터링해. <span class="hl" style="color:#5cb85c">모든 주요 외환 움직임</span>이 레짐 분석에 반영돼. 통화는 글로벌 금융의 척추야.' },
-    { who:'forex', en:'When the dollar strengthens, emerging markets feel it. When yen weakens, carry trades unwind. I connect <span class="hl" style="color:#5cb85c">FX movements to cross-asset impact</span>.', ko:'달러가 강해지면 이머징이 타격받아. 엔화가 약해지면 캐리 트레이드가 풀려. <span class="hl" style="color:#5cb85c">외환 움직임을 크로스에셋 영향</span>으로 연결하지.' },
-    { who:'forex', en:'Global liquidity conditions are easy to miss. I track <span class="hl" style="color:#5cb85c">cross-border capital movement</span> that can drive regime shifts.', ko:'글로벌 유동성 상황은 놓치기 쉬워. 레짐 전환을 이끌 수 있는 <span class="hl" style="color:#5cb85c">국경 간 자본 이동</span>을 추적하지.' },
-  ],
-  // --- Commodity ---
-  commodity_intro: [
-    { who:'commodity', en:'Gold, crude oil, copper — I monitor the raw materials that drive the real economy. <span class="hl" style="color:#10B981">Inflation signals</span> often show up here before the official data.', ko:'금, 원유, 구리. 실물 경제를 움직이는 원자재를 모니터링해. <span class="hl" style="color:#10B981">인플레이션 시그널</span>은 공식 데이터보다 여기서 먼저 보이곤 해.' },
-    { who:'commodity', en:'When commodity prices move, it\'s the real economy talking. I listen to <span class="hl" style="color:#10B981">what raw materials are saying</span> about inflation, growth, and global demand.', ko:'원자재 가격이 움직이면 실물 경제가 말하는 거야. <span class="hl" style="color:#10B981">원자재가 인플레이션, 성장, 글로벌 수요에 대해 뭘 말하는지</span> 들어.' },
-    { who:'commodity', en:'I\'m the inflation canary. Gold, oil, copper, grains — when these move together, it\'s a <span class="hl" style="color:#10B981">macro signal you can\'t ignore</span>. I make sure the team sees it.', ko:'난 인플레이션의 카나리아야. 금, 원유, 구리, 곡물. 이것들이 함께 움직이면 <span class="hl" style="color:#10B981">무시 못 할 매크로 시그널</span>이지. 팀이 확실히 볼 수 있게 해.' },
-    { who:'commodity', en:'Commodities are the physical layer of finance. <span class="hl" style="color:#10B981">Supply chain stress, energy shocks, food inflation</span> — I watch for these signals and how they spill over into equities.', ko:'원자재는 금융의 물리적 레이어야. <span class="hl" style="color:#10B981">공급망 스트레스, 에너지 쇼크, 식량 인플레이션</span>. 이 시그널들이 주식으로 어떻게 번지는지 지켜봐.' },
-    { who:'commodity', en:'From precious metals to energy to agriculture — I track the <span class="hl" style="color:#10B981">commodities complex</span> and translate price movements into macro context.', ko:'귀금속에서 에너지, 농산물까지. <span class="hl" style="color:#10B981">원자재 전체</span>를 추적하고 가격 움직임을 매크로 맥락으로 번역해.' },
-  ],
-  // --- News (lead-time claims stay UNVERIFIED until they pass testing — don't promise "before prices react") ---
-  news_intro: [
-    { who:'news', en:'I collect market news and the economic calendar around the clock and tag each event: <span class="hl" style="color:#d9534f">priced in, or a surprise?</span> Every tag stays on the record so it can be checked later.', ko:'시장 뉴스랑 경제 캘린더를 24시간 모아서 이벤트마다 태그를 달아. <span class="hl" style="color:#d9534f">시장이 미리 반영했는지, 돌발인지</span>. 그 태그는 전부 기록에 남아서 나중에 검증받아.' },
-    { who:'news', en:'News moves markets — but only some news matters. I try to separate <span class="hl" style="color:#d9534f">signal from noise</span>, and I keep score of how often I get it right.', ko:'뉴스가 시장을 움직여. 하지만 중요한 뉴스만. <span class="hl" style="color:#d9534f">시그널과 노이즈를 가려내려고</span> 하고, 내가 얼마나 맞히는지도 계속 기록해.' },
-    { who:'news', en:'I\'m the team\'s eyes and ears on the outside world. <span class="hl" style="color:#d9534f">Breaking events, policy shifts, surprise data</span> — I bring them into every analysis cycle so the others can weigh them.', ko:'난 팀의 외부 세계에 대한 눈과 귀야. <span class="hl" style="color:#d9534f">속보, 정책 전환, 서프라이즈 데이터</span>. 매 분석 사이클마다 가져와서 다른 친구들이 판단에 반영하게 해.' },
-    { who:'news', en:'Headlines pour in every hour, but only a handful move prices. I look for that <span class="hl" style="color:#d9534f">critical few</span> — and until my hit rate is proven, it\'s labeled unverified. No pretending.', ko:'매시간 헤드라인은 쏟아지지만 가격을 움직이는 건 소수야. 그 <span class="hl" style="color:#d9534f">결정적인 몇 개</span>를 찾고, 내 적중률이 검증되기 전까진 \'미검증\'이라고 그대로 표시해.' },
-    { who:'news', en:'News intelligence is my domain. I <span class="hl" style="color:#d9534f">filter, score, and prioritize</span> market-moving information so it reaches the right agent at the right time.', ko:'뉴스 인텔리전스가 내 영역이야. 시장을 움직이는 정보를 <span class="hl" style="color:#d9534f">필터링, 스코어링, 우선순위화</span>해서 적시에 맞는 에이전트에게 전달해.' },
-  ],
-  // --- Pattern Watch ---
-  crow_intro: [
-    { who:'crow', en:'I watch for volume that <span class="hl" style="color:#818CF8">jumps out of nowhere</span>. If a story isn\'t confirmed, I say it isn\'t.', ko:'난 거래량이 <span class="hl" style="color:#818CF8">갑자기 튀는 곳</span>을 봐. 확인 안 된 얘기는 확인 안 됐다고 말해.' },
-  ],
-  // --- Cross-talk: agents responding to each other ---
-  cross_talk: [
-    { who:'bond', en:'When credit spreads widen, I flag it to Maine and Kosho right away. <span class="hl" style="color:#6b9fc9">Macro sets the backdrop</span> — it doesn\'t overrule their own reads.', ko:'신용 스프레드가 벌어지면 멘쿤이랑 코숏한테 바로 알려. <span class="hl" style="color:#6b9fc9">매크로는 배경을 깔아줄 뿐</span>, 각자의 판단을 덮어쓰진 않아.' },
-    { who:'us_stock', en:'And when Brit flags a risk-off shift, it goes right beside my reading — context I show, not a number I mix in. That\'s how <span class="hl" style="color:#3B82F6">we work as a team</span>, not in silos.', ko:'브숏이 risk-off 전환을 알리면 내 판독 바로 옆에 붙여. 판독에 섞는 숫자가 아니라 같이 보여 주는 맥락이야. 그렇게 <span class="hl" style="color:#3B82F6">우리는 팀으로 일해</span>. 따로따로가 아니라.' },
-    { who:'forex', en:'Same here. When I spot dollar strength, it ripples through everything — stocks, commodities, crypto. <span class="hl" style="color:#5cb85c">Everything is connected</span>.', ko:'나도 마찬가지야. 달러 강세가 보이면 주식, 원자재, 코인 전부에 파급돼. <span class="hl" style="color:#5cb85c">모든 건 연결돼 있어</span>.' },
-    { who:'commodity', en:'Exactly. When oil spikes, I tell everyone — because it changes the <span class="hl" style="color:#10B981">inflation outlook</span> for every market we cover.', ko:'맞아. 원유가 급등하면 모두에게 알려. 왜냐면 우리가 커버하는 모든 시장의 <span class="hl" style="color:#10B981">인플레이션 전망</span>이 바뀌거든.' },
-    { who:'news', en:'And I\'m feeding everyone at the same time. When a <span class="hl" style="color:#d9534f">major event breaks</span>, it lands in every agent\'s context on the next analysis cycle.', ko:'그리고 난 동시에 모두에게 피딩해. <span class="hl" style="color:#d9534f">주요 이벤트가 터지면</span> 다음 분석 사이클에서 모든 에이전트가 그 맥락을 받아.' },
-    { who:'crypto', en:'In crypto, things move fast. Ruble\'s news context and Brit\'s macro read give me <span class="hl" style="color:#d4a853">a wider view</span> than price alone.', ko:'코인에서는 빠르게 움직여. 러블의 뉴스 맥락과 브숏의 매크로 판단 덕분에 <span class="hl" style="color:#d4a853">가격만 볼 때보다 넓게</span> 볼 수 있어.' },
-    { who:'kr_stock', en:'The beauty of this setup is that no agent works alone. <span class="hl" style="color:#d4a853">Cross-market context</span> sits beside every individual reading.', ko:'이 구조의 핵심은 어떤 에이전트도 혼자 일하지 않는다는 거야. <span class="hl" style="color:#d4a853">크로스마켓 맥락</span>이 개별 판독마다 옆에 함께 붙어.' },
-    { who:'us_stock', en:'My readings come with <span class="hl" style="color:#3B82F6">macro, forex, and news context</span> alongside — kept out of the reading itself. Whether it should ever change a call is something we would test first, not assume.', ko:'내 판독엔 <span class="hl" style="color:#3B82F6">매크로, 외환, 뉴스 맥락</span>이 옆에 같이 붙어. 판독 자체엔 섞지 않아. 그게 판단을 바꿔야 하는지는 가정하지 않고 먼저 시험해.' },
-  ],
-  // --- System explanation ---
-  system_explain: [
-    { who:'us_stock', en:'We don\'t boil a symbol down to one score. It is read in <span class="hl" style="color:#3B82F6">four roles</span> — timing, trend, swing and regime — each on its own, and when they disagree you see the disagreement, not an average.', ko:'우리는 종목을 점수 하나로 뭉뚱그리지 않아. 타이밍·추세·스윙·레짐 <span class="hl" style="color:#3B82F6">네 역할</span>을 각각 따로 읽고, 서로 엇갈리면 평균 내지 않고 엇갈린 그대로 보여 줘.' },
-    { who:'kr_stock', en:'Every reading I give carries <span class="hl" style="color:#d4a853">two times</span>: when it was decided, and when its data is from.', ko:'내 판독에는 늘 <span class="hl" style="color:#d4a853">두 시각</span>이 붙어. 언제 판단했는지, 그리고 언제 자료로 판단했는지.' },
-    { who:'crypto', en:'And the rules are <span class="hl" style="color:#d4a853">fixed and versioned</span>. They don\'t re-tune themselves — a new rule means a new version, signed off by a human.', ko:'그리고 규칙은 <span class="hl" style="color:#d4a853">고정돼 있고 판 번호가 붙어</span>. 스스로 고쳐지지 않아. 규칙을 바꾸려면 새 판을 만들고 사람이 승인해.' },
-    { who:'kr_stock', en:'We also adapt to different market hours and regional characteristics. What works for KOSPI might not work for S&P — <span class="hl" style="color:#d4a853">localization matters</span>.', ko:'시장 시간대랑 지역 특성에도 적응해. KOSPI에서 되는 게 S&P에서 안 될 수도 있어. <span class="hl" style="color:#d4a853">현지화가 중요</span>해.' },
-    { who:'us_stock', en:'The pipeline runs <span class="hl" style="color:#3B82F6">continuously</span> — reading regimes, updating the position map, recording predictions and scoring them, around the clock.', ko:'파이프라인은 <span class="hl" style="color:#3B82F6">멈추지 않고</span> 돌아가. 레짐 판독, 위치지도 갱신, 예측 기록과 채점까지 24시간.' },
-  ],
-  // --- Closing ---
-  closing: [
-    { who:'orchestrator', en:'And all of this is available through <span class="hl" style="color:#d4a853">MCP</span> and <span class="hl" style="color:#d4a853">API</span>. Any AI agent can call us directly — regime data, position map readings, market context, and the record behind them. That\'s FELPRA.', ko:'이 모든 게 <span class="hl" style="color:#d4a853">MCP</span>랑 <span class="hl" style="color:#d4a853">API</span>로 제공돼. 어떤 AI 에이전트든 직접 호출 가능. 레짐 데이터, 위치지도 판독, 시장 컨텍스트, 그리고 그 뒤의 기록까지. 그게 FELPRA야.' },
-    { who:'orchestrator', en:'We\'re an <span class="hl" style="color:#d4a853">intelligence layer</span> for AI agents. Connect via MCP or API — and every number comes with a record you can check.', ko:'우리는 AI 에이전트를 위한 <span class="hl" style="color:#d4a853">인텔리전스 레이어</span>야. MCP나 API로 연결하면, 모든 숫자에 확인 가능한 기록이 따라와.' },
-    { who:'orchestrator', en:'Nine agents, three markets, <span class="hl" style="color:#d4a853">one unified intelligence</span>. We cover macro to micro, 24/7. That\'s FELPRA.', ko:'아홉 에이전트, 세 시장, <span class="hl" style="color:#d4a853">하나의 통합 인텔리전스</span>. 매크로부터 마이크로까지, 24/7. 그게 FELPRA야.' },
-    { who:'orchestrator', en:'This isn\'t just data — it\'s <span class="hl" style="color:#d4a853">context-aware market intelligence</span>, hits and misses on the record. Plug into us via MCP or API, and let your AI agents see what we see.', ko:'이건 단순 데이터가 아니야. 맞힌 것도 틀린 것도 기록에 남는 <span class="hl" style="color:#d4a853">맥락 있는 시장 인텔리전스</span>야. MCP나 API로 연결해서 너희 AI 에이전트가 우리가 보는 걸 보게 해.' },
-    { who:'orchestrator', en:'That\'s the team. We watch every market, every asset class, <span class="hl" style="color:#d4a853">every shift in regime</span> — and make it all available through one API. Research, not advice. Welcome to FELPRA.', ko:'이게 우리 팀이야. 모든 시장, 모든 자산군, <span class="hl" style="color:#d4a853">모든 레짐 변화</span>를 감시하고, 하나의 API로 제공해. 투자 자문이 아니라 연구 정보야. FELPRA에 온 걸 환영해.' },
-  ],
-};
-
-// Build chat sequence: pick one random variant from each slot
-function buildChatMessages() {
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  return [
-    pick(POOL.opening),
-    pick(POOL.us_stock_intro),
-    pick(POOL.kr_stock_intro),
-    pick(POOL.crypto_intro),
-    pick(POOL.bond_intro),
-    pick(POOL.forex_intro),
-    pick(POOL.commodity_intro),
-    pick(POOL.news_intro),
-    pick(POOL.crow_intro),
-    // Cross-talk: pick 4 random interactions
-    ...shuffle(POOL.cross_talk).slice(0, 4),
-    // System explanation: pick 2
-    ...shuffle(POOL.system_explain).slice(0, 2),
-    pick(POOL.closing),
-  ];
-}
-function shuffle(arr) { const a = [...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; }
-
-const CHAT_MESSAGES = buildChatMessages();
-
-const FONT = '13px Outfit, Noto Sans KR, sans-serif';
-const LINE_HEIGHT = 23;
-
-function stripHtml(html){ return html.replace(/<[^>]+>/g,'') }
-
-// ═══ Chat pause/resume state ═══
-let chatPaused = false;
-let chatResumeCallbacks = [];
-
-function pauseChat() { chatPaused = true; }
-function resumeChat() {
-  chatPaused = false;
-  const cbs = [...chatResumeCallbacks];
-  chatResumeCallbacks = [];
-  cbs.forEach(cb => cb());
-}
-
-function chatTimeout(fn, delay) {
-  if (chatPaused) {
-    chatResumeCallbacks.push(() => chatTimeout(fn, delay));
-    return;
-  }
-  setTimeout(() => {
-    if (chatPaused) {
-      chatResumeCallbacks.push(() => fn());
-    } else {
-      fn();
-    }
-  }, delay);
-}
-
-// ═══ Typing effect for a single bubble ═══
-function typeIntoBubble(bubble, html, speed, onDone) {
-  const segments = [];
-  let tmp = html;
-  while (tmp.length > 0) {
-    const tagStart = tmp.indexOf('<');
-    if (tagStart === -1) { segments.push({ type:'text', val:tmp }); break; }
-    if (tagStart > 0) { segments.push({ type:'text', val:tmp.slice(0,tagStart) }); tmp = tmp.slice(tagStart); continue; }
-    const tagEnd = tmp.indexOf('>');
-    if (tagEnd === -1) { segments.push({ type:'text', val:tmp }); break; }
-    segments.push({ type:'tag', val:tmp.slice(0,tagEnd+1) });
-    tmp = tmp.slice(tagEnd+1);
-  }
-
-  let built = '';
-  let segIdx = 0, charIdx = 0;
-
-  function step() {
-    if (chatPaused) { chatResumeCallbacks.push(step); return; }
-    if (segIdx >= segments.length) { bubble.innerHTML = html; if(onDone) onDone(); return; }
-    const seg = segments[segIdx];
-    if (seg.type === 'tag') {
-      built += seg.val;
-      segIdx++; charIdx = 0;
-      bubble.innerHTML = built;
-      step();
-    } else {
-      if (charIdx < seg.val.length) {
-        const ch = seg.val[charIdx];
-        built += ch;
-        charIdx++;
-        bubble.innerHTML = built;
-        const delay = (ch === ',' || ch === '.') ? 100 : speed;
-        chatTimeout(step, delay);
-      } else {
-        segIdx++; charIdx = 0;
-        step();
-      }
-    }
-  }
-  step();
-}
-
-// Fallback measurement: render the bubble off-screen at the target width and read its height.
-function measureBubble(html, width) {
-  const m = document.createElement('div');
-  m.className = 'msg-bubble';
-  m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;height:auto;width:' + width + 'px';
-  m.innerHTML = html;
-  document.body.appendChild(m);
-  const h = m.scrollHeight;
-  m.remove();
-  return h || LINE_HEIGHT * 2;
-}
-
-// ═══ Create message with Pretext-measured accordion ═══
-function createAndAnimateMsg(entry, panelWidth, onDone) {
-  const lang = document.documentElement.getAttribute('data-lang') || 'en';
-  const c = CHARS[entry.who];
-  const text = entry[lang] || entry.en;
-  const plainText = stripHtml(text);
-
-  const avatarGap = 42, msgPad = 32;
-  const availWidth = panelWidth - avatarGap - msgPad;
-
-  let bubbleHeight = 0;
-  if (pretext) {
-    try {
-      const prepared = pretext.prepare(plainText, FONT);
-      bubbleHeight = pretext.layout(prepared, Math.max(availWidth, 100), LINE_HEIGHT).height;
-    } catch(e) { bubbleHeight = 0; }
-  }
-  if (!bubbleHeight) bubbleHeight = measureBubble(text, Math.max(availWidth, 100));
-
-  const div = document.createElement('div');
-  div.className = 'msg';
-  const nickName = c.nick[lang] || c.nick.en;
-  div.innerHTML = `
-    <img class="msg-avatar" src="${c.avatar||c.img}" alt="${nickName}" style="border-color:${c.color}55">
-    <div class="msg-content">
-      <div class="msg-header">
-        <span class="msg-nick" style="color:${c.color}">${nickName}</span>
-        <span class="msg-role">${c.role[lang]||c.role.en}</span>
-      </div>
-      <div class="msg-bubble"></div>
-    </div>
-  `;
-
-  const body = document.getElementById('chatBody');
-  body.appendChild(div);
-
-  const bubble = div.querySelector('.msg-bubble');
-
-  // Auto-scroll: keep newest message visible at bottom (no visible scrollbar)
-  const autoScroll = () => { body.scrollTop = body.scrollHeight; };
-
-  // Phase 1: Accordion expand (Pretext height)
-  bubble.classList.add('expanding');
-  bubble.style.boxShadow = `0 0 16px ${c.color}30, inset 0 0 20px ${c.color}08`;
-  requestAnimationFrame(() => {
-    bubble.style.height = bubbleHeight + 'px';
-    autoScroll();
-  });
-
-  // Phase 2: After expand, start typing
-  chatTimeout(() => {
-    autoScroll();
-    typeIntoBubble(bubble, text, 25, () => {
-      // Phase 3: Remove glow
-      bubble.classList.remove('expanding');
-      bubble.classList.add('done');
-      bubble.style.boxShadow = 'none';
-      autoScroll();
-      if (onDone) chatTimeout(onDone, 150);
-    });
-  }, 500); // wait for accordion
-
-  // Auto-scroll during typing
-  body.scrollTop = body.scrollHeight;
-}
-
-// ═══ Sequential chat ═══
-// A language switch restarts the chat; the generation counter stops the previous run's
-// pending callbacks from appending into the fresh panel.
-let chatGen = 0;
-function startChat() {
-  const gen = ++chatGen;
-  chatPaused = false;
-  chatResumeCallbacks = [];
-  const panel = document.getElementById('chatPanel');
-  const panelWidth = panel.offsetWidth;
-  let i = 0;
-  function run() {
-    if (gen !== chatGen || i >= CHAT_MESSAGES.length) return;
-    const idx = i;
-    i++;
-    createAndAnimateMsg(CHAT_MESSAGES[idx], panelWidth, run);
-  }
-  run();
-}
-
-// ═══ Observe chat panel: start on first view, pause/resume on visibility ═══
-window.__chatStarted = false;
-const chatObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      if (!window.__chatStarted) {
-        window.__chatStarted = true;
-        startChat();
-      } else {
-        resumeChat();
-      }
-    } else {
-      if (window.__chatStarted) {
-        pauseChat();
-      }
-    }
-  });
-}, { threshold: 0.3 });
-
-window.chatObs = chatObs;
-
-// Module evaluation may finish after DOMContentLoaded (top-level await above), so observe directly.
-const chatPanelEl = document.getElementById('chatPanel');
-if (chatPanelEl) chatObs.observe(chatPanelEl);
+setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
+home.start();
 </script>
 </body>
 </html>
