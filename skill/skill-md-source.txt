@@ -11,7 +11,7 @@ description: Market context from FELPRA Trading Intelligence, a remote MCP serve
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.3.6"
+  version: "1.3.7"
 ---
 
 # FELPRA Trading Intelligence
@@ -22,13 +22,14 @@ keeps a hash-chained ledger of macro regime predictions, written before their ou
 What it offers is context and a checkable record, not a claim of edge — this skill exists so that you
 pass both on without inflating them.
 
-Public beta run by an individual: no SLA, paper trading only, `is_investment_advice: false`.
+Public beta run by an individual: no SLA, `is_investment_advice: false`. Its paper-trading records
+(positions, trades, P&L) are not provided on any plan.
 The server address and the setup for any client are in `references/connect.md`.
 
 ## Before the first call
 
 - The tools appear under whatever name the user gave the connector (`…get_daily_brief`,
-  `…get_symbol_context`). Match on the tool name, not the prefix. The free plan lists 17 tools and
+  `…get_symbol_context`). Match on the tool name, not the prefix. The free plan lists 16 tools and
   every recipe in this skill runs on those; a Pro key lists more.
 - If no FELPRA tool is available, say the connector is not connected and offer the steps in
   `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
@@ -45,14 +46,13 @@ The server address and the setup for any client are in `references/connect.md`.
 
 ## Ground rules, and why they exist
 
-1. **No absolute prices.** FELPRA serves none — no OHLCV, quote or trade price (source-data
-   licences; see `self.change_basis_note`). The price-derived numbers are percent moves: `change_pct`,
-   a group's `price_change_pct`, a macro instrument's last session return, and `profit_loss_pct` on
-   paper trades. Asked "what's BTC at", say FELPRA carries no prices — and still answer the question:
-   with a web or quote tool, look the price up separately and label it "not from FELPRA" with its
-   source and time; without one, name a quote source. Never back a price out of a percent change, and
-   never let a figure for a related instrument (a futures contract, an ETF, the category's regime)
-   stand in for the quote of the thing asked about.
+1. **No absolute prices.** FELPRA serves none — no OHLCV, quote or trade price (source-data licences;
+   see `self.change_basis_note`). The price-derived numbers are percent moves: `change_pct`, a group's
+   `price_change_pct` and a macro instrument's last session return. Asked "what's BTC at", say FELPRA
+   carries no prices — and still answer the question: with a web or quote tool, look the price up
+   separately and label it "not from FELPRA" with its source and time; without one, name a quote source.
+   Never back a price out of a percent change, and never let a figure for a related instrument (a
+   futures contract, an ETF, the category's regime) stand in for the quote of the thing asked about.
 2. **Context, not a call.** FELPRA has no account access and cannot place orders. Do not turn a role
    direction or a regime into "buy", "sell", "long", "short", "entry", "target" or "now is the time".
    Asked whether to trade something, hand over the four roles, the regime, the fact that no hit rate
@@ -69,19 +69,18 @@ The server address and the setup for any client are in `references/connect.md`.
    still shows `direction: "NEUTRAL"`.
 4. **No hit rate is published for these readings, so state none.** As of 2026-12-22 that holds on
    every plan. FELPRA's measured hit-rate tables (macro prediction accuracy, signal and sector
-   calibration, the strategy leaderboard) are Pro tools and describe other outputs. Asked "how
+   calibration) are Pro tools and describe other outputs. Asked "how
    accurate is it?" on the free plan, say that no hit rate is published there, and offer what can be
    checked: the prediction ledger and its hash chain (W7). A tally you make from ledger rows is your
    own arithmetic without a baseline — regimes are sticky, so always guessing the common outcome
    already scores high. Leave it out. If a response does carry a hit rate, repeat it only with its
    baseline, sample size and dates.
-5. **The old signal engine is history.** It was stopped on 2026-12-11 and the position map replaced
-   it. `signal: null`, `signals: []`, empty ranking lists and `gaps` with `reason: "engine_retired"`
-   are the expected state, not an outage. Values that belonged to it — `bias`, `signal_score`,
-   `confidence`, an observation marked `legacy_combined_signal_snapshot`, everything
-   `explain_decision` returns under `included`, and every trade closed by that date — are its last
-   records. Quote one only when the user asks about the past, with its date, and never beside a
-   current role as if both were current.
+5. **The old signal engine is history.** It was stopped on 2026-12-11 and the position map replaced it.
+   `signal: null`, `signals: []`, empty ranking lists and `gaps` with `reason: "engine_retired"` are the
+   expected state, not an outage. Values that belonged to it — `bias`, `signal_score`, `confidence`, an
+   observation marked `legacy_combined_signal_snapshot` and everything `explain_decision` returns under
+   `included` — are its last records. Quote one only when the user asks about the past, with its date,
+   and never beside a current role as if both were current.
 6. **Stamp numbers with the data time.** Three times travel with a position map reading: the time of
    the newest bar it used (`meta.current_basis.data_as_of`), the cycle's decision time
    (`meta.current_basis.decision_at`; `position_map.meta.as_of` beside market-level counts), and
@@ -96,8 +95,9 @@ The server address and the setup for any client are in `references/connect.md`.
 7. **Empty is an answer.** Empty sections, `null` values and `gaps[]` are the system declining to
    assert. Report the gap; do not fill it with your own ranking or another model's view, and never
    present outside data as FELPRA's. A zero beside `status: "not_served"` is missing data, not zero.
+   `not_provided`, in `gaps[]` or an error, means no public plan offers the item: say that, and do not
+   call it zero, empty or a Pro feature.
 8. **One disclaimer, at the end.** Pass on the response's `disclaimer` in the user's language, once.
-   Paper-trading figures are simulated fills without fees or taxes — say so when you quote them.
 
 ## Pick the smallest chain
 
@@ -125,7 +125,7 @@ first call"); a row of 0 calls needs no card.
 | "What does this news mean?" / a disclosure, an event, a topic | `get_news_context` with the id or keyword (W6); a market's last hour of news: `get_market_context` with `news_minutes` | 1–2 |
 | "What changed since yesterday?" | `get_regime_changes` | 1 (+1) |
 | "예측 잘 맞아?" / "Is the record real / tamper-proof?" | `get_ledger_integrity` → `get_resolved_predictions` for the rows themselves (to recompute one day when proof is asked for and you can run code: two calls with `format: "canonical"`, three if that day passes 500 rows) | 1–3 |
-| "How did the paper trades do?" | `get_trade_history` — closed trades of the stopped engine (W8) | 1 |
+| "How did the paper trades do?" | none — FELPRA does not provide those records; say so (W8) | 0 |
 
 Recipes with reading order and answer skeletons: `references/workflows.md`.
 
@@ -231,7 +231,7 @@ response:
 
 - **`tier_blocked_pro` (HTTP 403)** — a Pro tool on a free connection. Do not retry it. Say that part
   is on the Pro plan, once and without selling it, and answer from the free tools.
-  `tier_blocked_internal` means the tool is not offered on any public plan.
+  `tier_blocked_internal` means the tool is not offered on any public plan, a Pro key included.
 - **`account_required` (HTTP 401)** — only `get_account_status` without a connected account. Not a
   data failure; skip that tool unless the user asks about their own plan or quota.
 - **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
@@ -250,11 +250,11 @@ response:
 | File | Read it for |
 |---|---|
 | `references/workflows.md` | reading order and answer skeleton per question type |
-| `references/tools-catalog.md` | the 17 free tools: parameters, defaults, returned fields, plan notes |
+| `references/tools-catalog.md` | the 16 free tools: parameters, defaults, returned fields, plan notes |
 | `references/calibration-and-integrity.md` | how the roles are computed, what is and is not measured, hash-chain verification — for "how is this computed" and record questions; a quick brief or symbol answer does not need it |
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | the server address, connecting a client, or calling the server without MCP |
 
-Written against server `2.0.0` as served to the free plan on 2026-12-22 (17 tools, position map rules
+Written against server `2.0.0` as served to the free plan on 2026-12-25 (16 tools, position map rules
 `candle-roles/1`). If the live tool list or a response disagrees with these files, the live server is
 right — follow it and say what differed.
