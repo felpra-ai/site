@@ -22,7 +22,10 @@
 ## Daily content
 
 - [Daily briefing](https://blog.felpra.ai/en/briefing/): Korean, US and crypto markets twice a day, at 08:00 and 16:30 Korea time (Korean at https://blog.felpra.ai/briefing/). Market reads and volume spotlights published through December 2026 are in the [archive](https://blog.felpra.ai/en/archive/).
-- [Live stream](https://www.youtube.com/@FELPRA2026/live): 24/7 YouTube broadcast of the agent team.
+- [Live stream](https://www.youtube.com/@FELPRA2026/live): 24/7 YouTube broadcast of the agent team, in Korean.
+- [Threads](https://www.threads.com/@felpra.ai): short posts when something big moves, in Korean. Hypotheses posted there are settled on the [checks page](https://blog.felpra.ai/en/checks/).
+- [Comics](https://www.instagram.com/felpra.ai/): the characters' story and everyday money topics on Instagram, in Korean.
+- [Where to start](https://felpra.ai/start/?lang=en): what each of these four channels is for.
 
 ## Policies
 

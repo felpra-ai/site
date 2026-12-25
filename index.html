@@ -37,7 +37,9 @@
         "https://github.com/felpra-ai/felpra-trading-mcp",
         "https://pypi.org/project/felpra-trading-mcp/",
         "https://blog.felpra.ai/",
-        "https://www.youtube.com/@FELPRA2026"
+        "https://www.youtube.com/@FELPRA2026",
+        "https://www.threads.com/@felpra.ai",
+        "https://www.instagram.com/felpra.ai/"
       ]
     },
     {
@@ -281,7 +283,7 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 .status-badge.soon{color:var(--amber);border-color:rgba(212,168,83,0.4)}
 .status-badge.planned{color:var(--text-muted);border-color:var(--border)}
 
-/* Content link cards — gateway to blog.felpra.ai (Mac mini publishes) */
+/* Link cards — evidence pages on the blog, and the four channels */
 .content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;margin-top:28px}
 .content-card{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;background:var(--panel-bg);border:1px solid var(--border);border-radius:12px;text-decoration:none;transition:transform .25s,box-shadow .3s,border-color .3s;position:relative}
 .content-card:hover{transform:translateY(-3px);border-color:rgba(212,168,83,0.4);box-shadow:0 0 20px rgba(212,168,83,0.12)}
@@ -418,7 +420,7 @@ body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loa
 .connect-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:12.5px;transition:color .2s,border-color .2s}
 .connect-links a:hover{color:var(--amber);border-color:var(--amber)}
 .connect-links a.connect-guide{color:var(--amber);border-color:var(--amber);font-weight:600}
-#content{min-height:auto;padding-bottom:40px}
+#content{min-height:auto;padding-bottom:40px;word-break:keep-all;overflow-wrap:anywhere}
 
 /* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
    Keep this block byte-identical in every page.
@@ -798,26 +800,36 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
 <div class="chat-section" id="content">
   <div class="container">
     <div class="reveal">
-      <div class="section-label" data-i18n="content_label">Content</div>
-      <h2 class="section-title" data-i18n="content_title">Daily, in the open</h2>
-      <div class="section-desc" data-i18n="content_desc">A market briefing twice a day, with the source and time behind its figures.</div>
+      <div class="section-label" data-i18n="content_label">Channels</div>
+      <h2 class="section-title" data-i18n="content_title">Follow it four ways</h2>
+      <div class="section-desc" data-i18n="content_desc">We follow the markets in four places. Start anywhere; each one leads to the others.</div>
     </div>
     <div class="content-grid reveal">
+      <a class="content-card" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener">
+        <div class="cc-head"><span class="cc-name" data-i18n="content_live">Live stream</span><span class="cc-arrow">↗</span></div>
+        <span class="cc-desc" data-i18n="content_live_desc">The cats’ finance office on YouTube, on air around the clock. In Korean.</span>
+        <span class="cc-tag" data-i18n="content_live_tag">24/7</span>
+      </a>
+      <a class="content-card" href="https://www.threads.com/@felpra.ai" target="_blank" rel="noopener">
+        <div class="cc-head"><span class="cc-name">Threads</span><span class="cc-arrow">↗</span></div>
+        <span class="cc-desc" data-i18n="content_threads_desc">Short posts when something big moves. In Korean.</span>
+        <span class="cc-tag" data-i18n="content_threads_tag">When it matters</span>
+      </a>
       <a class="content-card" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/">
         <div class="cc-head"><span class="cc-name" data-i18n="content_briefing">Daily Briefing</span><span class="cc-arrow">→</span></div>
         <span class="cc-desc" data-i18n="content_briefing_desc">What moved in Korean, US and crypto markets, and what to check next. Every day at 08:00 and 16:30 Korea time.</span>
         <span class="cc-tag" data-i18n="content_briefing_tag">Twice a day</span>
       </a>
-      <a class="content-card" href="https://blog.felpra.ai/en/archive/" data-blog-path="archive/">
-        <div class="cc-head"><span class="cc-name" data-i18n="content_archive">Archive</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="content_archive_desc">Market reads and volume spotlights published through December 2026.</span>
-        <span class="cc-tag" data-i18n="content_archive_tag">Earlier posts</span>
+      <a class="content-card" href="https://www.instagram.com/felpra.ai/" target="_blank" rel="noopener">
+        <div class="cc-head"><span class="cc-name" data-i18n="content_toon">Comics</span><span class="cc-arrow">↗</span></div>
+        <span class="cc-desc" data-i18n="content_toon_desc">The cats’ own story and everyday money stories, drawn on Instagram. In Korean.</span>
+        <span class="cc-tag" data-i18n="content_toon_tag">Stories</span>
       </a>
-      <a class="content-card" href="https://blog.felpra.ai/about" data-blog-path="about" data-blog-single>
-        <div class="cc-head"><span class="cc-name" data-i18n="content_about">About</span><span class="cc-arrow">→</span></div>
-        <span class="cc-desc" data-i18n="content_about_desc">What FELPRA is and how the system works.</span>
-        <span class="cc-tag" data-i18n="content_about_tag">Overview</span>
-      </a>
+    </div>
+    <div class="connect-links reveal">
+      <a class="connect-guide" href="https://felpra.ai/start/" data-xlang data-i18n="content_start">Help me choose</a>
+      <a href="https://blog.felpra.ai/en/archive/" data-blog-path="archive/" data-i18n="content_archive">Earlier market reads</a>
+      <a href="https://blog.felpra.ai/en/about/" data-blog-path="about/" data-i18n="content_about">About the briefing</a>
     </div>
   </div>
 </div>
@@ -1102,18 +1114,23 @@ const I18N = {
     ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 위치지도 판독과 예측은 실시간 시세로 계산합니다. 가상매매 결과는 공개하지 않습니다.'
   },
   // Content link cards → blog.felpra.ai
-  content_label:        { en: 'Content', ko: '콘텐츠' },
-  content_title:        { en: 'Daily, in the open', ko: '매일, 공개적으로' },
-  content_desc:         { en: 'A market briefing twice a day, with the source and time behind its figures.', ko: '시장 브리핑을 하루 두 번 냅니다. 수치의 출처와 기준 시각을 함께 적습니다.' },
+  content_label:        { en: 'Channels', ko: '채널' },
+  content_title:        { en: 'Follow it four ways', ko: '네 곳에서 이어집니다' },
+  content_desc:         { en: 'We follow the markets in four places. Start anywhere; each one leads to the others.', ko: '시장 이야기를 네 곳에서 저마다 다르게 전합니다. 어디서 시작해도 나머지로 이어집니다.' },
+  content_live:          { en: 'Live stream', ko: '라이브 방송' },
+  content_live_desc:     { en: 'The cats’ finance office on YouTube, on air around the clock. In Korean.', ko: '고양이들의 금융 사무실을 유튜브에서 24시간 보여 드립니다.' },
+  content_live_tag:      { en: '24/7', ko: '24시간' },
+  content_threads_desc:  { en: 'Short posts when something big moves. In Korean.', ko: '크게 움직인 일을 짧은 글로 전합니다.' },
+  content_threads_tag:   { en: 'When it matters', ko: '중요할 때' },
   content_briefing:      { en: 'Daily Briefing', ko: '데일리 브리핑' },
   content_briefing_desc: { en: 'What moved in Korean, US and crypto markets, and what to check next. Every day at 08:00 and 16:30 Korea time.', ko: '국내·미국·코인 시장에서 무엇이 움직였고 다음에 무엇을 확인할지 정리합니다. 매일 오전 8시와 오후 4시 30분.' },
   content_briefing_tag:  { en: 'Twice a day', ko: '하루 두 번' },
-  content_archive:       { en: 'Archive', ko: '아카이브' },
-  content_archive_desc:  { en: 'Market reads and volume spotlights published through December 2026.', ko: '2026년 12월까지 발행한 시황과 스포트라이트.' },
-  content_archive_tag:   { en: 'Earlier posts', ko: '지난 글' },
-  content_about:        { en: 'About', ko: '소개' },
-  content_about_desc:   { en: 'What FELPRA is and how the system works.', ko: 'FELPRA가 무엇이고 시스템이 어떻게 작동하는지.' },
-  content_about_tag:    { en: 'Overview', ko: '개요' },
+  content_toon:          { en: 'Comics', ko: '인스타툰' },
+  content_toon_desc:     { en: 'The cats’ own story and everyday money stories, drawn on Instagram. In Korean.', ko: '고양이들 이야기와 생활 속 돈 이야기를 인스타그램에서 만화로 그립니다.' },
+  content_toon_tag:      { en: 'Stories', ko: '이야기' },
+  content_start:         { en: 'Help me choose', ko: '어디서부터 볼지 고르기' },
+  content_archive:       { en: 'Earlier market reads', ko: '지난 시황 보기' },
+  content_about:         { en: 'About the briefing', ko: '브리핑 소개' },
   // Live status strip (hero) — fed by /health every 60s
   live_regime:        { en: 'Regime',             ko: '레짐' },
   live_signals:       { en: 'Per-symbol engine', ko: '종목 판단 엔진' },
