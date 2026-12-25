@@ -517,18 +517,18 @@
     "blog": {
       "schema": "collection",
       "seo_title": {"ko": "FELPRA 블로그 둘러보기", "en": "FELPRA blog"},
-      "description": {"ko": "FELPRA가 매일 공개하는 시장 기록과 매매 일지, 방법론, 원장 앵커를 블로그(blog.felpra.ai)에서 읽는 방법.", "en": "Where to read FELPRA's daily market records, trading journal, methodology and ledger anchors on blog.felpra.ai."},
+      "description": {"ko": "FELPRA 블로그(blog.felpra.ai)에서 데일리 브리핑과 가설 점검 기록, 방법론, 원장 앵커를 읽는 방법.", "en": "Where to read FELPRA's daily briefing, hypothesis checks, methodology and ledger anchors on blog.felpra.ai."},
       "label": "GUIDE · BLOG",
       "h1": {"ko": "블로그에서 FELPRA 기록 읽기", "en": "Read FELPRA's records on the blog"},
-      "lead": {"ko": "FELPRA는 매일 시장 기록과 모의 거래 일지를 블로그에 공개합니다. AI에 연결하기 전에 어떤 데이터를 주는지 먼저 읽어 보기 좋습니다.", "en": "FELPRA publishes market records and its paper-trading journal on the blog every day — a good way to see what the data looks like before you connect it."},
+      "lead": {"ko": "FELPRA는 시장 브리핑을 하루 두 번 블로그에 냅니다. AI에 연결하기 전에 어떤 데이터를 주는지 먼저 읽어 보기 좋습니다.", "en": "FELPRA publishes a market briefing on the blog twice a day. It is a good way to see what the data looks like before you connect it."},
       "blocks": [
         {"t": "links", "id": "blog-links", "h": {"ko": "블로그 메뉴", "en": "On the blog"}, "items": [
-          {"blog": "", "evt": "blog_visit", "label": {"ko": "데일리 리포트", "en": "Daily Reads"}, "desc": {"ko": "매일 올라오는 시장 리포트 첫 화면.", "en": "The front page of the daily reports."}},
-          {"blog": "market/", "evt": "blog_visit", "label": {"ko": "시장", "en": "Market"}, "desc": {"ko": "거시·주식·코인의 날마다의 레짐 기록.", "en": "Daily regime reads across macro, equities and crypto."}},
-          {"blog": "journal/", "evt": "blog_visit", "label": {"ko": "매매 일지", "en": "Journal"}, "desc": {"ko": "그날 청산한 모의 거래를 하나씩, 손실 거래까지.", "en": "Each day's closed paper trades, one by one, losing trades included."}},
-          {"blog": "spotlight/", "evt": "blog_visit", "label": {"ko": "스포트라이트", "en": "Spotlight"}, "desc": {"ko": "거래량이 크게 늘어난 종목을 고르는 주간 스크린.", "en": "A weekly screen of names with unusual volume."}},
-          {"blog": "methodology/", "evt": "blog_visit", "label": {"ko": "방법론", "en": "Methodology"}, "desc": {"ko": "체결·수수료·집계 기간을 어떻게 다루는지, 숫자를 좋게 보이게 하는 가정까지.", "en": "How fills, fees and reporting windows are modeled, including the assumptions that flatter the numbers."}},
-          {"blog": "anchors/", "evt": "blog_visit", "label": {"ko": "원장 앵커", "en": "Ledger anchors"}, "desc": {"ko": "해시 체인을 비트코인 블록체인 시각으로 고정한 공개 앵커(OpenTimestamps).", "en": "Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps."}}
+          {"blog": "briefing/", "evt": "blog_visit", "label": {"ko": "데일리 브리핑", "en": "Daily Briefing"}, "desc": {"ko": "국내·미국·코인 시장을 매일 오전 8시와 오후 4시 30분에 정리합니다.", "en": "Korean, US and crypto markets, every day at 08:00 and 16:30 Korea time."}},
+          {"blog": "checks/", "evt": "blog_visit", "label": {"ko": "점검 기록", "en": "Checks"}, "desc": {"ko": "미리 적어 둔 가설과 확인 결과. 반증된 것과 확인하지 못한 것도 남깁니다.", "en": "Hypotheses set down in advance and how they turned out, including refuted and unconfirmed ones."}},
+          {"blog": "methodology/", "evt": "blog_visit", "label": {"ko": "방법론", "en": "Methodology"}, "desc": {"ko": "브리핑이 수치를 넣고 가설을 점검하는 규칙.", "en": "How the briefing fills in its figures and checks its hypotheses."}},
+          {"blog": "corrections/", "evt": "blog_visit", "label": {"ko": "정정 기록", "en": "Corrections"}, "desc": {"ko": "고친 글과 그 이유.", "en": "Posts that were corrected, and why."}},
+          {"blog": "anchors/", "evt": "blog_visit", "label": {"ko": "원장 앵커", "en": "Ledger anchors"}, "desc": {"ko": "해시 체인을 비트코인 블록체인 시각으로 고정한 공개 앵커(OpenTimestamps).", "en": "Public anchors of the hash chain, timestamped to the Bitcoin blockchain with OpenTimestamps."}},
+          {"blog": "archive/", "evt": "blog_visit", "label": {"ko": "아카이브", "en": "Archive"}, "desc": {"ko": "2026년 12월까지 발행한 시황과 스포트라이트.", "en": "Market reads and volume spotlights published through December 2026."}}
         ], "note": {"ko": "블로그 언어는 이 사이트 언어를 따라갑니다(영어는 /en/).", "en": "Blog links follow this site's language (English lives under /en/)."}}
       ]
     },

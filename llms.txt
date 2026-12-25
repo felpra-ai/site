@@ -15,13 +15,13 @@
 
 - [Prediction ledger hash chain](https://api.felpra.ai/ledger): daily SHA-256 chain with the canonical recipe, recomputable by third parties (JSON).
 - [Ledger anchors](https://blog.felpra.ai/en/anchors/): public anchors timestamped to the Bitcoin blockchain with OpenTimestamps.
-- [Trading journals](https://blog.felpra.ai/en/journal/): each day's closed paper trades one by one, with a full CSV download — losing trades included.
-- [Methodology](https://blog.felpra.ai/en/methodology/): fill model, fees, reporting windows and known biases.
+- [Hypothesis checks](https://blog.felpra.ai/en/checks/): hypotheses the daily briefing sets down before the outcome, with the result once their check time comes, refuted and unconfirmed ones included.
+- [Methodology](https://blog.felpra.ai/en/methodology/): how the briefing fills in its figures, settles its hypotheses and grades signal reliability, and what it leaves out.
 - [Corrections](https://blog.felpra.ai/en/corrections/): defects found in the record and how they were fixed.
 
 ## Daily content
 
-- [Blog](https://blog.felpra.ai/en/): auto-published market reads, trading journals and volume-surge spotlight (EN mirror; Korean at https://blog.felpra.ai/).
+- [Daily briefing](https://blog.felpra.ai/en/briefing/): Korean, US and crypto markets twice a day, at 08:00 and 16:30 Korea time (Korean at https://blog.felpra.ai/briefing/). Market reads and volume spotlights published through December 2026 are in the [archive](https://blog.felpra.ai/en/archive/).
 - [Live stream](https://www.youtube.com/@FELPRA2026/live): 24/7 YouTube broadcast of the agent team.
 
 ## Policies
