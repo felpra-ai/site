@@ -173,6 +173,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .hero{--hh:max(min(88vh,720px),600px);--iw:calc(var(--hh)*1.6);position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0a0c29 0,#0f1235 10%,#141844 25%,#232051 40%,#372a61 50%,#4b3368 60%,#4d375c 70%,#452d51 80%,#352342 90%,#291b39 100%)}
 .hero-art{display:block;position:absolute;bottom:0;left:max(calc(50% - .205*var(--iw)),calc(100% - var(--iw)));width:var(--iw);height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 19%);mask-image:linear-gradient(90deg,transparent 0,#000 19%)}
 .hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:left bottom;animation:lights 1.4s ease-out both}
+.hero-art::after{content:'';position:absolute;inset:0 0 auto;height:104px;background:linear-gradient(180deg,rgba(10,12,41,.78),transparent)}
 @keyframes lights{from{filter:brightness(.42) saturate(.75)}to{filter:none}}
 .hero-in{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--hh);padding-top:80px;padding-bottom:40px}
 .hero-text{width:50%;max-width:560px;padding-right:24px}
@@ -375,6 +376,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 @media(max-width:900px){
   .hero{background:#1c1740}
   .hero-art{position:relative;left:0;width:100%;height:auto;aspect-ratio:15/8;margin-top:56px;-webkit-mask-image:none;mask-image:none}
+  .hero-art::after{display:none}
   .hero-in{min-height:0;padding-top:24px;padding-bottom:28px}
   .hero-text{width:auto;max-width:36em;padding-right:0}
   .hero h1{font-size:clamp(31px,6vw,44px)}
