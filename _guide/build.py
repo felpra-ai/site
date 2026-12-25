@@ -336,7 +336,7 @@ class Renderer:
             href = "https://blog.felpra.ai/" + it["blog"]
             return f'<a{c} href="{href}" data-blog-path="{it["blog"]}"{ev}>'
         if it.get("ext"):
-            return f'<a{c} href="{esc(it["href"])}" target="_blank" rel="noopener"{ev}>'
+            return f'<a{c} href="{esc(it["href"])}" target="_blank" rel="noopener noreferrer"{ev}>'
         xl = " data-xlang" if it["href"].startswith("https://") else ""
         return f'<a{c} href="{esc(it["href"])}"{xl}{ev}>'
 
@@ -845,7 +845,7 @@ def render_page(x: Ctx, slug: str, pages: dict, nav: list, chrome: dict, comics:
     src = ""
     if page.get("sources"):
         lis = "".join(
-            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{x.s(s["title"])} ↗</a> · {x.u("checked_on")} {esc(s.get("checked", site["verified_on"]))}</li>'
+            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{x.s(s["title"])} ↗</a> · {x.u("checked_on")} {esc(s.get("checked", site["verified_on"]))}</li>'
             for s in page["sources"])
         src = f'<section class="g-src"><h2>{x.u("sources")}</h2><ul>{lis}</ul>{x.bi("p", x.ui["sources_note"], ' class="hint"')}</section>'
 
