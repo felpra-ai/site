@@ -10,7 +10,7 @@ import pathlib
 import re
 import urllib.request
 
-FAMILIES = [("outfit", "Outfit", (300, 400, 500, 600, 700)), ("noto-sans-kr", "Noto Sans KR", (300, 400, 500, 700))]
+FAMILIES = [("ibm-plex-sans-kr", "IBM Plex Sans KR", (400, 500, 600)), ("noto-serif-kr", "Noto Serif KR", (600,))]  # 블로그와 같은 글씨체·굵기
 SKIP = {"cyrillic", "cyrillic-ext", "vietnamese", "greek", "greek-ext"}
 OUT = pathlib.Path(__file__).resolve().parent.parent / "fonts.css"
 

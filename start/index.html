@@ -6,7 +6,8 @@
 <title>Where to start — FELPRA</title>
 <meta name="description" content="Four ways to follow FELPRA: the live stream on YouTube, short posts on Threads, the daily briefing on the blog, and comics on Instagram. 라이브 방송, Threads, 데일리 브리핑, 인스타툰 가운데 어디서부터 볼지 고르는 화면입니다.">
 <link rel="canonical" href="https://felpra.ai/start/">
-<meta name="theme-color" content="#1c1c24">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101a1e">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -18,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://felpra.ai/fonts.css" rel="stylesheet">
 <!--
   felpra.ai/start: 인스타그램·Threads·유튜브 프로필에서 들어오는 사람이 네 채널 가운데 볼 곳을 고르는 화면.
@@ -27,130 +28,133 @@
   브리핑 칸에는 캐릭터를 두지 않는다(전문 자료라 보고서 표지로 보여 준다).
 -->
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
-   Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v2 — reset, color tokens (dark default + light), type, base. Identical on every page.
+   Colors and type follow blog.felpra.ai (its src/styles/tokens.css). Theme is chosen by the oqz:boot script.
+   --amber and --gold are the old names of --accent; new rules use --accent. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
-  --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
-  --text:#e8e4df;--text-muted:#8a8680;
-  --amber:#d4a853;--green:#5cb85c;--red:#d9534f;--blue:#6b9fc9;--gold:#c49b6f;
-  --border:#3a3a4a;--hover:rgba(255,255,255,0.02);
-  --font:'Outfit','Noto Sans KR',sans-serif;
-  --scrollbar-thumb:rgba(255,255,255,0.1);
-  --nav-bg:rgb(28,28,36);
+  color-scheme:dark;
+  --bg:#101a1e;--panel-bg:#18272d;--card-bg:#15222a;
+  --text:#e9eeee;--text-muted:#a3b1b5;
+  --accent:#8fc6d1;--deep:#17454f;--up:#ff7b6e;--dn:#7fb2f5;--mid:#4a595f;
+  --green:#63c077;--red:#ff7b6e;--blue:#7fb2f5;
+  --border:#2d3b41;--hover:rgba(255,255,255,0.05);
+  --scrollbar-thumb:rgba(255,255,255,0.18);
+  --nav-bg:rgba(16,26,30,0.94);
+  --amber:var(--accent);--gold:var(--accent);
+  --font:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
 [data-theme="light"]{
-  --bg:#e8e4de;--panel-bg:#f2efe9;--card-bg:#ece9e3;
-  --text:#3a3632;--text-muted:#7a756e;
-  --amber:#9e7520;--green:#2d7a3a;--red:#b03225;--blue:#4272a0;--gold:#8c6a38;
-  --border:#cdc7bc;--hover:rgba(0,0,0,0.03);
-  --scrollbar-thumb:rgba(0,0,0,0.15);
-  --nav-bg:rgb(242,239,233);
+  color-scheme:light;
+  --bg:#ffffff;--panel-bg:#e8f0f1;--card-bg:#f3f7f7;
+  --text:#14191b;--text-muted:#536065;
+  --accent:#17454f;--up:#c8281e;--dn:#1f5fae;--mid:#c3ccce;
+  --green:#2d7a3a;--red:#b03225;--blue:#1f5fae;
+  --border:#d5dcde;--hover:rgba(23,69,79,0.05);
+  --scrollbar-thumb:rgba(0,0,0,0.18);
+  --nav-bg:rgba(255,255,255,0.94);
 }
 html{scroll-behavior:smooth;font-size:16px;background:var(--bg)}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden}
-::selection{background:var(--amber);color:var(--bg)}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);transition:opacity .4s}
-[data-theme="light"] body::after{opacity:0.3}
-body::before{
-  content:'';position:fixed;inset:-10%;pointer-events:none;z-index:9998;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.18) 100%);
-  clip-path:polygon(50% 0%,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
-  transition:opacity .4s;
-}
-[data-theme="light"] body::before{opacity:0.08}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+::selection{background:var(--accent);color:var(--bg)}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
 /* /oqz:tokens */
 
-
-.progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;background:var(--panel-bg)}
-.progress-bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .3s}
-
-
-.container{max-width:1080px;width:100%;margin:0 auto;padding:0 40px}
-.start{padding:116px 0 48px;word-break:keep-all;overflow-wrap:anywhere}
-.start h1{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.24;text-wrap:balance}
-.lead{max-width:36em;margin-top:14px;font-size:16px;line-height:1.8;color:var(--text-muted);text-wrap:pretty}
+.container{max-width:1120px;width:100%;margin:0 auto;padding:0 24px}
+.start{padding:112px 0 32px}
+.start h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);font-weight:600;line-height:1.32;letter-spacing:-.01em;text-wrap:balance}
+.lead{max-width:40em;margin-top:12px;color:var(--text-muted);font-size:17px;line-height:1.8;text-wrap:pretty}
 
 /* 맨 앞 칸은 한 줄을 다 쓰고, 나머지 셋은 그 아래 나란히 선다. */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;list-style:none}
-.way{display:grid;grid-template:"head pic" auto "what what" 1fr "go go" auto / 1fr auto;column-gap:14px;padding:22px 22px 24px;background:var(--panel-bg);border:1px solid var(--border);border-radius:14px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;list-style:none}
+.way{display:grid;grid-template:"head pic" auto "what what" 1fr "go go" auto / minmax(0,1fr) auto;column-gap:14px;padding:22px;border:1px solid var(--border);border-radius:6px}
 .way-head{grid-area:head;align-self:center}
-.way-name{font-size:13px;font-weight:500;line-height:1.5;color:var(--amber)}
-.way-name span span{margin-left:5px;color:var(--text-muted);font-weight:400}
-.way h2{margin-top:6px;font-size:20px;font-weight:700;line-height:1.38;text-wrap:balance}
-.way-what{grid-area:what;padding-top:16px;font-size:14.5px;line-height:1.75;color:var(--text);text-wrap:pretty}
-.way-new{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;line-height:1.65;text-decoration:none}
-.way-new b{color:var(--text);font-weight:500}
-.way-new:hover b{color:var(--amber)}
+.way-name{color:var(--accent);font-size:13px;font-weight:600;line-height:1.5}
+.way-name span span{margin-left:6px;color:var(--text-muted);font-weight:400}
+.way h2{margin-top:6px;font-size:20px;font-weight:600;line-height:1.42;text-wrap:balance}
+.way-what{grid-area:what;padding-top:16px;font-size:15px;line-height:1.75;text-wrap:pretty}
+.way-new{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--text-muted);font-size:14px;line-height:1.65;text-decoration:none}
+.way-new b{color:var(--text);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
+.way-new:hover b{text-decoration-color:currentColor}
 .way-new[hidden]{display:none}
-.way-go{grid-area:go;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border:1px solid var(--border);border-radius:8px;color:var(--amber);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background-color .2s}
-.way-go:hover{border-color:var(--amber);background:rgba(212,168,83,0.1)}
-.way a:focus-visible,.more a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+.way-go{grid-area:go;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border:1px solid var(--mid);border-radius:4px;color:var(--text);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s,background-color .2s}
+.way-go:hover{border-color:currentColor}
+.way a:focus-visible,.more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* 불 켜진 사무실 창. 캐릭터는 창턱에 서 있고 귀가 창 위로 조금 나온다. */
 .pic{--h:124px;grid-area:pic;position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--h)*.92);height:var(--h)}
-.pic::before{content:'';position:absolute;inset:16% 0 0;border-radius:999px 999px 6px 6px;background:linear-gradient(180deg,#5a4a30,#a98548);opacity:.62}
+.pic::before{content:'';position:absolute;inset:16% 0 0;border-radius:999px 999px 4px 4px;background:var(--panel-bg)}
 .pic img{position:relative;width:auto;height:97%}
-[data-theme="light"] .pic::before{background:linear-gradient(180deg,#ecd9ae,#d9b36a);opacity:.7}
+[data-theme="dark"] .pic::before{background:var(--border)}
 
 /* 브리핑 표지 */
-.cover{position:relative;display:block;width:calc(var(--h)*.66);height:calc(var(--h)*.86);margin-bottom:calc(var(--h)*.06);background:#fff;border-radius:2px;box-shadow:0 calc(var(--h)*.03) calc(var(--h)*.12) rgba(0,0,0,.34);transform:rotate(-3deg);font-family:Georgia,'Times New Roman',serif;color:#fff;overflow:hidden}
+.cover{position:relative;display:block;width:calc(var(--h)*.66);height:calc(var(--h)*.86);margin-bottom:calc(var(--h)*.06);background:#fff;border-radius:2px;box-shadow:0 calc(var(--h)*.03) calc(var(--h)*.12) rgba(0,0,0,.26);transform:rotate(-3deg);font-family:var(--serif);color:#fff;overflow:hidden}
 .cover i{position:absolute;display:block;left:11%;height:2.2%;background:#ccd5d7}
-.cover b{position:absolute;inset:0 0 auto;height:48%;padding:11% 11% 0;background:#17454f;font-size:calc(var(--h)*.105);font-weight:700;line-height:1.16}
-.cover b::after{content:'';position:absolute;left:11%;bottom:11%;width:22%;height:3%;background:#d4a853}
+.cover b{position:absolute;inset:0 0 auto;height:48%;padding:10% 11% 0;background:#17454f;font-size:calc(var(--h)*.098);font-weight:600;line-height:1.24}
+.cover b::after{content:'';position:absolute;left:11%;bottom:11%;width:22%;height:2%;background:#8fc6d1}
 .cover u{position:absolute;bottom:9%;width:9%;text-decoration:none}
 
-.way:first-child{grid-column:1/-1;grid-template:"head pic" 1fr "what pic" auto "go pic" 1fr / 1fr auto;column-gap:40px;padding:34px 52px 36px 38px}
+/* 맨 앞 칸: 딥틸 바탕(블로그 브리핑의 머리와 같은 색). 밝은 화면과 어두운 화면이 같다. */
+.way:first-child{grid-column:1/-1;grid-template:"head pic" 1fr "what pic" auto "go pic" 1fr / minmax(0,1fr) auto;column-gap:40px;padding:36px 56px 36px 40px;border-color:var(--deep);background:var(--deep);color:#fff}
 .way:first-child .way-head{align-self:end}
-.way:first-child h2{font-size:clamp(23px,3.2vw,32px);line-height:1.3}
-.way:first-child .way-what{max-width:36em;font-size:16px}
+.way:first-child .way-name,.way:first-child .way-name span span,.way:first-child .way-new{color:#c3d5d9}
+.way:first-child h2{font-family:var(--serif);font-size:clamp(23px,3.2vw,32px);line-height:1.38}
+.way:first-child .way-what{max-width:36em;font-size:16.5px}
+.way:first-child .way-new{border-color:rgba(255,255,255,.2)}
+.way:first-child .way-new b{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
 .way:first-child .pic{--h:252px;align-self:end}
-.way:first-child .way-go{align-self:start;margin-top:24px;padding:0 24px;border-color:var(--amber);background:var(--amber);color:var(--bg);font-size:15px}
-.way:first-child .way-go:hover{background:var(--gold);border-color:var(--gold)}
+.way:first-child .pic::before{background:linear-gradient(180deg,#f9e5a6,#d9a441)}
+.way:first-child .way-go{align-self:start;margin-top:24px;padding:0 24px;border-color:#fff;background:#fff;color:#17454f;font-weight:600}
+.way:first-child .way-go:hover{background:#e8f0f1}
+.way:first-child a:focus-visible{outline-color:#fff}
 
-.more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:28px;font-size:14px;line-height:1.7;color:var(--text-muted)}
-.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);font-weight:500;text-decoration:none}
-.more a:hover{text-decoration:underline}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin-top:24px;color:var(--text-muted);font-size:15px;line-height:1.7}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
+.more a:hover{text-decoration-color:currentColor}
 
 @media(max-width:900px){
-  .ways{grid-template-columns:1fr 1fr}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
   .way:last-child{grid-column:1/-1}
 }
 @media(max-width:640px){
-  .container{padding:0 16px}
-  .start{padding:84px 0 32px}
-  .lead{margin-top:10px;font-size:15px;line-height:1.75}
-  .ways{grid-template-columns:1fr;gap:12px;margin-top:24px}
+  .container{padding:0 20px}
+  .start{padding:84px 0 16px}
+  .lead{margin-top:10px;font-size:16px;line-height:1.75}
+  .ways{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
   .way{padding:18px 18px 20px}
   .pic{--h:112px}
-  .way:first-child{grid-template:"head pic" auto "what what" 1fr "go go" auto / 1fr auto;column-gap:14px;padding:20px 18px 22px}
+  .way-new{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-height:52px}
+  .way-new[hidden]{display:none}
+  .way:first-child{grid-template:"head pic" auto "what what" 1fr "go go" auto / minmax(0,1fr) auto;column-gap:14px;padding:20px 18px 22px}
   .way:first-child .way-head{align-self:center}
   .way:first-child h2{font-size:23px}
-  .way:first-child .way-what{font-size:15px}
+  .way:first-child .way-what{font-size:16px}
   .way:first-child .pic{--h:140px}
   .way:first-child .way-go{justify-self:stretch;justify-content:center;min-height:48px;margin-top:18px}
 }
 
-/* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page.
+/* oqz:chrome-css v2 — shared header + footer for every felpra.ai / api.felpra.ai page.
+   Same look as the blog header (blog src/styles/oqz-chrome.css). Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
-.oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;transition:background-color .3s,box-shadow .3s,transform .25s ease}
-.oqz-header.scrolled,.oqz-header.open{background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
-.oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--amber);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
-.oqz-brand img{width:31px;height:28px;filter:drop-shadow(0 0 6px rgba(212,168,83,0.3))}
+.oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border);transition:background-color .3s,box-shadow .3s,transform .25s ease}
+.oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--accent);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.oqz-brand img{width:31px;height:28px}
 [data-theme="light"] .oqz-brand img{filter:brightness(0.3)}
 .oqz-menu{display:flex;align-items:center;gap:4px}
 .oqz-menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s,background-color .2s}
-.oqz-menu a:hover{color:var(--amber);background:var(--hover)}
-.oqz-menu a[aria-current]{color:var(--amber)}
-.oqz-menu a.oqz-cta{margin-left:8px;border:1px solid var(--amber);color:var(--amber);font-weight:600}
-.oqz-menu a.oqz-cta:hover{background:rgba(212,168,83,0.12)}
+.oqz-menu a:hover{color:var(--accent);background:var(--hover)}
+.oqz-menu a[aria-current]{color:var(--accent)}
+.oqz-menu a.oqz-cta{margin-left:8px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.oqz-menu a.oqz-cta:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .oqz-lang{display:flex;margin-left:8px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .oqz-lang button{min-width:40px;min-height:34px;border:0;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:background-color .2s,color .2s}
-.oqz-lang button.active{background:var(--amber);color:var(--bg)}
+.oqz-lang button.active{background:var(--accent);color:var(--bg)}
 .oqz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .oqz-menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
 .oqz-menu-icon,.oqz-menu-icon::before,.oqz-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor;transition:transform .2s,opacity .2s}
@@ -161,11 +165,10 @@ body::before{
 .oqz-header.open .oqz-menu-icon{background:transparent}
 .oqz-header.open .oqz-menu-icon::before{transform:translateY(6px) rotate(45deg)}
 .oqz-header.open .oqz-menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
-.oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:860px){
-  .oqz-header{padding:6px 12px;background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
+  .oqz-header{padding:6px 12px}
   .oqz-header.oqz-hidden{transform:translateY(-100%);box-shadow:none}
-  .oqz-nav-hidden .progress-bar{transform:translateY(-100%)}
   .oqz-menu-btn{display:inline-flex}
   .oqz-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 56px);overflow-y:auto;padding:4px 16px 20px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,0.25)}
   .oqz-header.open .oqz-menu{display:flex}
@@ -174,21 +177,19 @@ body::before{
   .oqz-lang{align-self:center;margin:16px 0 0}
   .oqz-lang button{min-width:72px;min-height:44px;font-size:13px}
 }
-.oqz-footer{margin-top:40px;padding:56px 24px 40px;border-top:1px solid var(--border);font-family:var(--font)}
+.oqz-footer{margin-top:64px;padding:56px 24px 40px;border-top:1px solid var(--border);font-family:var(--font)}
 .oqz-footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto 32px}
-.oqz-footer-h{margin-bottom:8px;color:var(--amber);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.oqz-footer-h{margin-bottom:8px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 .oqz-footer ul{list-style:none;margin:0;padding:0}
 .oqz-footer li a{display:inline-flex;align-items:center;min-height:34px;color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s}
-.oqz-footer li a:hover,.oqz-footer li a[aria-current]{color:var(--amber)}
-.oqz-footer-disc{max-width:720px;margin:0 auto 10px;color:var(--text-muted);font-size:11px;line-height:1.8;text-align:center}
-.oqz-footer-copy{color:var(--text-muted);font-size:11px;text-align:center;opacity:.7}
+.oqz-footer li a:hover,.oqz-footer li a[aria-current]{color:var(--accent)}
+.oqz-footer-disc{max-width:720px;margin:0 auto 10px;color:var(--text-muted);font-size:12px;line-height:1.8;text-align:center}
+.oqz-footer-copy{color:var(--text-muted);font-size:12px;text-align:center}
 @media (max-width:860px){
   .oqz-footer{padding:40px 16px 32px}
   .oqz-footer-grid{grid-template-columns:repeat(2,1fr);gap:20px 16px}
   .oqz-footer li a{min-height:44px}
 }
-.progress-bar{transition:transform .25s ease}
-@media (prefers-reduced-motion:reduce){.oqz-header,.progress-bar{transition:none}}
 /* /oqz:chrome-css */
 </style>
 <script>
@@ -215,7 +216,6 @@ body::before{
 </head>
 <body>
 
-<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
 <!-- oqz:chrome-header v1 — identical on every felpra.ai / api.felpra.ai page -->
 <header class="oqz-header" id="oqzHeader">
   <a class="oqz-brand" href="https://felpra.ai/" data-anchor="hero" data-xlang><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28"><span>FELPRA</span></a>
@@ -351,7 +351,7 @@ body::before{
 </footer>
 <!-- /oqz:chrome-footer -->
 <script>
-/* oqz:chrome-js v1 — shared header/footer behaviour, identical on every page. No backslashes. */
+/* oqz:chrome-js v2 — shared header/footer behaviour, identical on every page. No backslashes. */
 (function () {
   var doc = document, root = doc.documentElement;
   var header = doc.getElementById('oqzHeader');
@@ -401,6 +401,10 @@ body::before{
   syncLinks();
   if (window.MutationObserver) new MutationObserver(syncLinks).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
 
+  // A folded block (<details>) opens when a link points at it.
+  function unfold(el) { if (el && el.tagName === 'DETAILS') el.open = true; }
+  try { unfold(location.hash ? doc.getElementById(location.hash.slice(1)) : null); } catch (err) {}
+
   // Home page: section links scroll in place (no reload, no new tab).
   var anchors = doc.querySelectorAll('a[data-anchor]');
   for (var k = 0; k < anchors.length; k++) {
@@ -410,6 +414,7 @@ body::before{
       if (!el) return;
       e.preventDefault();
       setOpen(false);
+      unfold(el);
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (id === 'hero') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -438,10 +443,15 @@ body::before{
         else navLinks[n].removeAttribute('aria-current');
       }
     };
+    // Blocks inside a section come after it in this list, so the inner one wins while it is on screen.
+    var ids = ['hero', 'briefing', 'channels', 'team', 'verify', 'flow', 'status', 'connect'], seen = {};
     var spy = new IntersectionObserver(function (entries) {
-      for (var q = 0; q < entries.length; q++) if (entries[q].isIntersecting) mark(entries[q].target.id);
+      for (var q = 0; q < entries.length; q++) seen[entries[q].target.id] = entries[q].isIntersecting;
+      var now = '';
+      for (var r = 0; r < ids.length; r++) if (seen[ids[r]]) now = ids[r];
+      mark(now);
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['hero', 'team', 'chat', 'flow', 'verify', 'connect', 'status', 'content'].forEach(function (id) {
+    ids.forEach(function (id) {
       var el = doc.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -449,8 +459,7 @@ body::before{
 
   // Phone widths: scrolling down slides the header away, scrolling up brings it back. Near the top,
   // with the menu open, or with focus inside the header it always stays. iOS bounce past the end is ignored.
-  // The scroll progress bar (top edge) hides and returns together with the header.
-  function setHidden(h) { header.classList.toggle('oqz-hidden', h); root.classList.toggle('oqz-nav-hidden', h); }
+  function setHidden(h) { header.classList.toggle('oqz-hidden', h); }
   var lastY = 0;
   function onScroll() {
     var y = Math.min(window.pageYOffset || root.scrollTop, root.scrollHeight - window.innerHeight);
@@ -512,14 +521,6 @@ fetch(BLOG_BASE + 'latest.json')
   .then(function (r) { if (!r.ok) throw new Error('latest.json ' + r.status); return r.json(); })
   .then(function (d) { latest = d; showLatest(); })
   .catch(function (e) { console.warn('최신 호와 최근 화를 읽지 못해 그 줄을 비웠습니다:', e.message); });
-
-function onScroll() {
-  var h = document.documentElement;
-  var max = h.scrollHeight - h.clientHeight;
-  document.getElementById('progressFill').style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
-}
-window.addEventListener('scroll', onScroll);
-onScroll();
 </script>
 </body>
 </html>

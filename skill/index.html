@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://felpra.ai/skill/">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="https://felpra.ai/images/opt/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://felpra.ai/fonts.css" rel="stylesheet">
 <!--
   felpra.ai/skill: install page for the FELPRA agent skill and its Claude plugin (source: github.com/felpra-ai/felpra-skills).
@@ -18,132 +18,137 @@
   rewrites them together with the files in this folder. /skill/SKILL.md is built from skill-md-source.txt (Jekyll permalink).
 -->
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
-   Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v2 — reset, color tokens (dark default + light), type, base. Identical on every page.
+   Colors and type follow blog.felpra.ai (its src/styles/tokens.css). Theme is chosen by the oqz:boot script.
+   --amber and --gold are the old names of --accent; new rules use --accent. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
-  --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
-  --text:#e8e4df;--text-muted:#8a8680;
-  --amber:#d4a853;--green:#5cb85c;--red:#d9534f;--blue:#6b9fc9;--gold:#c49b6f;
-  --border:#3a3a4a;--hover:rgba(255,255,255,0.02);
-  --font:'Outfit','Noto Sans KR',sans-serif;
-  --scrollbar-thumb:rgba(255,255,255,0.1);
-  --nav-bg:rgb(28,28,36);
+  color-scheme:dark;
+  --bg:#101a1e;--panel-bg:#18272d;--card-bg:#15222a;
+  --text:#e9eeee;--text-muted:#a3b1b5;
+  --accent:#8fc6d1;--deep:#17454f;--up:#ff7b6e;--dn:#7fb2f5;--mid:#4a595f;
+  --green:#63c077;--red:#ff7b6e;--blue:#7fb2f5;
+  --border:#2d3b41;--hover:rgba(255,255,255,0.05);
+  --scrollbar-thumb:rgba(255,255,255,0.18);
+  --nav-bg:rgba(16,26,30,0.94);
+  --amber:var(--accent);--gold:var(--accent);
+  --font:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
 [data-theme="light"]{
-  --bg:#e8e4de;--panel-bg:#f2efe9;--card-bg:#ece9e3;
-  --text:#3a3632;--text-muted:#7a756e;
-  --amber:#9e7520;--green:#2d7a3a;--red:#b03225;--blue:#4272a0;--gold:#8c6a38;
-  --border:#cdc7bc;--hover:rgba(0,0,0,0.03);
-  --scrollbar-thumb:rgba(0,0,0,0.15);
-  --nav-bg:rgb(242,239,233);
+  color-scheme:light;
+  --bg:#ffffff;--panel-bg:#e8f0f1;--card-bg:#f3f7f7;
+  --text:#14191b;--text-muted:#536065;
+  --accent:#17454f;--up:#c8281e;--dn:#1f5fae;--mid:#c3ccce;
+  --green:#2d7a3a;--red:#b03225;--blue:#1f5fae;
+  --border:#d5dcde;--hover:rgba(23,69,79,0.05);
+  --scrollbar-thumb:rgba(0,0,0,0.18);
+  --nav-bg:rgba(255,255,255,0.94);
 }
 html{scroll-behavior:smooth;font-size:16px;background:var(--bg)}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden}
-::selection{background:var(--amber);color:var(--bg)}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);transition:opacity .4s}
-[data-theme="light"] body::after{opacity:0.3}
-body::before{
-  content:'';position:fixed;inset:-10%;pointer-events:none;z-index:9998;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.18) 100%);
-  clip-path:polygon(50% 0%,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
-  transition:opacity .4s;
-}
-[data-theme="light"] body::before{opacity:0.08}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+::selection{background:var(--accent);color:var(--bg)}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
 /* /oqz:tokens */
 
-.progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1000;background:var(--panel-bg)}
-.progress-bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .3s}
+/* 문서 화면 — 블로그의 문서 화면(방법론·정정 기록)과 같은 모양: 제목은 세리프, 위에 진한 선 하나, 줄마다 가는 선 */
+.container{max-width:1120px;width:100%;margin:0 auto;padding:0 24px}
+.doc{max-width:760px;margin:0 auto;padding:112px 0 32px}
+.section-label{margin-bottom:6px;color:var(--accent);font-size:13px;font-weight:600;line-height:1.5}
+.section-title{margin-bottom:12px;font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.section-desc{margin-bottom:10px;color:var(--text-muted);font-size:16px;line-height:1.75}
+.doc-meta{margin-bottom:28px;color:var(--text-muted);font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:4px;color:var(--text-muted);font-size:14px;text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
 
+.lead{margin-bottom:20px;font-size:16px;line-height:1.8}
+.note{margin:24px 0 40px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--card-bg);font-size:15px;line-height:1.8}
+.note strong{font-weight:600}
 
-.container{max-width:1080px;width:100%;margin:0 auto;padding:0 40px}
-.doc{max-width:820px;padding:128px 0 72px}
-.section-label{font-size:11px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600;opacity:.8}
-.section-title{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:14px;color:var(--text);line-height:1.25}
-.lead{font-size:16px;line-height:1.9;font-weight:300;color:var(--text);margin-bottom:12px;max-width:760px}
-.nope{font-size:13px;color:var(--text-muted);line-height:1.8;margin-bottom:22px}
-.nope b{color:var(--gold);font-weight:600;margin-right:6px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 48px}
-.cta-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--border);border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s,border-color .2s}
-.cta-row a:hover{color:var(--amber);border-color:var(--amber)}
-.cta-row a.primary{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
-
-.policy section{scroll-margin-top:84px;margin-bottom:44px}
-.policy h2{display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:600;color:var(--text);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.policy h2 .num{font-size:11px;color:var(--amber);letter-spacing:2px;font-weight:600;flex-shrink:0}
-.policy p{font-size:15px;line-height:1.9;color:var(--text);font-weight:300;margin-bottom:14px}
+.policy section{scroll-margin-top:72px;padding:28px 0 20px;border-top:1px solid var(--border)}
+.policy h2{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+.policy h2 .num{flex-shrink:0;color:var(--text-muted);font-family:var(--font);font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.policy p{margin-bottom:14px;font-size:16px;line-height:1.8}
 .policy ul{list-style:none;margin:0 0 14px}
-.policy ul li{position:relative;padding-left:20px;font-size:15px;line-height:1.85;font-weight:300;margin-bottom:10px}
-.policy ul li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--amber);opacity:.8}
-.policy ol.steps{margin:0 0 14px 22px}
-.policy ol.steps li{padding-left:4px;font-size:15px;line-height:1.85;font-weight:300;margin-bottom:12px}
-.policy ol.steps li::marker{color:var(--amber);font-weight:600}
+.policy ul li{position:relative;margin-bottom:10px;padding-left:18px;font-size:16px;line-height:1.8}
+.policy ul li::before{content:'';position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .policy strong,.policy b{font-weight:600}
-.policy a{color:var(--amber);text-decoration:none}
-.policy a:hover{text-decoration:underline}
-.policy .hint{font-size:13px;color:var(--text-muted);line-height:1.8}
-.fields{border:1px solid var(--border);border-radius:12px;background:var(--panel-bg);overflow:hidden;margin:4px 0 16px}
-.field{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 20px}
-.field+.field{border-top:1px solid var(--border)}
-.field dt{font-size:13px;font-weight:600;color:var(--amber);letter-spacing:.3px;line-height:1.7}
-.field dd{font-size:14px;line-height:1.8;color:var(--text);font-weight:300}
-.field a{color:var(--amber);text-decoration:none}
-.field a:hover{text-decoration:underline}
-code{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.85em;color:var(--gold);word-break:break-word}
-code.sha{word-break:break-all}
-
-.tablist{display:none;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tabs-ready .tablist{display:flex}
-.tablist button{min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
-.tablist button:hover{color:var(--amber);border-color:var(--amber)}
-.tablist button[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
-.tablist button:focus-visible,.copy:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.tabpanel{border:1px solid var(--border);border-radius:12px;background:var(--panel-bg);padding:18px 20px 6px;margin-bottom:16px}
-.tabpanel-h{font-size:15px;font-weight:600;color:var(--amber);margin-bottom:12px}
-.tabs-ready .tabpanel-h{display:none}
-.cmd-wrap{position:relative;margin:4px 0 14px}
-.cmd{display:block;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:12px 84px 12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;color:var(--gold);overflow-x:auto;white-space:pre}
-.copy{position:absolute;top:7px;right:7px;min-height:32px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:var(--panel-bg);color:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:color .2s,border-color .2s}
-.copy:hover{color:var(--amber);border-color:var(--amber)}
-
-.ask-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}
-.ask{border:1px solid var(--border);border-radius:10px;background:var(--panel-bg);padding:14px 16px}
-.ask-q{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
-.ask-w{display:block;font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:6px}
-.ask-c{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--gold);line-height:1.6}
-
-[data-theme="light"] .fields,[data-theme="light"] .tabpanel,[data-theme="light"] .ask{box-shadow:0 1px 4px rgba(0,0,0,0.05)}
-body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-color .4s}
+.policy a,.doc-foot a,.plan a,.field a,.section-desc a,.lead a,.note a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
+.policy a:hover,.doc-foot a:hover,.plan a:hover,.field a:hover,.section-desc a:hover,.lead a:hover,.note a:hover{text-decoration-color:currentColor}
+.doc a:focus-visible,.doc button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fields{margin:4px 0 20px;border-top:1px solid var(--text)}
+.field{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:12px 0;border-bottom:1px solid var(--border)}
+.field dt{font-size:15px;font-weight:600;line-height:1.7}
+.field dd{font-size:15px;line-height:1.75}
+code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:var(--mono);font-size:.86em;word-break:break-word}
+.doc-foot{margin-top:8px;padding-top:20px;border-top:1px solid var(--border);color:var(--text-muted);font-size:14px;line-height:1.75}
 
 @media(max-width:768px){
-  .container{padding:0 16px}
-  .doc{padding:88px 0 48px}
-  .field{grid-template-columns:1fr;gap:4px;padding:12px 14px}
-  .policy p,.policy ul li,.policy ol.steps li{font-size:14px}
-  .ask-list{grid-template-columns:1fr}
-  .tabpanel{padding:14px 14px 4px}
+  .container{padding:0 20px}
+  .doc{padding:84px 0 16px}
+  .field{grid-template-columns:minmax(0,1fr);gap:2px}
+  .toc a{min-height:44px}
+}
+/* 스킬 화면 */
+.lead{margin-bottom:12px}
+.nope{margin-bottom:22px;color:var(--text-muted);font-size:15px;line-height:1.75}
+.nope b{margin-right:6px;color:var(--text);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 44px}
+.cta-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--mid);border-radius:4px;color:var(--text);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s}
+.cta-row a:hover{border-color:currentColor}
+.cta-row a.primary{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
+.policy ol.steps{margin:0 0 14px 22px}
+.policy ol.steps li{margin-bottom:12px;padding-left:4px;font-size:16px;line-height:1.8}
+.policy ol.steps li::marker{color:var(--accent);font-weight:600}
+.policy .hint{color:var(--text-muted);font-size:14px;line-height:1.75}
+.field{grid-template-columns:150px minmax(0,1fr)}
+code.sha{word-break:break-all}
+.tablist{display:none;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs-ready .tablist{display:flex}
+.tablist button{min-height:44px;padding:0 14px;border:1px solid var(--mid);border-radius:4px;background:transparent;color:var(--text);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.tablist button:hover{border-color:currentColor}
+.tablist button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
+.tabpanel{margin-bottom:20px;padding:20px 20px 6px;border:1px solid var(--border);border-radius:6px}
+.tabpanel-h{margin-bottom:12px;font-size:16px;font-weight:600}
+.tabs-ready .tabpanel-h{display:none}
+.cmd-wrap{position:relative;margin:4px 0 14px}
+.cmd{display:block;padding:12px 84px 12px 14px;border-radius:4px;background:var(--card-bg);font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:6px;right:6px;min-height:34px;padding:0 12px;border:1px solid var(--mid);border-radius:4px;background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:border-color .2s}
+.copy:hover{border-color:currentColor}
+.ask-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 14px;border-top:1px solid var(--text)}
+.ask{padding:14px 0;border-bottom:1px solid var(--border)}
+.ask-q{display:block;margin-bottom:2px;font-size:16px;font-weight:600}
+.ask-w{display:block;margin-bottom:6px;color:var(--text-muted);font-size:14px;line-height:1.7}
+.ask-c{display:block;color:var(--text-muted);font-family:var(--mono);font-size:12.5px;line-height:1.6}
+@media(max-width:768px){
+  .field{grid-template-columns:minmax(0,1fr)}
+  .ask-list{grid-template-columns:minmax(0,1fr)}
+  .tabpanel{padding:16px 14px 4px}
+  .copy{min-height:40px}
 }
 
-/* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page.
+/* oqz:chrome-css v2 — shared header + footer for every felpra.ai / api.felpra.ai page.
+   Same look as the blog header (blog src/styles/oqz-chrome.css). Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
-.oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;transition:background-color .3s,box-shadow .3s,transform .25s ease}
-.oqz-header.scrolled,.oqz-header.open{background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
-.oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--amber);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
-.oqz-brand img{width:31px;height:28px;filter:drop-shadow(0 0 6px rgba(212,168,83,0.3))}
+.oqz-header{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 24px;background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border);transition:background-color .3s,box-shadow .3s,transform .25s ease}
+.oqz-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-right:8px;color:var(--accent);text-decoration:none;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.oqz-brand img{width:31px;height:28px}
 [data-theme="light"] .oqz-brand img{filter:brightness(0.3)}
 .oqz-menu{display:flex;align-items:center;gap:4px}
 .oqz-menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s,background-color .2s}
-.oqz-menu a:hover{color:var(--amber);background:var(--hover)}
-.oqz-menu a[aria-current]{color:var(--amber)}
-.oqz-menu a.oqz-cta{margin-left:8px;border:1px solid var(--amber);color:var(--amber);font-weight:600}
-.oqz-menu a.oqz-cta:hover{background:rgba(212,168,83,0.12)}
+.oqz-menu a:hover{color:var(--accent);background:var(--hover)}
+.oqz-menu a[aria-current]{color:var(--accent)}
+.oqz-menu a.oqz-cta{margin-left:8px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.oqz-menu a.oqz-cta:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .oqz-lang{display:flex;margin-left:8px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .oqz-lang button{min-width:40px;min-height:34px;border:0;background:transparent;color:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:background-color .2s,color .2s}
-.oqz-lang button.active{background:var(--amber);color:var(--bg)}
+.oqz-lang button.active{background:var(--accent);color:var(--bg)}
 .oqz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .oqz-menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
 .oqz-menu-icon,.oqz-menu-icon::before,.oqz-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor;transition:transform .2s,opacity .2s}
@@ -154,11 +159,10 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
 .oqz-header.open .oqz-menu-icon{background:transparent}
 .oqz-header.open .oqz-menu-icon::before{transform:translateY(6px) rotate(45deg)}
 .oqz-header.open .oqz-menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
-.oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:860px){
-  .oqz-header{padding:6px 12px;background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--border)}
+  .oqz-header{padding:6px 12px}
   .oqz-header.oqz-hidden{transform:translateY(-100%);box-shadow:none}
-  .oqz-nav-hidden .progress-bar{transform:translateY(-100%)}
   .oqz-menu-btn{display:inline-flex}
   .oqz-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 56px);overflow-y:auto;padding:4px 16px 20px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,0.25)}
   .oqz-header.open .oqz-menu{display:flex}
@@ -167,21 +171,19 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
   .oqz-lang{align-self:center;margin:16px 0 0}
   .oqz-lang button{min-width:72px;min-height:44px;font-size:13px}
 }
-.oqz-footer{margin-top:40px;padding:56px 24px 40px;border-top:1px solid var(--border);font-family:var(--font)}
+.oqz-footer{margin-top:64px;padding:56px 24px 40px;border-top:1px solid var(--border);font-family:var(--font)}
 .oqz-footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto 32px}
-.oqz-footer-h{margin-bottom:8px;color:var(--amber);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.oqz-footer-h{margin-bottom:8px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 .oqz-footer ul{list-style:none;margin:0;padding:0}
 .oqz-footer li a{display:inline-flex;align-items:center;min-height:34px;color:var(--text-muted);text-decoration:none;font-size:13px;transition:color .2s}
-.oqz-footer li a:hover,.oqz-footer li a[aria-current]{color:var(--amber)}
-.oqz-footer-disc{max-width:720px;margin:0 auto 10px;color:var(--text-muted);font-size:11px;line-height:1.8;text-align:center}
-.oqz-footer-copy{color:var(--text-muted);font-size:11px;text-align:center;opacity:.7}
+.oqz-footer li a:hover,.oqz-footer li a[aria-current]{color:var(--accent)}
+.oqz-footer-disc{max-width:720px;margin:0 auto 10px;color:var(--text-muted);font-size:12px;line-height:1.8;text-align:center}
+.oqz-footer-copy{color:var(--text-muted);font-size:12px;text-align:center}
 @media (max-width:860px){
   .oqz-footer{padding:40px 16px 32px}
   .oqz-footer-grid{grid-template-columns:repeat(2,1fr);gap:20px 16px}
   .oqz-footer li a{min-height:44px}
 }
-.progress-bar{transition:transform .25s ease}
-@media (prefers-reduced-motion:reduce){.oqz-header,.progress-bar{transition:none}}
 /* /oqz:chrome-css */
 </style>
 <script>
@@ -208,7 +210,6 @@ body,.fields,.tabpanel,.ask{transition:background-color .4s,color .4s,border-col
 </head>
 <body>
 
-<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
 <!-- oqz:chrome-header v1 — identical on every felpra.ai / api.felpra.ai page -->
 <header class="oqz-header" id="oqzHeader">
   <a class="oqz-brand" href="https://felpra.ai/" data-anchor="hero" data-xlang><img src="https://felpra.ai/images/opt/logo-128.webp" alt="" width="31" height="28"><span>FELPRA</span></a>
@@ -481,7 +482,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
 <!--/email_off-->
 
 <script>
-/* oqz:chrome-js v1 — shared header/footer behaviour, identical on every page. No backslashes. */
+/* oqz:chrome-js v2 — shared header/footer behaviour, identical on every page. No backslashes. */
 (function () {
   var doc = document, root = doc.documentElement;
   var header = doc.getElementById('oqzHeader');
@@ -531,6 +532,10 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
   syncLinks();
   if (window.MutationObserver) new MutationObserver(syncLinks).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
 
+  // A folded block (<details>) opens when a link points at it.
+  function unfold(el) { if (el && el.tagName === 'DETAILS') el.open = true; }
+  try { unfold(location.hash ? doc.getElementById(location.hash.slice(1)) : null); } catch (err) {}
+
   // Home page: section links scroll in place (no reload, no new tab).
   var anchors = doc.querySelectorAll('a[data-anchor]');
   for (var k = 0; k < anchors.length; k++) {
@@ -540,6 +545,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
       if (!el) return;
       e.preventDefault();
       setOpen(false);
+      unfold(el);
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (id === 'hero') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -568,10 +574,15 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
         else navLinks[n].removeAttribute('aria-current');
       }
     };
+    // Blocks inside a section come after it in this list, so the inner one wins while it is on screen.
+    var ids = ['hero', 'briefing', 'channels', 'team', 'verify', 'flow', 'status', 'connect'], seen = {};
     var spy = new IntersectionObserver(function (entries) {
-      for (var q = 0; q < entries.length; q++) if (entries[q].isIntersecting) mark(entries[q].target.id);
+      for (var q = 0; q < entries.length; q++) seen[entries[q].target.id] = entries[q].isIntersecting;
+      var now = '';
+      for (var r = 0; r < ids.length; r++) if (seen[ids[r]]) now = ids[r];
+      mark(now);
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['hero', 'team', 'chat', 'flow', 'verify', 'connect', 'status', 'content'].forEach(function (id) {
+    ids.forEach(function (id) {
       var el = doc.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -579,8 +590,7 @@ claude plugin install felpra@felpra</pre><button class="copy" type="button" data
 
   // Phone widths: scrolling down slides the header away, scrolling up brings it back. Near the top,
   // with the menu open, or with focus inside the header it always stays. iOS bounce past the end is ignored.
-  // The scroll progress bar (top edge) hides and returns together with the header.
-  function setHidden(h) { header.classList.toggle('oqz-hidden', h); root.classList.toggle('oqz-nav-hidden', h); }
+  function setHidden(h) { header.classList.toggle('oqz-hidden', h); }
   var lastY = 0;
   function onScroll() {
     var y = Math.min(window.pageYOffset || root.scrollTop, root.scrollHeight - window.innerHeight);
@@ -673,14 +683,6 @@ setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en
     });
   }
 })();
-
-function onScroll() {
-  var h = document.documentElement;
-  var max = h.scrollHeight - h.clientHeight;
-  document.getElementById('progressFill').style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
-}
-window.addEventListener('scroll', onScroll);
-onScroll();
 </script>
 </body>
 </html>
