@@ -211,7 +211,7 @@ def main() -> int:
                     results.append(check_source(s))
         links = {u for d in walk(content) for k, u in d.items()
                  if k in {"href", "url"} and isinstance(u, str) and u.startswith("https://") and u not in seen}
-        for u in sorted(links | {"https://api.felpra.ai/pricing", "https://api.felpra.ai/keys",
+        for u in sorted(links | {"https://felpra.ai/pricing", "https://felpra.ai/keys",
                                  "https://blog.felpra.ai/", "https://github.com/felpra-ai/felpra-skills"}):
             if u.rstrip("/").endswith("/mcp"):
                 continue  # MCP 주소는 브라우저 GET 이 안내 페이지라 아래 tools/list 로 본다

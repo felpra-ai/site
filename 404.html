@@ -12,11 +12,11 @@
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <!--
   404 page for felpra.ai (GitHub Pages serves it for any missing path, so every URL here is absolute).
-  Shares the oqz:tokens / oqz:boot / oqz:chrome blocks with every page (tests/validation/test_site_chrome_sync.py).
+  Shares the oqz:tokens / oqz:boot / oqz:chrome blocks with every page.
 -->
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page
-   (tests/validation/test_site_chrome_sync.py). Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
+   Theme is chosen by the oqz:boot script. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
   --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
@@ -104,7 +104,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 .nf-links a.primary{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
 
 /* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
+   Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
@@ -246,8 +246,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <ul>
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
-        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>

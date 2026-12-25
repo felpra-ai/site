@@ -12,14 +12,11 @@
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <!--
-  ONE SOURCE, TWO URLS — this exact file is served at https://felpra.ai/privacy (landing repo)
-  and https://api.felpra.ai/privacy (monorepo mcps/health_route.py::_PRIVACY_HTML, mirrored into
-  the public package). Keep them byte-identical: links and assets are absolute for that reason.
-  No backslashes and no triple quotes anywhere — the MCP copy lives inside a Python string.
+  Published only at https://felpra.ai/privacy (until 2026-12-25 a copy was also served at api.felpra.ai/privacy).
 -->
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page
-   (tests/validation/test_site_chrome_sync.py). Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
+   Theme is chosen by the oqz:boot script. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
   --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
@@ -101,7 +98,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   .policy p,.policy ul li{font-size:14px}
 }
 /* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
+   Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
@@ -213,7 +210,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   <div class="section-label">Legal</div>
   <h1 class="section-title">Privacy Policy</h1>
   <p class="section-desc">FELPRA Trading Intelligence — MCP Server, API &amp; Website</p>
-  <div class="doc-meta">Last updated 2026-11-27 · Effective 2026-11-27</div>
+  <div class="doc-meta">Last updated 2026-12-25 · Effective 2026-12-25</div>
 
   <div class="toc">
     <a href="#en-purpose">Purpose</a><a href="#en-items">Items</a><a href="#en-retention">Retention</a>
@@ -230,7 +227,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   inform users elsewhere, including in the EU/EEA and the UK. Our own servers are located in the Republic of Korea.</p>
 
   <div class="note"><strong>Not investment advice.</strong> FELPRA provides market information computed from live market
-  prices; the trades, positions and P&amp;L it shows are paper trading. It does not make buy or sell recommendations.
+  prices. It does not provide its paper-trading records (trades, positions and P&amp;L). It does not make buy or sell recommendations.
   We do not execute trades, hold funds, or accept financial transactions.</div>
 
   <div class="policy">
@@ -492,7 +489,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-changes">
       <h2><span class="num">14</span>Changes</h2>
-      <p>This policy takes effect on 2026-11-27. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
+      <p>This policy takes effect on 2026-12-25. Change on 2026-12-25: corrected the service description — paper-trading records (trades, positions and P&amp;L) are no longer provided — and the place of publication (no change to how personal information is processed). Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
       (IP address and session key: 12 months to 90 days; user-agent, protocol session ID, API-key fingerprint, account
       identifier and search keyword now have the same limit), server logs mask IP addresses and are emptied within 90
       days, API keys are stored only as hashes, and incident notification is described — sections 02, 03 and 07
@@ -510,8 +507,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">This policy is published identically at <a href="https://felpra.ai/privacy">felpra.ai/privacy</a>
-  and <a href="https://api.felpra.ai/privacy">api.felpra.ai/privacy</a>.</p>
+  <p class="doc-foot">This policy is published at <a href="https://felpra.ai/privacy">felpra.ai/privacy</a>.</p>
 </article>
 
 <!-- ═══════════════════════════ KO ═══════════════════════════ -->
@@ -519,7 +515,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   <div class="section-label">법적 고지</div>
   <h1 class="section-title">개인정보 처리방침</h1>
   <p class="section-desc">FELPRA 트레이딩 인텔리전스 — MCP 서버, API 및 웹사이트</p>
-  <div class="doc-meta">최종 수정 2026-11-27 · 시행 2026-11-27</div>
+  <div class="doc-meta">최종 수정 2026-12-25 · 시행 2026-12-25</div>
 
   <div class="toc">
     <a href="#ko-purpose">처리 목적</a><a href="#ko-items">처리 항목</a><a href="#ko-retention">보유 기간</a>
@@ -534,8 +530,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   <code>api.felpra.ai</code>을 이용하거나 <code>felpra.ai</code>을 방문할 때 개인정보를 어떻게 처리하는지 설명하며,
   「개인정보 보호법」에 따라 작성되었습니다. FELPRA의 자체 서버는 대한민국에 있습니다.</p>
 
-  <div class="note"><strong>투자 권유가 아닙니다.</strong> FELPRA는 실시간 시세로 계산한 시장 정보를 제공하며, FELPRA가 보여 주는
-  매매 내역·포지션·손익은 가상매매(페이퍼 트레이딩) 결과입니다. 매수·매도를 권유하지 않으며, 매매를 실행하거나 자금을
+  <div class="note"><strong>투자 권유가 아닙니다.</strong> FELPRA는 실시간 시세로 계산한 시장 정보를 제공합니다.
+  가상매매(페이퍼 트레이딩)의 매매 내역·포지션·손익은 제공하지 않습니다. 매수·매도를 권유하지 않으며, 매매를 실행하거나 자금을
   보관하거나 금융 거래를 받지 않습니다.</div>
 
   <div class="policy">
@@ -755,7 +751,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-changes">
       <h2><span class="num">14</span>개인정보 처리방침의 변경</h2>
-      <p>본 방침은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
+      <p>본 방침은 2026년 12월 25일부터 시행합니다. 2026-12-25 변경: 서비스 설명 정정 — 가상매매의 매매 내역·포지션·손익을 더는 제공하지 않음 — 및 게시 주소 정리(개인정보 처리 방식은 바뀌지 않음). 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
       12개월 → 90일, User-agent·프로토콜 세션 ID·API 키 지문·계정 식별자·검색어도 같은 기한), 서버 로그의 IP 주소 가림과
       90일 안 비움, API 키 해시 보관, 사고 통지 절차 — 02·03·07절(12절 예시 추가). 2026-11-04 변경: 요청 기록에 응답의 <code>request_id</code> 를
       함께 남기고, 신고된 문제 확인을 위해 보낸 응답 내용을 최대 90일 보관(자유 입력 인자는 가림) — 01~04·07절. 2026-10-19 변경: 서비스 설명 정정 — 실시간 시세로 계산한 시장 정보이며 매매 내역·
@@ -768,8 +764,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">본 방침은 <a href="https://felpra.ai/privacy">felpra.ai/privacy</a> 와
-  <a href="https://api.felpra.ai/privacy">api.felpra.ai/privacy</a> 에 동일하게 게시됩니다.</p>
+  <p class="doc-foot">본 방침은 <a href="https://felpra.ai/privacy">felpra.ai/privacy</a> 에 게시됩니다.</p>
 </article>
 
 </div>
@@ -783,8 +778,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <ul>
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
-        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>

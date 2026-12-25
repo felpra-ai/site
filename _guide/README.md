@@ -20,7 +20,7 @@
 
 공통 값은 `content.json` 의 `site` 한 곳에만 둔다 — MCP 주소(`mcp_url`), 무료 한도(`free_daily`·`free_minute`),
 무료 도구 수(`free_tools`), 마지막 확인 날짜(`verified_on`). 글 안에서는 `{mcp_url}`·`{free_daily}`·`{free_minute}`·
-`{free_tools}`·`{verified_on}` 로 쓴다. 요금·한도의 정본은 `https://api.felpra.ai/pricing` 이고, 바뀌면 이 값과 FAQ 를 같이 고친다.
+`{free_tools}`·`{verified_on}` 로 쓴다. 요금·한도의 정본은 `pricing.html`(`https://felpra.ai/pricing`) 이고, 바뀌면 이 값과 FAQ 를 같이 고친다.
 스킬 판·갱신일·sha256 은 `skill/index.html` 의 `data-skill` 값을 그대로 읽는다(가이드에 따로 적지 않는다).
 
 ## 공식 문서 확인 규칙
@@ -86,4 +86,4 @@
 ## 공통 머리·바닥
 
 머리 메뉴·바닥·언어 전환은 `index.html` 의 `oqz:*` 블록을 그대로 복사한다. 메뉴를 바꾸려면 `index.html` 을 고친 뒤
-다른 페이지와 api.felpra.ai 사본·블로그를 맞추고(`tests/validation/test_site_chrome_sync.py`), `python _guide/build.py` 를 다시 돌린다.
+다른 페이지와 블로그의 메뉴를 맞추고 `python _guide/build.py` 를 다시 돌린다. 어긋나면 올리기 전 검사가 막는다.

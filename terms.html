@@ -12,13 +12,11 @@
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <!--
-  ONE SOURCE, TWO URLS — this exact file is served at https://felpra.ai/terms (landing repo)
-  and https://api.felpra.ai/terms (monorepo, same convention as _PRIVACY_HTML). Keep them byte-identical: links and assets are absolute for that reason.
-  No backslashes and no triple quotes anywhere — the MCP copy lives inside a Python string.
+  Published only at https://felpra.ai/terms (until 2026-12-25 a copy was also served at api.felpra.ai/terms).
 -->
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page
-   (tests/validation/test_site_chrome_sync.py). Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
+   Theme is chosen by the oqz:boot script. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
   --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
@@ -100,7 +98,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   .policy p,.policy ul li{font-size:14px}
 }
 /* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
+   Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
@@ -211,7 +209,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   <div class="section-label">Legal</div>
   <h1 class="section-title">Terms of Service</h1>
   <p class="section-desc">FELPRA Trading Intelligence — MCP Server &amp; API</p>
-  <div class="doc-meta">Last updated 2026-11-27 · Effective 2026-11-27</div>
+  <div class="doc-meta">Last updated 2026-12-25 · Effective 2026-12-25</div>
 
   <div class="toc">
     <a href="#en-service">Service</a><a href="#en-advice">Not advice</a><a href="#en-clients">AI clients</a>
@@ -226,7 +224,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   of that client.</p>
 
   <div class="note"><strong>Not investment advice.</strong> FELPRA provides market information computed from live market
-  prices; the trades, positions and P&amp;L it shows are paper trading. It does not make buy or sell recommendations.
+  prices. It does not provide its paper-trading records (trades, positions and P&amp;L). It does not make buy or sell recommendations.
   We do not execute trades, hold funds, or accept financial transactions.</div>
 
   <div class="policy">
@@ -243,7 +241,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <p>This is the most important term in this document.</p>
       <ul>
         <li>FELPRA outputs are <strong>signal scores and observed market states computed from live market prices</strong>, not recommendations to buy, sell or hold any asset.</li>
-        <li>Trade, position and P&amp;L figures come from <strong>paper trading</strong> (simulated, no real money). Past hit rates and results do not guarantee future outcomes, and paper-trading results do not predict real-money results.</li>
+        <li>Trade, position and P&amp;L figures were records of <strong>paper trading</strong> (simulated, no real money) and are no longer provided as of 2026-12-25. Past hit rates and results do not guarantee future outcomes, and paper-trading results do not predict real-money results.</li>
         <li>FELPRA is <strong>not</strong> a licensed investment adviser, broker or financial institution and provides no personalized investment advice. Using the service creates no advisory or fiduciary relationship.</li>
         <li>Responses carry <code>disclaimer</code>, <code>is_investment_advice=false</code> and <code>data_classification=research_information_only</code>.</li>
         <li><strong>You are solely responsible for any trading or financial decision you make.</strong></li>
@@ -279,11 +277,11 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <h2><span class="num">05</span>Access, API keys and rate limits</h2>
       <dl class="fields">
         <div class="field"><dt>Free — no key</dt><dd>1,500 requests per day · 60 per minute · core and verification tools</dd></div>
-        <div class="field"><dt>Pro — API key</dt><dd>50,000 requests per day · 200 per minute · adds operational data</dd></div>
+        <div class="field"><dt>Pro — API key</dt><dd>50,000 requests per day · 200 per minute · adds hit-rate tables and correlation maps</dd></div>
       </dl>
       <ul>
         <li>Requests without a key use the Free tier. A request with an <strong>invalid, inactive or expired key is rejected</strong> with HTTP 401 and a <code>WWW-Authenticate</code> header; it is not silently downgraded.</li>
-        <li>The tools available depend on the tier. The Free tier includes the core tools and every track-record verification tool; on the Free tier, trade history lists closed trades 24 hours after the close. Pro adds paper-trading positions and the decision logs behind them, real-time trade history, bulk export and correlation / lead-lag maps. Tool names that were replaced keep working as hidden aliases and name their replacement in <code>_meta.deprecated</code>.</li>
+        <li>The tools available depend on the tier. The Free tier includes the core tools and the tools that check the prediction ledger (active and resolved predictions, ledger integrity). Pro adds the hit-rate tables (prediction accuracy, signal and sector calibration) and correlation / lead-lag maps. Trade history, paper-trading positions, decision logs and bulk export are not provided on any tier. Tool names that were replaced keep working as hidden aliases and name their replacement in <code>_meta.deprecated</code>.</li>
         <li>Exceeding a limit returns HTTP 429 with a <code>Retry-After</code> header. Current limits are reported in <code>X-RateLimit-*</code> response headers.</li>
         <li>API keys are issued to the requester, must be kept confidential and must not be shared or resold. We may revoke a key that is misused or exposed.</li>
         <li>The Free tier is free of charge. Terms for paid (Pro) access or metered billing will be published before they take effect; unpaid Pro access may be suspended.</li>
@@ -334,7 +332,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="en-changes">
       <h2><span class="num">11</span>Changes</h2>
-      <p>These Terms take effect on 2026-11-27. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
+      <p>These Terms take effect on 2026-12-25. Change on 2026-12-25: trade history, paper-trading positions, decision logs and bulk export are no longer provided on any tier, and the hit-rate tables are on the Pro tier — sections 02 and 05. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
       the tools available now depend on the tier — section 05 (the Free tier keeps the core tools and every track-record verification
       tool, with trade history delayed 24 hours after the close; Pro adds operational data). Change on 2026-10-19: clarified that signal scores are computed from live market prices
       and that only trade, position and P&amp;L figures are paper trading — sections 01–03 (no change to your rights or
@@ -358,8 +356,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">These Terms are published identically at <a href="https://felpra.ai/terms">felpra.ai/terms</a>
-  and <a href="https://api.felpra.ai/terms">api.felpra.ai/terms</a>.
+  <p class="doc-foot">These Terms are published at <a href="https://felpra.ai/terms">felpra.ai/terms</a>.
   See also the <a href="https://felpra.ai/privacy">Privacy Policy</a>.</p>
 </article>
 
@@ -368,7 +365,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   <div class="section-label">법적 고지</div>
   <h1 class="section-title">이용약관</h1>
   <p class="section-desc">FELPRA 트레이딩 인텔리전스 — MCP 서버 및 API</p>
-  <div class="doc-meta">최종 수정 2026-11-27 · 시행 2026-11-27</div>
+  <div class="doc-meta">최종 수정 2026-12-25 · 시행 2026-12-25</div>
 
   <div class="toc">
     <a href="#ko-service">서비스</a><a href="#ko-advice">투자자문 아님</a><a href="#ko-clients">AI 클라이언트</a>
@@ -382,8 +379,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
   것으로 봅니다. FELPRA에 연결하는 AI 클라이언트나 연동 서비스를 운영하는 경우, 해당 클라이언트를 대표하여 본 약관에
   동의한 것으로 봅니다.</p>
 
-  <div class="note"><strong>투자 권유가 아닙니다.</strong> FELPRA는 실시간 시세로 계산한 시장 정보를 제공하며, FELPRA가 보여 주는
-  매매 내역·포지션·손익은 가상매매(페이퍼 트레이딩) 결과입니다. 매수·매도를 권유하지 않으며, 매매를 실행하거나 자금을
+  <div class="note"><strong>투자 권유가 아닙니다.</strong> FELPRA는 실시간 시세로 계산한 시장 정보를 제공합니다.
+  가상매매(페이퍼 트레이딩)의 매매 내역·포지션·손익은 제공하지 않습니다. 매수·매도를 권유하지 않으며, 매매를 실행하거나 자금을
   보관하거나 금융 거래를 받지 않습니다.</div>
 
   <div class="policy">
@@ -400,7 +397,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <p>본 약관에서 가장 중요한 조항입니다.</p>
       <ul>
         <li>FELPRA의 결과물은 <strong>실시간 시세로 계산한 신호 점수와 관측된 시장 상태</strong>이며, 어떤 자산의 매수·매도·보유 권유도 아닙니다.</li>
-        <li>매매 내역·포지션·손익 수치는 <strong>페이퍼 트레이딩</strong>(실제 자금 없는 모의매매) 결과입니다. 과거 적중률과 성과는 미래 결과를 보장하지 않으며, 모의 성과가 실제 수익을 뜻하지 않습니다.</li>
+        <li>매매 내역·포지션·손익 수치는 <strong>페이퍼 트레이딩</strong>(실제 자금 없는 모의매매) 기록이며, 2026-12-25부터 제공하지 않습니다. 과거 적중률과 성과는 미래 결과를 보장하지 않으며, 모의 성과가 실제 수익을 뜻하지 않습니다.</li>
         <li>FELPRA는 투자자문업자·투자중개업자·금융기관이 <strong>아니며</strong>, 개인 맞춤형 투자자문을 제공하지 않습니다. 서비스 이용으로 자문 관계나 신탁 관계가 성립하지 않습니다.</li>
         <li>응답에는 <code>disclaimer</code>, <code>is_investment_advice=false</code>, <code>data_classification=research_information_only</code>가 포함됩니다.</li>
         <li><strong>모든 거래 및 재무 결정의 책임은 이용자 본인에게 있습니다.</strong></li>
@@ -436,12 +433,12 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <h2><span class="num">05</span>접근, API 키 및 호출 제한</h2>
       <dl class="fields">
         <div class="field"><dt>Free — 키 없음</dt><dd>하루 1,500회 · 분당 60회 · 핵심·검증 툴</dd></div>
-        <div class="field"><dt>Pro — API 키</dt><dd>하루 50,000회 · 분당 200회 · 운영 데이터 추가</dd></div>
+        <div class="field"><dt>Pro — API 키</dt><dd>하루 50,000회 · 분당 200회 · 적중률 표와 상관 지도 추가</dd></div>
       </dl>
       <ul>
         <li>키 없이 보낸 요청은 Free 등급으로 처리됩니다. <strong>유효하지 않거나 비활성·만료된 키로 보낸 요청은 거부</strong>되며
         HTTP 401과 <code>WWW-Authenticate</code> 헤더가 반환됩니다(무료 등급으로 조용히 낮춰 처리하지 않습니다).</li>
-        <li>쓸 수 있는 툴은 등급에 따라 다릅니다. Free 등급에는 핵심 툴과 모든 기록 검증 툴이 포함되며, Free 등급의 체결 이력은 청산 후 24시간이 지난 거래부터 보입니다. Pro는 가상매매 포지션과 그 결정 기록, 실시간 체결 이력, 일괄 내보내기, 상관·선후행 지도를 더합니다. 이름이 바뀐 툴은 숨김 별칭으로 계속 동작하며 <code>_meta.deprecated</code>에 대체 툴을 알려 줍니다.</li>
+        <li>쓸 수 있는 툴은 등급에 따라 다릅니다. Free 등급에는 핵심 툴과 예측 원장을 확인하는 툴(진행 중·판정된 예측, 원장 무결성)이 포함됩니다. Pro는 적중률 표(예측 정확도·시그널과 섹터 보정)와 상관·선후행 지도를 더합니다. 체결 이력, 가상매매 포지션, 결정 기록, 일괄 내보내기는 어느 등급에서도 제공하지 않습니다. 이름이 바뀐 툴은 숨김 별칭으로 계속 동작하며 <code>_meta.deprecated</code>에 대체 툴을 알려 줍니다.</li>
         <li>제한을 초과하면 HTTP 429와 <code>Retry-After</code> 헤더가 반환됩니다. 현재 한도는 <code>X-RateLimit-*</code> 응답 헤더로 안내됩니다.</li>
         <li>API 키는 요청자에게 발급되며 비밀로 유지해야 하고, 공유·재판매할 수 없습니다. 오용되거나 노출된 키는 폐기할 수 있습니다.</li>
         <li>Free 등급은 무료입니다. 유료(Pro) 이용이나 사용량 기반 과금 조건은 시행 전에 공개하며, 미납 시 Pro 이용이 중지될 수 있습니다.</li>
@@ -490,7 +487,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
 
     <section id="ko-changes">
       <h2><span class="num">11</span>약관 변경</h2>
-      <p>본 약관은 2026년 11월 27일부터 시행합니다. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
+      <p>본 약관은 2026년 12월 25일부터 시행합니다. 2026-12-25 변경: 체결 이력·가상매매 포지션·결정 기록·일괄 내보내기를 어느 등급에서도 제공하지 않고, 적중률 표는 Pro 등급에서 제공함 — 02·05조. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
       쓸 수 있는 툴이 등급에 따라 달라집니다 — 05조(Free 등급은 핵심 툴과 모든 기록 검증 툴을 유지하며 체결 이력은 청산 후 24시간 뒤부터 보이고,
       Pro는 운영 데이터를 더함). 2026-10-19 변경: 신호 점수는 실시간 시세로 계산하며 매매 내역·포지션·손익만
       가상매매임을 명확히 함 — 01~03조(이용자의 권리·의무 변경 없음). 변경 사항은 상단의 날짜를 갱신하여 알리며,
@@ -512,8 +509,7 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
     </section>
   </div>
 
-  <p class="doc-foot">본 약관은 <a href="https://felpra.ai/terms">felpra.ai/terms</a> 와
-  <a href="https://api.felpra.ai/terms">api.felpra.ai/terms</a> 에 동일하게 게시됩니다.
+  <p class="doc-foot">본 약관은 <a href="https://felpra.ai/terms">felpra.ai/terms</a> 에 게시됩니다.
   <a href="https://felpra.ai/privacy">개인정보 처리방침</a>도 함께 확인하세요.</p>
 </article>
 
@@ -528,8 +524,8 @@ body,.fields,.note{transition:background-color .4s,color .4s,border-color .4s}
       <ul>
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
-        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>

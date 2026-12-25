@@ -56,7 +56,7 @@
       "url": "https://api.felpra.ai/mcp",
       "downloadUrl": "https://pypi.org/project/felpra-trading-mcp/",
       "description": "Remote MCP server exposing per-role position map readings computed from live market prices, market regimes and a hash-chained prediction ledger for crypto, Korean and US markets. Not investment advice.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://api.felpra.ai/pricing" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://felpra.ai/pricing" },
       "publisher": { "@id": "https://felpra.ai/#org" }
     }
   ]
@@ -65,8 +65,8 @@
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|noto-sans-kr:300,400,500,700" rel="stylesheet">
 <style>
-/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page
-   (tests/validation/test_site_chrome_sync.py). Theme is chosen by the oqz:boot script. */
+/* oqz:tokens v1 — reset, color tokens (dark default + light), base, overlays. Identical on every page.
+   Theme is chosen by the oqz:boot script. */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root,[data-theme="dark"]{
   --bg:#1c1c24;--panel-bg:#252530;--card-bg:#2a2a36;
@@ -421,7 +421,7 @@ body,.chat-panel,.stat,.status-item,.arch-node,.arch-output-item,.char-card,.loa
 #content{min-height:auto;padding-bottom:40px}
 
 /* oqz:chrome-css v1 — shared header + footer for every felpra.ai / api.felpra.ai page.
-   Keep this block byte-identical in every page (tests/validation/test_site_chrome_sync.py).
+   Keep this block byte-identical in every page.
    No backslashes, no triple quotes: the api.felpra.ai copies live inside Python strings. */
 [data-lang="en"] [data-l="ko"],[data-lang="ko"] [data-l="en"]{display:none !important}
 [id]{scroll-margin-top:72px}
@@ -763,8 +763,8 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
     <div class="connect-links reveal">
       <a class="connect-guide" href="https://felpra.ai/guide/" data-xlang data-i18n="connect_link_guide">Step-by-step guide for your AI →</a>
       <a href="https://felpra.ai/skill/" data-xlang data-i18n="connect_link_skill">Agent skill →</a>
-      <a href="https://api.felpra.ai/pricing" data-xlang data-i18n="connect_link_pricing">Pricing &amp; limits →</a>
-      <a href="https://api.felpra.ai/keys" data-xlang data-i18n="connect_link_keys">API keys (Pro) →</a>
+      <a href="https://felpra.ai/pricing" data-xlang data-i18n="connect_link_pricing">Pricing &amp; limits →</a>
+      <a href="https://felpra.ai/keys" data-xlang data-i18n="connect_link_keys">API keys (Pro) →</a>
       <a href="https://github.com/felpra-ai/felpra-trading-mcp#quick-start" target="_blank" rel="noopener" data-i18n="connect_link_selfhost">Self-host with pip ↗</a>
     </div>
   </div>
@@ -788,7 +788,7 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_llm">LLM Agents & Debate</div><div class="status-badge active">ACTIVE</div></div>
       <div class="status-item"><div class="status-dot active"></div><div class="status-name" data-i18n="st_blog">Daily Blog & YouTube 24/7 Stream</div><div class="status-badge active">ACTIVE</div></div>
     </div>
-    <div class="status-foot reveal" data-i18n="status_foot">Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.</div>
+    <div class="status-foot reveal" data-i18n="status_foot">Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices. Paper-trading results are not published.</div>
   </div>
 </div>
 
@@ -830,8 +830,8 @@ document.documentElement.classList.add('reveal-on');}catch(e){}})();</script>
       <ul>
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
-        <li><a href="https://api.felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://api.felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
+        <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
+        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>
@@ -1098,8 +1098,8 @@ const I18N = {
   st_llm:       { en: 'LLM Agents &amp; Debate', ko: 'LLM 에이전트 · 토론' },
   st_blog:      { en: 'Daily Blog &amp; YouTube 24/7 Stream', ko: '데일리 블로그 · 유튜브 24시간 방송' },
   status_foot: {
-    en: 'Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices; trade and P&amp;L figures come from paper trading.',
-    ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 위치지도 판독과 예측은 실시간 시세로 계산하며, 매매·손익 수치는 가상매매 기준입니다.'
+    en: 'Rows marked ● live are re-checked against <a href="https://api.felpra.ai/health">api.felpra.ai/health</a> every 60 seconds. Position map readings and predictions are computed from live market prices. Paper-trading results are not published.',
+    ko: '● live 표시 항목은 60초마다 <a href="https://api.felpra.ai/health">api.felpra.ai/health</a>로 다시 확인합니다. 위치지도 판독과 예측은 실시간 시세로 계산합니다. 가상매매 결과는 공개하지 않습니다.'
   },
   // Content link cards → blog.felpra.ai
   content_label:        { en: 'Content', ko: '콘텐츠' },
