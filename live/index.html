@@ -389,5 +389,25 @@ b,strong{font-weight:600}
 })();
 </script>
 
+<script>
+var BLOG_BASE = 'https://blog.felpra.ai/';
+var TITLES = { en: 'Watch live — FELPRA', ko: '어떤 화면으로 볼까요? — FELPRA' };
+
+function setLang(lang) {
+  var root = document.documentElement;
+  root.setAttribute('data-lang', lang);
+  root.lang = lang;
+  try { localStorage.setItem('oqz-lang', lang); } catch (e) {}
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langKo').classList.toggle('active', lang === 'ko');
+  document.title = TITLES[lang];
+  // Blog links follow the site language (EN → blog /en/ mirror) — same rule as the home page.
+  var links = document.querySelectorAll('a[data-blog-path]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].href = BLOG_BASE + (lang === 'en' ? 'en/' : '') + links[i].getAttribute('data-blog-path');
+  }
+}
+setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
+</script>
 </body>
 </html>
