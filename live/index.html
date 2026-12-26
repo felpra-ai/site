@@ -389,58 +389,5 @@ b,strong{font-weight:600}
 })();
 </script>
 
-<script>
-var BLOG_BASE = 'https://blog.felpra.ai/';
-var TITLES = { en: 'Where to start — FELPRA', ko: '어디서부터 볼까요? — FELPRA' };
-var latest = null;
-
-// 최신 호는 날짜만 적는다. 제목에 그날의 결론이 들어 있어서, 내용은 들어가서 보게 한다(첫 화면과 같은 표시).
-function issueDay(b, l) {
-  var ko = l === 'ko', day = /(20[0-9]{2})-([0-9]{2})-([0-9]{2})-(am|pm)/.exec(b.url[l]);
-  if (!day) return b.no;
-  return new Intl.DateTimeFormat(ko ? 'ko-KR' : 'en-US', { timeZone: 'UTC', month: ko ? 'long' : 'short', day: 'numeric', weekday: 'long' }).format(Date.UTC(+day[1], day[2] - 1, +day[3])) + ' ' + (day[4] === 'am' ? (ko ? '오전' : 'morning') : (ko ? '오후' : 'afternoon'));
-}
-
-// 최신 호와 최근 화. 자료를 읽은 뒤와 언어를 바꿀 때 같은 함수로 채운다.
-function showLatest() {
-  if (!latest) return;
-  var lang = document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en';
-  var issue = document.getElementById('newIssue'), toon = document.getElementById('newToon');
-  if (latest.briefing) {
-    issue.href = latest.briefing.url[lang];
-    issue.querySelectorAll('[data-l]').forEach(function (s) {
-      s.querySelector('b').textContent = issueDay(latest.briefing, s.getAttribute('data-l'));
-    });
-    issue.hidden = false;
-  }
-  if (latest.toon) {
-    toon.href = latest.toon.url;
-    toon.querySelector('b').textContent = latest.toon.title;
-    toon.hidden = false;
-  }
-}
-
-function setLang(lang) {
-  var root = document.documentElement;
-  root.setAttribute('data-lang', lang);
-  root.lang = lang;
-  try { localStorage.setItem('oqz-lang', lang); } catch (e) {}
-  document.getElementById('langEn').classList.toggle('active', lang === 'en');
-  document.getElementById('langKo').classList.toggle('active', lang === 'ko');
-  document.title = TITLES[lang];
-  // Blog links follow the site language (EN → blog /en/ mirror) — same rule as the home page.
-  var links = document.querySelectorAll('a[data-blog-path]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].href = BLOG_BASE + (lang === 'en' ? 'en/' : '') + links[i].getAttribute('data-blog-path');
-  }
-  showLatest();
-}
-setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
-
-fetch(BLOG_BASE + 'latest.json')
-  .then(function (r) { if (!r.ok) throw new Error('latest.json ' + r.status); return r.json(); })
-  .then(function (d) { latest = d; showLatest(); })
-  .catch(function (e) { console.warn('최신 호와 최근 화를 읽지 못해 그 줄을 비웠습니다:', e.message); });
-</script>
 </body>
 </html>
