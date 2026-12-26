@@ -16,7 +16,7 @@
 - [Prediction ledger hash chain](https://api.felpra.ai/ledger): daily SHA-256 chain with the canonical recipe, recomputable by third parties (JSON).
 - [Ledger anchors](https://blog.felpra.ai/en/anchors/): public anchors timestamped to the Bitcoin blockchain with OpenTimestamps.
 - [Hypothesis checks](https://blog.felpra.ai/en/checks/): hypotheses the daily briefing sets down before the outcome, with the result once their check time comes, refuted and unconfirmed ones included.
-- [Methodology](https://blog.felpra.ai/en/methodology/): how the briefing fills in its figures, settles its hypotheses and grades signal reliability, and what it leaves out.
+- [Methodology](https://blog.felpra.ai/en/methodology/): how the briefing fills in its figures and settles its hypotheses, what to keep in mind when reading it, and what it leaves out.
 - [Corrections](https://blog.felpra.ai/en/corrections/): defects found in the record and how they were fixed.
 
 ## Daily content
