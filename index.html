@@ -198,7 +198,9 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .now dl{display:flex;flex-wrap:wrap;gap:4px 32px}
 .now dl div{display:flex;align-items:baseline;gap:9px}
 .now dt{color:var(--on-night);font-size:14px}
-.now dd{min-width:var(--w,2em);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.now dd{min-width:2em;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.now dd a{display:inline-block;margin:-11px 0;padding:11px 0;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:5px}
+.now dd a:hover{text-decoration-color:currentColor}
 .now-note{margin-left:auto;color:var(--on-night);font-size:13px}
 
 /* ── 구역 공통 ── */
@@ -211,30 +213,15 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .gos{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:20px}
 .gos p{color:var(--text-muted);font-size:15px}
 
-/* ── 데일리 브리핑 ── 캐릭터 없이 표지와 표로 보여 준다. */
-.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:32px}
-.issue{display:flex;flex-direction:column;min-height:392px;padding:28px 32px 26px;border-radius:3px;background:#17454f;color:#fff;text-decoration:none}
-.issue-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.28);color:#cfe0e4;font-size:14px}
+/* ── 데일리 브리핑 ── 캐릭터 없이 표지 한 장으로 보여 준다. */
+.issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:56px;margin-top:32px;padding:28px 32px 30px;border-radius:3px;background:#17454f;color:#fff;text-decoration:none}
+.issue-top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.28);color:#cfe0e4;font-size:14px}
 .issue-top b{color:#fff}
-.issue-title{margin-top:26px;font-family:var(--serif);font-size:clamp(24px,2.7vw,33px);font-weight:600;line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
-.issue-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:auto;padding-top:28px;color:#cfe0e4;font-size:15px}
-.issue-in>span{padding:9px 0;border-top:1px solid rgba(255,255,255,.2)}
-.issue-go{align-self:flex-start;margin-top:18px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:6px}
+.issue-title{margin-top:30px;font-family:var(--serif);font-size:clamp(24px,2.7vw,33px);font-weight:600;line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
+.issue-in{grid-column:2;grid-row:2/4;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:34px;color:#cfe0e4;font-size:15px}
+.issue-in>span{padding:11px 0;border-top:1px solid rgba(255,255,255,.2)}
+.issue-go{grid-column:1;grid-row:3;justify-self:start;margin-top:44px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:6px}
 .issue:hover .issue-go{text-decoration-color:currentColor}
-.lean{width:100%;border-collapse:collapse;font-size:15px}
-.lean caption{padding-bottom:12px;font-size:18px;font-weight:600;line-height:1.45;text-align:left}
-.lean thead th{padding:9px 4px;border-top:2px solid var(--text);border-bottom:1px solid var(--border);color:var(--text-muted);font-size:13px;font-weight:500}
-.lean thead th:first-child{text-align:left;padding-left:0}
-.lean tbody th{padding:9px 8px 9px 0;font-weight:500;text-align:left}
-.lean tbody th small{margin-left:7px;color:var(--text-muted);font-size:13px;font-weight:400}
-.lean td{width:21%;padding:0;text-align:center}
-.lean tbody tr{border-bottom:1px solid var(--border)}
-.lean td i{display:block;width:100%;height:2px;background:var(--border)}
-.lean td.on i{position:relative}
-.lean td.on i::after{content:'';position:absolute;top:50%;left:50%;width:15px;height:15px;border-radius:50%;background:var(--mark,var(--text-muted));transform:translate(-50%,-50%)}
-.lean .dn{--mark:var(--dn)}
-.lean .up{--mark:var(--up)}
-.lean-note{margin-top:12px;color:var(--text-muted);font-size:13px;line-height:1.65}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;list-style:none}
 .facts h3{font-size:17px;font-weight:600;line-height:1.5}
 .facts p{margin-top:4px;color:var(--text-muted);font-size:15px;line-height:1.7;text-wrap:pretty}
@@ -382,9 +369,9 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .hero h1{font-size:clamp(31px,6vw,44px)}
   .oqz-header:not(.scrolled):not(.open){background:#0a0c29}
   .now-note{margin-left:0}
-  .brief{grid-template-columns:minmax(0,1fr);gap:32px}
-  .issue{min-height:0}
-  .issue-title{min-height:2.9em}
+  .issue{display:flex;flex-direction:column}
+  .issue-in{align-self:stretch;margin-top:26px}
+  .issue-go{align-self:flex-start;margin-top:20px}
   .proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow li:nth-child(2)::after{display:none}
@@ -438,6 +425,9 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .asks li{grid-template-columns:minmax(0,1fr)}
   .asks .copy{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}
   .conn{gap:32px}
+}
+@media(max-width:430px){
+  .now dl div:first-child{flex:1 1 100%}
 }
 </style>
 <script>
@@ -507,7 +497,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 <div class="now">
   <div class="container">
     <dl>
-      <div style="--w:4em"><dt><span data-l="en">Regime</span><span data-l="ko">시장 국면</span></dt><dd id="nowRegime">—</dd></div>
+      <div><dt><span data-l="en">Regime</span><span data-l="ko">시장 국면</span></dt><dd><a id="nowGo" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/"><span data-l="en">See the briefing</span><span data-l="ko">브리핑에서 보기</span></a></dd></div>
       <div><dt><span data-l="en">MCP tools</span><span data-l="ko">MCP 도구</span></dt><dd id="nowTools">—</dd></div>
       <div><dt><span data-l="en">Server</span><span data-l="ko">서버</span></dt><dd id="nowServer">—</dd></div>
     </dl>
@@ -515,36 +505,17 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   </div>
 </div>
 
-<!-- 데일리 브리핑: 전문 자료라 캐릭터를 두지 않는다 -->
+<!-- 데일리 브리핑: 전문 자료라 캐릭터를 두지 않는다. 시장이 어느 쪽인지는 여기서 말하지 않고, 들어가서 보게 한다(호의 제목에도 결론이 들어 있어 싣지 않는다) -->
 <section class="sec" id="briefing" aria-labelledby="h-brief">
   <div class="container">
     <h2 id="h-brief"><span data-l="en">A briefing twice a day, with the evidence</span><span data-l="ko">하루 두 번, 근거까지 적는 데일리 브리핑</span></h2>
     <p class="sec-lead"><span data-l="en">What moved in Korean, US and crypto markets, and what to check next. Out every day at 08:00 and 16:30 Korea time.</span><span data-l="ko">국내·미국·코인 시장에서 무엇이 움직였고 다음에 무엇을 확인할지 정리합니다. 매일 오전 8시와 오후 4시 30분에 나옵니다.</span></p>
-    <div class="brief">
-      <a class="issue" id="issue" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/">
-        <span class="issue-top"><b>FELPRA Daily Briefing</b> <span id="issueNo"><span data-l="en">Latest issue</span><span data-l="ko">최신 호</span></span></span>
-        <span class="issue-title" id="issueTitle"><span data-l="en">What moved, and what should we check next?</span><span data-l="ko">무엇이 움직였고, 다음에 무엇을 확인해야 할까요?</span></span>
-        <span class="issue-in"><span><span data-l="en">Moves by market</span><span data-l="ko">시장별 등락률</span></span><span><span data-l="en">Hypotheses that came due</span><span data-l="ko">때가 된 가설 확인</span></span><span><span data-l="en">What changed</span><span data-l="ko">달라진 것</span></span><span><span data-l="en">What to check next</span><span data-l="ko">다음에 확인할 것</span></span></span>
-        <span class="issue-go"><span data-l="en">Read the briefing</span><span data-l="ko">브리핑 읽기</span></span>
-      </a>
-      <div>
-        <table class="lean" id="lean">
-          <caption><span data-l="en">Which way do the eight macro areas lean right now?</span><span data-l="ko">거시 여덟 분야는 지금 어느 쪽인가요?</span></caption>
-          <thead><tr><th scope="col"><span data-l="en">Area</span><span data-l="ko">분야</span></th><th scope="col"><span data-l="en">Falling</span><span data-l="ko">내리는 쪽</span></th><th scope="col"><span data-l="en">Neutral</span><span data-l="ko">중립</span></th><th scope="col"><span data-l="en">Rising</span><span data-l="ko">오르는 쪽</span></th></tr></thead>
-          <tbody>
-            <tr data-area="vix"><th scope="row"><span data-l="en">Volatility<small>VIX and peers</small></span><span data-l="ko">변동성<small>VIX 등</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="credit"><th scope="row"><span data-l="en">Credit<small>corporate bonds</small></span><span data-l="ko">신용<small>회사채</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="bonds"><th scope="row"><span data-l="en">Bond yields</span><span data-l="ko">채권 금리</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="forex"><th scope="row"><span data-l="en">US dollar</span><span data-l="ko">달러</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="commodities"><th scope="row"><span data-l="en">Commodities</span><span data-l="ko">원자재</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="energy"><th scope="row"><span data-l="en">Energy</span><span data-l="ko">에너지</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="liquidity"><th scope="row"><span data-l="en">Liquidity<small>Treasuries</small></span><span data-l="ko">유동성<small>미국 국채</small></span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-            <tr data-area="inflation"><th scope="row"><span data-l="en">Inflation-linked assets</span><span data-l="ko">물가 관련 자산</span></th><td><i></i></td><td><i></i></td><td><i></i></td></tr>
-          </tbody>
-        </table>
-        <p class="lean-note"><span data-l="en">Shows the direction of each group of indicators, not a view on stock prices.</span><span data-l="ko">지표 자체의 방향이며 주가 전망이 아닙니다.</span> <span id="leanAt"></span></p>
-      </div>
-    </div>
+    <a class="issue" id="issue" href="https://blog.felpra.ai/en/briefing/" data-blog-path="briefing/">
+      <span class="issue-top"><b>FELPRA Daily Briefing</b> <span id="issueNo"><span data-l="en">Latest issue</span><span data-l="ko">최신 호</span></span></span>
+      <span class="issue-title"><span data-l="en">Which way are markets leaning?</span><span data-l="ko">시장은 어느 쪽으로<br>기울어 있을까요?</span></span>
+      <span class="issue-in"><span><span data-l="en">Market regime</span><span data-l="ko">시장 국면</span></span><span><span data-l="en">Eight macro areas</span><span data-l="ko">거시 여덟 분야</span></span><span><span data-l="en">Moves by market</span><span data-l="ko">시장별 등락률</span></span><span><span data-l="en">What changed</span><span data-l="ko">달라진 것</span></span><span><span data-l="en">Hypotheses that came due</span><span data-l="ko">때가 된 가설 확인</span></span><span><span data-l="en">What to check next</span><span data-l="ko">다음에 확인할 것</span></span></span>
+      <span class="issue-go"><span data-l="en">Read the briefing</span><span data-l="ko">브리핑 읽기</span></span>
+    </a>
     <ul class="facts">
       <li><h3><span data-l="en">Values you can look up yourself</span><span data-l="ko">독자도 다시 조회할 수 있는 값</span></h3><p><span data-l="en">Only values from the free MCP go in, so anyone can run the same lookup.</span><span data-l="ko">무료 MCP로 조회한 값만 싣습니다. 누구나 같은 도구로 확인할 수 있습니다.</span></p></li>
       <li><h3><span data-l="en">The hypothesis comes before the outcome</span><span data-l="ko">결과보다 먼저 적는 가설</span></h3><p><span data-l="en">Each one says in advance what would confirm it and what would refute it.</span><span data-l="ko">무엇이 나오면 맞고 무엇이 나오면 틀린 것인지 미리 적어 둡니다.</span></p></li>
@@ -911,15 +882,14 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 })();
 </script>
 <script>
-// 첫 화면: 언어 전환, 지금 상태(/health), 최신 브리핑(latest.json), 복사 단추.
+// 첫 화면: 언어 전환, 서버 상태(/health), 최신 브리핑의 날짜와 주소(latest.json), 복사 단추.
+// 시장이 어느 쪽인지(국면, 분야별 방향, 호의 제목)는 응답에 있어도 싣지 않는다. 보고 싶으면 브리핑에 들어가서 보게 한다.
 // 밖에서 온 값은 textContent 로만 넣는다. 못 읽은 값은 비우거나 '확인 지연'으로 두고, 나머지 화면은 그대로 보인다.
 var home = (function () {
   var doc = document, root = doc.documentElement;
   var BLOG = 'https://blog.felpra.ai/', HEALTH = 'https://api.felpra.ai/health';
-  var POLL = 60000, GRACE = 5 * POLL, FRESH = 6 * 3600000;       // 1분마다 확인, 마지막 정상값은 5분까지, 국면은 6시간까지 새것
+  var POLL = 60000, GRACE = 5 * POLL, FRESH = 6 * 3600000;       // 1분마다 확인, 마지막 정상값은 5분까지, 국면 엔진은 6시간 안에 갱신됐으면 가동 중
   var TITLES = { en: 'FELPRA — Markets read by cat analysts, every judgment on the record', ko: 'FELPRA — 고양이 애널리스트가 읽는 시장, 모든 판단은 기록으로' };
-  var REGIME = { risk_off: ['Risk-off', '위험회피'], neutral: ['Neutral', '중립'], risk_on: ['Risk-on', '위험선호'] };
-  var SIDE = { extreme_bearish: 0, bearish: 0, sideways_bearish: 0, neutral: 1, sideways_bullish: 2, bullish: 2, extreme_bullish: 2 };
   var health = null, goodAt = 0, tried = false, issue = null;
 
   function $(id) { return doc.getElementById(id); }
@@ -950,27 +920,14 @@ var home = (function () {
       if (!tried) return;                                          // 첫 응답을 기다리는 동안은 —
       put('nowServer', delayed);
       ['stRegime', 'stLedger', 'stMcp', 'stServe'].forEach(function (id) { put(id, delayed); });
-      put('leanAt', t('Current values could not be read.', '지금은 값을 읽지 못했습니다.'));
       return;
     }
-    var regime = d.regime || {}, name = REGIME[regime.overall], seen = Date.parse(regime.updated_at) || 0;
+    var seen = Date.parse((d.regime || {}).updated_at) || 0;
     var fine = d.status === 'live' && d.serving_ok === true && d.degraded !== true;
     var tools = typeof d.tools_count === 'number' ? d.tools_count : null;
-    put('nowRegime', name ? name[ko() ? 1 : 0] : '—');
     put('nowTools', tools === null ? '—' : t(String(tools), tools + '개'));
     put('nowServer', late ? delayed : fine ? t('OK', '정상') : t('Checking', '점검 중'));
     put('nowAt', asOf(Date.parse(d.timestamp)));
-
-    var areas = regime.categories || {};
-    doc.querySelectorAll('#lean tr[data-area]').forEach(function (tr) {
-      var side = SIDE[areas[tr.getAttribute('data-area')]];
-      tr.querySelectorAll('td').forEach(function (td, i) {
-        var on = i === side;
-        td.className = on ? 'on' + (i === 0 ? ' dn' : i === 2 ? ' up' : '') : '';
-        if (on) td.setAttribute('aria-label', t('Yes', '해당')); else td.removeAttribute('aria-label');
-      });
-    });
-    put('leanAt', asOf(seen));
 
     var fresh = seen && Date.now() - seen < FRESH, ledger = d.predictions && typeof d.predictions.active_count === 'number';
     put('stRegime', late ? delayed : fresh ? t('Running', '가동 중') : t('Late', '갱신 늦음'), late ? '' : fresh ? 'ok' : 'bad');
@@ -995,9 +952,10 @@ var home = (function () {
   function showIssue() {
     if (!issue) return;
     var l = ko() ? 'ko' : 'en', day = /(20[0-9]{2})-([0-9]{2})-([0-9]{2})-(am|pm)/.exec(issue.url[l]);
-    $('issue').removeAttribute('data-blog-path');                  // 이제부터 주소는 여기서만 정한다(공통 스크립트가 목록으로 되돌리지 않게)
-    $('issue').href = issue.url[l];
-    $('issueTitle').querySelectorAll('[data-l]').forEach(function (s) { s.textContent = issue.title[s.getAttribute('data-l')]; });
+    ['issue', 'nowGo'].forEach(function (id) {
+      $(id).removeAttribute('data-blog-path');                     // 이제부터 주소는 여기서만 정한다(공통 스크립트가 목록으로 되돌리지 않게)
+      $(id).href = issue.url[l];
+    });
     if (day) {
       var d = Date.UTC(+day[1], day[2] - 1, +day[3]);
       $('issueNo').textContent = new Intl.DateTimeFormat(ko() ? 'ko-KR' : 'en-US', { timeZone: 'UTC', month: ko() ? 'long' : 'short', day: 'numeric', weekday: 'long' }).format(d) + ' ' + (day[4] === 'am' ? t('morning', '오전') : t('afternoon', '오후'));
@@ -1034,7 +992,7 @@ var home = (function () {
       .then(function (r) { if (!r.ok) throw new Error('latest.json ' + r.status); return r.json(); })
       .then(function (d) {
         var b = d.briefing;
-        ['ko', 'en'].forEach(function (l) { if (!b.title[l] || b.url[l].indexOf(BLOG) !== 0) throw new Error('latest.json 모양이 다름'); });
+        ['ko', 'en'].forEach(function (l) { if (b.url[l].indexOf(BLOG) !== 0) throw new Error('latest.json 모양이 다름'); });
         issue = b;
         showIssue();
       })
