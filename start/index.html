@@ -85,10 +85,15 @@ b,strong{font-weight:600}
 .way-go:hover{border-color:currentColor}
 .way a:focus-visible,.more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* 불 켜진 사무실 창. 캐릭터는 창턱에 서 있고 귀가 창 위로 조금 나온다. */
-.pic{--h:124px;grid-area:pic;position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--h)*.92);height:var(--h)}
+/* 캐릭터 키: 범을 1로 본 상대 키(사원증 착용형 키 비교표). 첫 화면의 표와 같은 값이다. 그림마다 위아래가 꽉 차 있어 그림 높이가 곧 키다. */
+[src$="/agents/qaz.webp"]{--k:1}
+[src$="/agents/kosot.webp"]{--k:.81}
+[src$="/agents/kkamagwi.webp"]{--k:.73}
+/* 불 켜진 사무실 창. 캐릭터는 창턱에 서 있다. --tall 은 범의 키이고, 맨 앞 큰 칸까지 모두 이 하나로 재서 어느 칸끼리도 키가 맞는다. */
+.ways{--tall:160px}
+.pic{--h:150px;grid-area:pic;position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--h)*.92);height:var(--h)}
 .pic::before{content:'';position:absolute;inset:16% 0 0;border-radius:999px 999px 4px 4px;background:var(--panel-bg)}
-.pic img{position:relative;width:auto;height:97%}
+.pic img{position:relative;width:auto;height:calc(var(--tall)*var(--k))}
 [data-theme="dark"] .pic::before{background:var(--border)}
 
 /* 브리핑 표지 */
@@ -99,14 +104,14 @@ b,strong{font-weight:600}
 .cover u{position:absolute;bottom:9%;width:9%;text-decoration:none}
 
 /* 맨 앞 칸: 딥틸 바탕(블로그 브리핑의 머리와 같은 색). 밝은 화면과 어두운 화면이 같다. */
-.way:first-child{grid-column:1/-1;grid-template:"head pic" 1fr "what pic" auto "go pic" 1fr / minmax(0,1fr) auto;column-gap:40px;padding:36px 56px 36px 40px;border-color:var(--deep);background:var(--deep);color:#fff}
+.way:first-child{grid-column:1/-1;grid-template:"head pic" 1fr "what pic" auto "go pic" 1fr / minmax(0,1fr) auto;column-gap:40px;padding:32px 56px 32px 40px;border-color:var(--deep);background:var(--deep);color:#fff}
 .way:first-child .way-head{align-self:end}
 .way:first-child .way-name,.way:first-child .way-name span span,.way:first-child .way-new{color:#c3d5d9}
 .way:first-child h2{font-family:var(--serif);font-size:clamp(23px,3.2vw,32px);line-height:1.38}
 .way:first-child .way-what{max-width:36em;font-size:16.5px}
 .way:first-child .way-new{border-color:rgba(255,255,255,.2)}
 .way:first-child .way-new b{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
-.way:first-child .pic{--h:252px;align-self:end}
+.way:first-child .pic{--h:166px;align-self:end}
 .way:first-child .pic::before{background:linear-gradient(180deg,#f9e5a6,#d9a441)}
 .way:first-child .way-go{align-self:start;margin-top:24px;padding:0 24px;border-color:#fff;background:#fff;color:#17454f;font-weight:600}
 .way:first-child .way-go:hover{background:#e8f0f1}
@@ -116,7 +121,7 @@ b,strong{font-weight:600}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
 .more a:hover{text-decoration-color:currentColor}
 
-@media(max-width:900px){
+@media(max-width:1060px){
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
   .way:last-child{grid-column:1/-1}
 }
@@ -126,14 +131,14 @@ b,strong{font-weight:600}
   .lead{margin-top:10px;font-size:16px;line-height:1.75}
   .ways{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
   .way{padding:18px 18px 20px}
-  .pic{--h:112px}
+  .ways{--tall:134px}
+  .pic,.way:first-child .pic{--h:124px}
   .way-new{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-height:52px}
   .way-new[hidden]{display:none}
   .way:first-child{grid-template:"head pic" auto "what what" 1fr "go go" auto / minmax(0,1fr) auto;column-gap:14px;padding:20px 18px 22px}
   .way:first-child .way-head{align-self:center}
   .way:first-child h2{font-size:23px}
   .way:first-child .way-what{font-size:16px}
-  .way:first-child .pic{--h:140px}
   .way:first-child .way-go{justify-self:stretch;justify-content:center;min-height:48px;margin-top:18px}
 }
 

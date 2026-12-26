@@ -244,9 +244,17 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .win>p:not(.win-step){margin-top:8px;font-size:15px;line-height:1.7;text-wrap:pretty}
 .win .win-new{color:var(--text-muted);font-size:14px}
 .win .go{align-self:flex-start;margin-top:auto;padding-top:6px}
+/* 캐릭터 키: 범을 1로 본 상대 키(사원증 착용형 키 비교표). 발바닥부터 귀 끝까지, 까우는 머리깃 끝까지다. 그림마다 위아래가 꽉 차 있어 그림 높이가 곧 키다. */
+[src$="/agents/qaz.webp"]{--k:1}
+[src$="/agents/mecoon.webp"]{--k:.88}
+[src$="/agents/nowel.webp"],[src$="/agents/bengal.webp"]{--k:.84}
+[src$="/agents/kosot.webp"]{--k:.81}
+[src$="/agents/siam.webp"]{--k:.79}
+[src$="/agents/kkamagwi.webp"]{--k:.73}
+[src$="/agents/bsot.webp"],[src$="/agents/ruble.webp"]{--k:.72}
 .pic{--h:116px;position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--h)*.92);height:var(--h);margin:18px auto 0}
 .pic::before{content:'';position:absolute;inset:16% 0 0;border-radius:999px 999px 4px 4px;background:var(--panel-bg)}
-.pic img{position:relative;width:auto;height:97%}
+.pic img{position:relative;width:auto;height:calc(108%*var(--k))}
 .pic .mark{height:44%;margin-bottom:16%;filter:brightness(0);opacity:.78}
 [data-theme="dark"] .pic::before{background:#41545c}
 .win-live .pic::before,.win-mcp .pic::before{background:linear-gradient(180deg,var(--lamp),var(--lamp-2)) !important}
@@ -261,13 +269,13 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .win-mcp .go{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
 .win-mcp a:focus-visible{outline-color:#fff}
 
-/* ── 팀 ── 사무실 건물의 단면. 옥상 간판, 메인 사무실, 로비. */
-.tower{margin-top:32px;border:solid var(--slab);border-width:0 6px 10px;background:var(--bg)}
+/* ── 팀 ── 사무실 건물의 단면. 옥상 간판, 메인 사무실, 로비. --tall 은 범의 키, 나머지는 그 상대 키다. */
+.tower{--tall:160px;margin-top:32px;border:solid var(--slab);border-width:0 6px 10px;background:var(--bg)}
 .roof{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:end;margin:0 -6px;border-radius:6px 6px 0 0;color:#fff;background:radial-gradient(1.5px 1.5px at 8% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 41% 18%,#fff,transparent),radial-gradient(1px 1px at 55% 52%,#fff,transparent),radial-gradient(1.5px 1.5px at 71% 24%,#fff,transparent),radial-gradient(1px 1px at 93% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 16%,#fff,transparent),linear-gradient(180deg,#0f1235,#3a2d63)}
-.sign{position:relative;justify-self:center;padding:134px 0 0;font-size:clamp(30px,4.6vw,50px);line-height:1;color:var(--lamp);white-space:nowrap}
+.sign{--top:26px;--h:calc(var(--tall)*.73);position:relative;justify-self:center;padding:calc(var(--top) + var(--h) - 4px) 0 0;font-size:clamp(30px,4.6vw,50px);line-height:1;color:var(--lamp);white-space:nowrap}
 .sign b{display:block;padding:0 6px 12px;border-bottom:5px solid #6d6787;letter-spacing:.01em;text-shadow:0 0 14px rgba(249,200,110,.65)}
 .sign::after{content:'';display:block;height:26px;background:linear-gradient(90deg,transparent 12%,#6d6787 12% 13%,transparent 13% 87%,#6d6787 87% 88%,transparent 88%)}
-.sign img{position:absolute;top:26px;left:11%;width:auto;height:112px}
+.sign img{position:absolute;top:var(--top);left:11%;width:auto;height:var(--h)}
 .roof .who{align-self:center;padding:28px 24px}
 .roof .bio{color:var(--on-night)}
 .room{position:relative;z-index:1;height:0;color:var(--text);font-size:14px;font-weight:600;line-height:1.5}
@@ -277,8 +285,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .cat{display:flex;flex-direction:column}
 .cat+.cat .who{border-left:1px solid var(--border)}
 .fig{display:flex;align-items:flex-end;justify-content:center;height:196px;border-bottom:7px solid var(--floor);background:linear-gradient(0deg,var(--wall-2) 0 31%,var(--floor) 31% calc(31% + 2px),var(--wall) calc(31% + 2px))}
-.fig img{width:auto;height:132px;transition:transform .25s ease}
-.cat:first-child:last-child .fig img,.cat-chair .fig img{height:152px}
+.fig img{width:auto;height:calc(var(--tall)*var(--k));transition:transform .25s ease}
 .cat:hover .fig img{transform:translateY(-5px)}
 .who{flex:1;padding:14px 16px 20px}
 .nm{font-size:18px;font-weight:600;line-height:1.4}
@@ -407,10 +414,9 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .win h3{grid-column:1;grid-row:2;align-self:center;margin-top:14px;font-size:20px}
   .pic{--h:92px;grid-column:2;grid-row:2;margin:14px 0 0}
   .win:not(:last-child)::after,.win:nth-child(3)::after{display:block;top:auto;right:auto;bottom:-13px;left:50%;transform:translateX(-50%) rotate(135deg)}
-  .tower{border-width:0 4px 8px}
+  .tower{--tall:112px;border-width:0 4px 8px}
   .roof{grid-template-columns:minmax(0,1fr);margin:0 -4px}
-  .sign{padding-top:112px;font-size:clamp(30px,9.6vw,44px)}
-  .sign img{top:24px;height:92px}
+  .sign{--top:24px;font-size:clamp(30px,9.6vw,44px)}
   .roof .who{padding:14px 18px 22px}
   .room{height:auto;padding:12px 16px 10px;border-bottom:1px solid var(--border);font-size:15px}
   .room span span{position:static;padding:0;background:none;box-shadow:none}
@@ -419,7 +425,6 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .cat+.cat{border-top:0}
   .cat+.cat .who{border-left:0}
   .fig{height:100%;min-height:124px;border-bottom-width:5px}
-  .fig img,.cat-chair .fig img{height:100px}
   .who{align-self:center;padding:14px 14px 14px 16px}
   .cat .who{height:100%;border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
   .talk{padding:18px 16px 18px;border-left:0}
@@ -603,7 +608,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
         <ul class="cast">
           <li class="cat" style="--c:#f59e0b"><div class="fig"><img src="https://felpra.ai/images/opt/agents/bengal.webp" alt="" width="234" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Bengal</span><span data-l="ko">벵갈</span></h3><p class="job"><span data-l="en">Crypto</span><span data-l="ko">코인</span></p><p class="bio"><span data-l="en">Quick and blunt. Looks first at whatever moved fastest.</span><span data-l="ko">빠르고 직설적입니다. 가장 빨리 움직인 것부터 봅니다.</span></p></div></li>
           <li class="cat" style="--c:#3b82f6"><div class="fig"><img src="https://felpra.ai/images/opt/agents/mecoon.webp" alt="" width="258" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Maine</span><span data-l="ko">멘쿤</span></h3><p class="job"><span data-l="en">US stocks</span><span data-l="ko">미국 주식</span></p><p class="bio"><span data-l="en">Unhurried. Steps back from the day to see the week and the month.</span><span data-l="ko">느긋합니다. 하루 등락보다 한 주, 한 달의 큰 그림을 봅니다.</span></p></div></li>
-          <li class="cat cat-chair" style="--c:#ef4444"><div class="fig"><img src="https://felpra.ai/images/opt/agents/qaz.webp" alt="" width="243" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Beom</span><span data-l="ko">범</span></h3><p class="job"><span data-l="en">Orchestrator</span><span data-l="ko">오케스트레이터</span></p><p class="bio"><span data-l="en">Chairs the meeting. Gathers the team’s views and points at what is still unsettled.</span><span data-l="ko">회의를 이끕니다. 분석가들의 판단을 모아 남은 쟁점을 짚습니다.</span></p></div></li>
+          <li class="cat" style="--c:#ef4444"><div class="fig"><img src="https://felpra.ai/images/opt/agents/qaz.webp" alt="" width="243" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Beom</span><span data-l="ko">범</span></h3><p class="job"><span data-l="en">Orchestrator</span><span data-l="ko">오케스트레이터</span></p><p class="bio"><span data-l="en">Chairs the meeting. Gathers the team’s views and points at what is still unsettled.</span><span data-l="ko">회의를 이끕니다. 분석가들의 판단을 모아 남은 쟁점을 짚습니다.</span></p></div></li>
           <li class="cat" style="--c:#06b6d4"><div class="fig"><img src="https://felpra.ai/images/opt/agents/siam.webp" alt="" width="228" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Siam</span><span data-l="ko">샤암</span></h3><p class="job"><span data-l="en">FX and liquidity</span><span data-l="ko">외환·유동성</span></p><p class="bio"><span data-l="en">Concise. The first to notice a small tremor in the dollar.</span><span data-l="ko">간결합니다. 달러와 유동성의 작은 떨림을 먼저 알아챕니다.</span></p></div></li>
           <li class="cat" style="--c:#fb923c"><div class="fig"><img src="https://felpra.ai/images/opt/agents/kosot.webp" alt="" width="224" height="300" loading="lazy" decoding="async"></div><div class="who"><h3 class="nm"><span data-l="en">Kosho</span><span data-l="ko">코숏</span></h3><p class="job"><span data-l="en">Korean stocks</span><span data-l="ko">국내 주식</span></p><p class="bio"><span data-l="en">Polite and careful. Dislikes exaggeration and starts from the evidence.</span><span data-l="ko">정중하고 꼼꼼합니다. 과장을 싫어하고 근거부터 짚습니다.</span></p></div></li>
         </ul>
