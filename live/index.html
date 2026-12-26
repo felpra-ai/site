@@ -78,10 +78,10 @@ b,strong{font-weight:600}
 .view:hover{border-color:var(--accent)}
 .view:focus-visible,.more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .frame{display:flex;align-items:center;justify-content:center;height:230px}
-.frame img{display:block;object-fit:cover;border:5px solid var(--deep);border-radius:14px;background:#141a3a}
-[data-theme="dark"] .frame img{border-color:#33474f}
-.frame .tall{width:129px;height:220px;object-position:67% 100%}
-.frame .wide{width:min(100%,320px);height:auto;aspect-ratio:16/9}
+.frame i{display:block;border:5px solid var(--deep);border-radius:14px;background:#141a3a url(https://felpra.ai/images/opt/office-1152.webp) 50% 100%/cover}
+[data-theme="dark"] .frame i{border-color:#33474f}
+.frame .tall{width:129px;height:220px;background-size:auto 150%;background-position:66% 97%}
+.frame .wide{width:min(100%,320px);aspect-ratio:16/9}
 .view b{margin-top:18px;font-size:20px;font-weight:600;line-height:1.4}
 .view small{margin-top:4px;color:var(--text-muted);font-size:15px;line-height:1.6;text-wrap:balance}
 .more{margin-top:20px;color:var(--text-muted);font-size:15px;line-height:1.7}
@@ -95,7 +95,7 @@ b,strong{font-weight:600}
   .views{gap:12px;margin-top:24px}
   .view{padding:16px 10px 18px}
   .frame{height:178px}
-  .frame img{border-width:4px;border-radius:11px}
+  .frame i{border-width:4px;border-radius:11px}
   .frame .tall{width:98px;height:168px}
   .view b{margin-top:12px;font-size:18px}
   .view small{font-size:14px}
@@ -204,12 +204,12 @@ b,strong{font-weight:600}
 
   <ul class="views">
     <li><a class="view" data-live="tall" href="https://www.youtube.com/watch?v=5kEk7g4a7gk" rel="noopener noreferrer">
-      <span class="frame" aria-hidden="true"><img class="tall" src="https://felpra.ai/images/opt/office-1152.webp" alt="" width="1152" height="720"></span>
+      <span class="frame" aria-hidden="true"><i class="tall"></i></span>
       <b><span data-l="en">Upright</span><span data-l="ko">세로로 보기</span></b>
       <small><span data-l="en">For a phone held upright</span><span data-l="ko">휴대전화를 세운 채로</span></small>
     </a></li>
     <li><a class="view" data-live="wide" href="https://www.youtube.com/watch?v=T2fq1DnZyqs" rel="noopener noreferrer">
-      <span class="frame" aria-hidden="true"><img class="wide" src="https://felpra.ai/images/opt/office-1152.webp" alt="" width="1152" height="720"></span>
+      <span class="frame" aria-hidden="true"><i class="wide"></i></span>
       <b><span data-l="en">Widescreen</span><span data-l="ko">가로로 보기</span></b>
       <small><span data-l="en">For a phone on its side, or a computer</span><span data-l="ko">휴대전화를 눕히거나 컴퓨터로</span></small>
     </a></li>
