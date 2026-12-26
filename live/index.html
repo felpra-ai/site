@@ -8,7 +8,7 @@ if (!/[?&]pick(&|=|$)/.test(location.search) && window.matchMedia && matchMedia(
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch live — FELPRA</title>
-<meta name="description" content="FELPRA OFFICE live on YouTube, upright or widescreen. FELPRA OFFICE 라이브 방송을 세로나 가로로 골라 봅니다.">
+<meta name="description" content="FELPRA OFFICE live. Turn your phone sideways for the widescreen stream. FELPRA OFFICE 라이브 방송. 휴대전화를 눕히면 가로 방송으로 바뀝니다.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://felpra.ai/live/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
@@ -18,8 +18,8 @@ if (!/[?&]pick(&|=|$)/.test(location.search) && window.matchMedia && matchMedia(
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FELPRA">
 <meta property="og:url" content="https://felpra.ai/live/">
-<meta property="og:title" content="FELPRA OFFICE 라이브 — 세로로, 가로로">
-<meta property="og:description" content="고양이들의 금융 사무실을 24시간 보여 드립니다. 세로 화면과 가로 화면 가운데 골라 볼 수 있습니다.">
+<meta property="og:title" content="FELPRA OFFICE 라이브">
+<meta property="og:description" content="고양이들의 금융 사무실을 24시간 보여 드립니다. 휴대전화를 눕히면 가로 방송으로 바뀝니다.">
 <meta property="og:image" content="https://felpra.ai/images/opt/og-start.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,8 +27,11 @@ if (!/[?&]pick(&|=|$)/.test(location.search) && window.matchMedia && matchMedia(
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://felpra.ai/fonts.css" rel="stylesheet">
 <!--
-  felpra.ai/live: 유튜브 방송이 세로와 가로 둘이라, 볼 화면을 고르는 곳. 사이트·블로그의 방송 링크는 모두 여기로 온다.
-  방송 번호는 이 화면과 /start/ 에만 있다. 방송을 새로 만들면 python3 _guide/set_live.py <세로 번호> <가로 번호> 로 한 번에 바꾼다.
+  felpra.ai/live: 유튜브 방송이 세로와 가로 둘이다. 휴대전화에서는 이 화면에서 바로 틀고, 눕히면 가로 방송으로 바꿔 끼운다.
+  사이트·블로그의 방송 링크는 모두 여기로 온다.
+  방송 번호는 이 화면에만 있다. 방송을 새로 만들면 python3 _guide/set_live.py <세로 번호> <가로 번호> 로 한 번에 바꾼다.
+  재생기는 유튜브 것이라 지킬 것이 있다: 위에 아무것도 겹치지 않기, 저절로 트는 재생기는 하나만, 200x200 픽셀보다 작게 하지 않기.
+  https://developers.google.com/youtube/terms/required-minimum-functionality
 -->
 <style>
 /* oqz:tokens v2 — reset, color tokens (dark default + light), type, base. Identical on every page.
@@ -68,38 +71,44 @@ b,strong{font-weight:600}
 /* /oqz:tokens */
 
 .container{max-width:920px;width:100%;margin:0 auto;padding:0 24px}
-.live{padding:112px 0 32px}
-.live h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);font-weight:600;line-height:1.32;letter-spacing:-.01em;text-wrap:balance}
-.lead{max-width:40em;margin-top:12px;color:var(--text-muted);font-size:17px;line-height:1.8;text-wrap:pretty}
+/* 방송 칸: 높이는 머리글(56px)과 안내 한 줄(52px)을 뺀 화면 높이까지. 그보다 납작해도 되면 방송 모양에 맞춘다. */
+.turn,.stage{display:none}
+.live-on .turn{display:flex;align-items:center;justify-content:center;gap:16px;min-height:52px;padding:6px 16px}
+.turn p{display:flex;align-items:center;gap:8px;color:var(--text);font-size:15px;font-weight:500;line-height:1.35}
+.turn svg{flex:none;width:22px;height:22px;color:var(--accent)}
+/* 소리 단추는 재생기 밖에 둔다. 재생기 안의 스피커는 아이폰에서 그림만 바뀌고 소리가 안 켜지기도 한다. */
+.loud{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--mid);border-radius:4px;background:transparent;color:var(--text);font-family:var(--font);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:border-color .2s}
+.loud::after{content:"";position:absolute;inset:-6px}
+.loud:hover{border-color:currentColor}
+.loud:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.loud .is-on,.loud.on .is-off{display:none}
+.loud.on .is-on{display:inline}
+.loud .waves,.loud.on .cross{display:none}
+.loud.on .waves{display:inline}
+.live-on .stage{display:block;height:min(calc(100vh - 108px),177.78vw);height:min(calc(100svh - 108px),177.78vw);min-height:220px;background:#000}
+.stage iframe{display:block;width:100%;height:100%;border:0}
+.flat{display:none}
 
-/* 두 칸은 똑같이 다룬다. 어느 쪽도 먼저 권하지 않는다. 칸 전체가 눌린다. */
-.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;list-style:none}
-.view{display:flex;flex-direction:column;height:100%;padding:24px 20px 22px;border:1px solid var(--border);border-radius:6px;background:var(--card-bg);color:var(--text);text-align:center;text-decoration:none;transition:border-color .2s}
-.view:hover{border-color:var(--accent)}
-.view:focus-visible,.more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.frame{display:flex;align-items:center;justify-content:center;height:230px}
-.frame i{display:block;border:5px solid var(--deep);border-radius:14px;background:#141a3a url(https://felpra.ai/images/opt/office-1152.webp) 50% 100%/cover}
-[data-theme="dark"] .frame i{border-color:#33474f}
-.frame .tall{width:129px;height:220px;background-size:auto 150%;background-position:66% 97%}
-.frame .wide{width:min(100%,320px);aspect-ratio:16/9}
-.view b{margin-top:18px;font-size:20px;font-weight:600;line-height:1.4}
-.view small{margin-top:4px;color:var(--text-muted);font-size:15px;line-height:1.6;text-wrap:balance}
-.more{margin-top:20px;color:var(--text-muted);font-size:15px;line-height:1.7}
-.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
-.more a:hover{text-decoration-color:currentColor}
+.after{padding-top:28px;padding-bottom:8px}
+.after h1{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.after p{max-width:40em;margin-top:10px;color:var(--text-muted);font-size:16px;line-height:1.75;text-wrap:pretty}
+.after .if-on,.after .bad{display:none}
+.live-on .if-on,.live-bad .bad{display:block}
+.after .bad{color:var(--text);font-weight:500}
+.gos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.gos a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 220px;max-width:360px;min-height:48px;padding:0 16px;border:1px solid var(--mid);border-radius:4px;color:var(--text);font-size:15px;font-weight:500;text-align:center;text-decoration:none;transition:border-color .2s}
+.gos a:hover{border-color:currentColor}
+.after p a{color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mid);text-underline-offset:4px}
+.after p a:hover{text-decoration-color:currentColor}
+.after a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.after .fine{font-size:13.5px}
 
-@media(max-width:640px){
-  .container{padding:0 20px}
-  .live{padding:84px 0 16px}
-  .lead{margin-top:10px;font-size:16px;line-height:1.75}
-  .views{gap:12px;margin-top:24px}
-  .view{padding:16px 10px 18px}
-  .frame{height:178px}
-  .frame i{border-width:4px;border-radius:11px}
-  .frame .tall{width:98px;height:168px}
-  .view b{margin-top:12px;font-size:18px}
-  .view small{font-size:14px}
+@media(max-width:640px){.container{padding-left:20px;padding-right:20px}.gos a{flex-basis:100%;max-width:none}.live-on .turn{justify-content:space-between;gap:10px}}
+@media(orientation:landscape){
+  .upright{display:none}.flat{display:inline}
+  .live-on .stage{height:min(calc(100vh - 108px),56.25vw);height:min(calc(100svh - 108px),56.25vw)}
 }
+@media(hover:hover) and (pointer:fine){.live-on .turn{display:none}}
 
 /* oqz:chrome-css v2 — shared header + footer for every felpra.ai / api.felpra.ai page.
    Same look as the blog header (blog src/styles/oqz-chrome.css). Keep this block byte-identical in every page.
@@ -155,6 +164,25 @@ b,strong{font-weight:600}
   .oqz-footer li a{min-height:44px}
 }
 /* /oqz:chrome-css */
+
+/* 이 화면의 머리글은 따라다니지 않고, 메뉴를 열면 아래를 밀어낸다. 재생기를 가리지 않기 위해서다(유튜브 규칙). */
+.oqz-header{position:relative}
+.oqz-header.oqz-hidden{transform:none}
+@media(max-width:940px){
+  .oqz-header{flex-wrap:wrap;row-gap:0}
+  .oqz-menu{position:static;width:100%;max-height:none;border-bottom:0;box-shadow:none}
+}
+/* 눕힌 휴대전화: 방송을 화면 가득. 소리 단추만 오른쪽 빈 곳에 세워 둔다(재생기 위에는 아무것도 겹치지 않는다). */
+@media(orientation:landscape) and (max-height:560px){
+  .live-on,.live-on body{background:#000}
+  .live-on .oqz-header,.live-on .turn p,.live-on .after,.live-on .oqz-footer{display:none}
+  .live-on main{display:flex;flex-direction:row-reverse;height:100vh;height:100dvh}
+  .live-on .stage{flex:1;min-width:0;height:auto;min-height:0}
+  .live-on .turn{flex:none;min-height:0;padding:0 2px 0 6px}
+  .live-on .loud{flex-direction:column;gap:3px;width:48px;min-height:68px;padding:6px 0;border-color:#4a4a4a;color:#e6e6e6;font-size:13px;font-weight:500;line-height:1.3;white-space:normal;text-align:center}
+  .live-on .loud svg{color:inherit}
+  .loud::after{inset:0}
+}
 </style>
 <script>
 /* oqz:boot v1 — theme + language before first paint. Identical on every page. No backslashes.
@@ -197,25 +225,25 @@ b,strong{font-weight:600}
 </header>
 <!-- /oqz:chrome-header -->
 
-<main class="container">
-<div class="live">
-  <h1><span data-l="en">Which view would you like?</span><span data-l="ko">어떤 화면으로 볼까요?</span></h1>
-  <p class="lead"><span data-l="en">One office, two streams. Come back any time to switch. In Korean.</span><span data-l="ko">같은 사무실을 두 가지 화면으로 보여 드립니다. 언제든 돌아와 바꿔 볼 수 있습니다.</span></p>
-
-  <ul class="views">
-    <li><a class="view" data-live="tall" href="https://www.youtube.com/watch?v=5kEk7g4a7gk" rel="noopener noreferrer">
-      <span class="frame" aria-hidden="true"><i class="tall"></i></span>
-      <b><span data-l="en">Upright</span><span data-l="ko">세로로 보기</span></b>
-      <small><span data-l="en">For a phone held upright</span><span data-l="ko">휴대전화를 세운 채로</span></small>
-    </a></li>
-    <li><a class="view" data-live="wide" href="https://www.youtube.com/watch?v=T2fq1DnZyqs" rel="noopener noreferrer">
-      <span class="frame" aria-hidden="true"><i class="wide"></i></span>
-      <b><span data-l="en">Widescreen</span><span data-l="ko">가로로 보기</span></b>
-      <small><span data-l="en">For a phone on its side, or a computer</span><span data-l="ko">휴대전화를 눕히거나 컴퓨터로</span></small>
-    </a></li>
-  </ul>
-
-  <p class="more"><span data-l="en">Opens on YouTube. Nothing playing?</span><span data-l="ko">유튜브에서 열립니다. 방송이 나오지 않으면</span> <a href="https://www.youtube.com/@FELPRA2026/streams" rel="noopener noreferrer"><span data-l="en">See all streams on the channel</span><span data-l="ko">채널의 라이브 목록 보기</span></a></p>
+<main>
+<div class="turn">
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="9" height="16" rx="2"/><path d="M15 21h4a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-4"/><path d="M12 2.5a6.5 6.5 0 0 1 6.5 6"/><path d="m16.4 6.8 2.1 1.9 1.9-2.1"/></svg>
+    <span class="upright"><span data-l="en">Turn sideways for widescreen</span><span data-l="ko">눕히면 가로 방송으로 바뀝니다</span></span>
+    <span class="flat"><span data-l="en">Hold upright for the tall stream</span><span data-l="ko">세우면 세로 방송으로 바뀝니다</span></span></p>
+  <button class="loud" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="m16 9.8 4.4 4.4M20.4 9.8 16 14.2"/></svg>
+    <span class="is-off"><span data-l="en">Unmute</span><span data-l="ko">소리 켜기</span></span><span class="is-on"><span data-l="en">Mute</span><span data-l="ko">소리 끄기</span></span></button>
+</div>
+<div class="stage"><div id="player"></div></div>
+<div class="container after">
+  <h1><span data-l="en">FELPRA OFFICE live</span><span data-l="ko">FELPRA OFFICE 라이브</span></h1>
+  <p class="bad" role="status"><span data-l="en">The stream can’t play on this page right now. Please watch it on YouTube.</span><span data-l="ko">지금은 이 화면에서 방송을 틀 수 없습니다. 유튜브에서 봐 주세요.</span></p>
+  <p class="if-on"><span data-l="en">If the picture doesn’t change when you turn your phone, unlock screen rotation or open the stream on YouTube. Live chat is on YouTube too.</span><span data-l="ko">눕혀도 바뀌지 않으면 화면 회전 잠금을 풀거나, 아래 단추로 유튜브에서 봐 주세요. 채팅도 유튜브에서 할 수 있습니다.</span></p>
+  <div class="gos">
+    <a data-live="tall" href="https://www.youtube.com/watch?v=5kEk7g4a7gk" rel="noopener noreferrer"><span data-l="en">Upright on YouTube</span><span data-l="ko">유튜브에서 세로로 보기</span></a>
+    <a data-live="wide" href="https://www.youtube.com/watch?v=T2fq1DnZyqs" rel="noopener noreferrer"><span data-l="en">Widescreen on YouTube</span><span data-l="ko">유튜브에서 가로로 보기</span></a>
+  </div>
+  <p><span data-l="en">Nothing playing?</span><span data-l="ko">방송이 나오지 않으면</span> <a href="https://www.youtube.com/@FELPRA2026/streams" rel="noopener noreferrer"><span data-l="en">See all streams on the channel</span><span data-l="ko">채널의 라이브 목록 보기</span></a></p>
+  <p class="fine"><span data-l="en">The stream plays through YouTube’s player, so the <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy?hl=en" rel="noopener noreferrer">Google Privacy Policy</a> apply. In Korean. Not investment advice.</span><span data-l="ko">방송은 유튜브 재생기로 나오며 <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">유튜브 서비스 약관</a>과 <a href="https://policies.google.com/privacy?hl=ko" rel="noopener noreferrer">Google 개인정보처리방침</a>이 적용됩니다. 방송 내용은 투자 권유가 아닙니다.</span></p>
 </div>
 </main>
 
@@ -391,7 +419,7 @@ b,strong{font-weight:600}
 
 <script>
 var BLOG_BASE = 'https://blog.felpra.ai/';
-var TITLES = { en: 'Watch live — FELPRA', ko: '어떤 화면으로 볼까요? — FELPRA' };
+var TITLES = { en: 'Watch live — FELPRA', ko: '라이브 방송 — FELPRA' };
 
 function setLang(lang) {
   var root = document.documentElement;
@@ -408,6 +436,102 @@ function setLang(lang) {
   }
 }
 setLang(document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en');
+</script>
+
+<script>
+/* 방송을 이 화면에서 틀고, 휴대전화를 눕히거나 세우면 다른 방송으로 바꿔 끼운다.
+   재생기를 하나만 두고 바꿔 끼우므로 켜 둔 소리가 그대로 이어진다. 방송 번호는 아래쪽 단추 둘(data-live)에서 읽는다. */
+(function () {
+  var doc = document, root = doc.documentElement;
+  var flat = window.matchMedia('(orientation:landscape)');
+  var stage = doc.querySelector('.stage'), loud = doc.querySelector('.loud');
+  var links = { tall: doc.querySelector('[data-live="tall"]'), wide: doc.querySelector('[data-live="wide"]') };
+  var player = null, ready = false, played = false, now = '', late = 0, tries = 0, over = 0;
+
+  function want() { return flat.matches ? 'wide' : 'tall'; }
+  function id(kind) { return links[kind].href.split('v=')[1]; }
+  function show(ok) { root.classList.toggle('live-on', ok); root.classList.toggle('live-bad', !ok); }
+
+  function build() {
+    clearTimeout(late);
+    ready = false;
+    now = want();
+    if (player) player.destroy();
+    stage.innerHTML = '<div id="player"></div>';
+    player = new window.YT.Player('player', {
+      host: 'https://www.youtube-nocookie.com',  // 개인정보 보호 모드
+      width: '100%', height: '100%', videoId: id(now),
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, hl: root.lang, origin: location.origin },
+      events: {
+        onReady: function () { ready = true; follow(); },
+        onStateChange: function (e) {
+          sound();
+          if (e.data === 1) { played = true; tries = 0; clearTimeout(late); }
+          // 방송 중인데 끝났다고(0) 알릴 때가 드물게 있다. 정말 끝난 방송을 되풀이해 부르지 않도록 1분에 한 번만 다시 부른다.
+          if (e.data === 0 && Date.now() - over > 60000) { over = Date.now(); setTimeout(follow, 300); }
+        },
+        onError: function () { clearTimeout(late); show(false); }
+      }
+    });
+  }
+
+  function follow() {
+    var kind = want();
+    if (!ready || doc.hidden) return;
+    if (kind === now && player.getPlayerState() !== 0) { watch(); return; }
+    now = kind;
+    tries = 0;
+    show(true);
+    // 멈춰 둔 사람에게는 다시 틀지 않고 그림만 바꾼다.
+    if ([2, 5].indexOf(player.getPlayerState()) > -1) { player.cueVideoById(id(kind)); return; }  // 2 멈춤 · 5 틀기 전
+    player.loadVideoById(id(kind));
+    watch();
+  }
+
+  // 아이폰에서는 부른 방송이 가끔 시작하지 못하고 멈춘다. 한 번 더 부르면 풀리고 켜 둔 소리도 남는다.
+  // 그래도 안 되면 재생기를 새로 연다(이때는 소리가 꺼진 채로 시작한다). 그 뒤로는 손대지 않는다.
+  function watch() {
+    clearTimeout(late);
+    if (tries > 1) return;
+    late = setTimeout(function () {
+      if (!ready || doc.hidden) return;
+      var state = player.getPlayerState();
+      // 저절로 틀 수 없는 휴대전화(저전력 모드 등)는 틀기 전(-1·5)에 머문다. 그때는 누르기를 기다린다.
+      if (state !== 0 && state !== 3 && !(state === -1 && played)) return;
+      tries += 1;
+      if (tries > 1) { build(); return; }
+      player.loadVideoById(id(now));
+      watch();
+    }, tries ? 8000 : 4000);
+  }
+
+  // 단추 글자는 재생기의 실제 소리를 따른다.
+  function sound() { loud.classList.toggle('on', ready && !player.isMuted()); }
+  loud.addEventListener('click', function () {
+    if (!ready) return;
+    if (!player.isMuted()) player.mute();
+    else {
+      player.unMute();
+      if (player.getPlayerState() === 0) follow(); else player.playVideo();  // 끝난 상태에서 그냥 틀면 몇 시간 전부터 나온다
+    }
+    setTimeout(sound, 250);
+  });
+  setInterval(sound, 1000);
+
+  function stop() { if (ready) player.pauseVideo(); }
+  links.tall.addEventListener('click', stop);
+  links.wide.addEventListener('click', stop);
+  flat.addEventListener('change', follow);
+  doc.addEventListener('visibilitychange', follow);  // 가려진 동안 돌렸으면 다시 보일 때 바꾼다
+  window.addEventListener('pageshow', follow);
+
+  show(true);
+  window.onYouTubeIframeAPIReady = build;
+  var api = doc.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  api.onerror = function () { show(false); };
+  doc.head.appendChild(api);
+})();
 </script>
 </body>
 </html>
