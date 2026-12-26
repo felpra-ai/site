@@ -2,6 +2,11 @@
 <html lang="en" data-lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 인스타그램 프로필 링크로 온 분은 안내 화면으로 보낸다(만화 다음에 볼 곳이 맨 앞에 나온다).
+   인스타그램이 그 링크에 붙이는 표시 두 개가 모두 있을 때만이고, 뒤로 가기를 막지 않게 replace 를 쓴다. 어디서 왔는지는 기록하지 않는다. */
+if (/[?&]utm_source=ig(&|$)/.test(location.search) && /[?&]utm_content=link_in_bio(&|$)/.test(location.search)) location.replace('/start/?from=instagram');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FELPRA — Markets read by cat analysts, every judgment on the record</title>
 <meta name="description" content="FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock, and seals its predictions in a time-stamped, hash-chained ledger before the outcome is known. Ask it from your own AI over MCP, free and without an API key. Not investment advice.">
