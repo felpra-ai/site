@@ -83,6 +83,8 @@ b,strong{font-weight:600}
 .way-new[hidden]{display:none}
 .way-go{grid-area:go;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border:1px solid var(--mid);border-radius:4px;color:var(--text);font-size:15px;font-weight:500;text-decoration:none;transition:border-color .2s,background-color .2s}
 .way-go:hover{border-color:currentColor}
+/* 라이브 칸은 세로와 가로를 나란히 둔다. */
+.way-gos{grid-area:go;display:flex;flex-wrap:wrap;gap:0 10px}
 .way a:focus-visible,.more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* 캐릭터 키: 범을 1로 본 상대 키(사원증 착용형 키 비교표). 첫 화면의 표와 같은 값이다. 그림마다 위아래가 꽉 차 있어 그림 높이가 곧 키다. */
@@ -140,6 +142,7 @@ b,strong{font-weight:600}
   .way:first-child h2{font-size:23px}
   .way:first-child .way-what{font-size:16px}
   .way:first-child .way-go{justify-self:stretch;justify-content:center;min-height:48px;margin-top:18px}
+  .way-gos .way-go,.way:first-child .way-gos .way-go{flex:1 1 0;justify-content:center;padding:0 10px;text-align:center}
 }
 
 /* oqz:chrome-css v2 — shared header + footer for every felpra.ai / api.felpra.ai page.
@@ -254,7 +257,10 @@ b,strong{font-weight:600}
       </div>
       <div class="pic" aria-hidden="true"><img src="https://felpra.ai/images/opt/agents/qaz.webp" alt="" width="243" height="300"></div>
       <p class="way-what"><span data-l="en">The cats’ finance office, on air around the clock. When the mood of the market changes, they talk it over on the spot. In Korean.</span><span data-l="ko">고양이들의 금융 사무실을 24시간 보여 드립니다. 시장 분위기가 바뀌면 그 자리에서 이야기합니다.</span></p>
-      <a class="way-go" href="https://www.youtube.com/@FELPRA2026/live" target="_blank" rel="noopener noreferrer"><span data-l="en">Watch live</span><span data-l="ko">라이브 보기</span></a>
+      <div class="way-gos">
+        <a class="way-go" data-live="tall" href="https://www.youtube.com/watch?v=5kEk7g4a7gk" target="_blank" rel="noopener noreferrer"><span data-l="en">Watch upright</span><span data-l="ko">세로로 보기</span></a>
+        <a class="way-go" data-live="wide" href="https://www.youtube.com/watch?v=T2fq1DnZyqs" target="_blank" rel="noopener noreferrer"><span data-l="en">Watch widescreen</span><span data-l="ko">가로로 보기</span></a>
+      </div>
     </li>
     <li class="way" data-way="threads">
       <div class="way-head">
