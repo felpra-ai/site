@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FELPRA 보조 분석</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--card:#f3f7f7;--line:#d5dcde;--text:#14191b;--mute:#536065;--key:#17454f;--on:#fff;--up:#c8281e;--down:#1f5fae}
+@media(prefers-color-scheme:dark){:root{--bg:#101a1e;--card:#15222a;--line:#2d3b41;--text:#e9eeee;--mute:#a3b1b5;--key:#8fc6d1;--on:#101a1e;--up:#ff7b6e;--down:#7fb2f5}}
+*{box-sizing:border-box;margin:0}
+body{max-width:520px;margin:auto;padding:20px 16px 110px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:21px}h2{margin:22px 0 8px;font-size:16px}small,.mute{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+form{display:flex;gap:8px;margin-top:18px}input{flex:1;min-width:0}input,button{min-height:46px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+button{cursor:pointer}form button{border-color:var(--key);background:var(--key);color:var(--on);font-weight:600}.pick{display:block;width:100%;margin-top:8px;text-align:left}
+.UP{color:var(--up)}.DOWN{color:var(--down)}.link{padding:10px 0;border-bottom:1px solid var(--line)}
+.gap{margin-top:8px;padding:10px 12px;border:1px dashed var(--mute);font-size:14px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;border-top:1px solid var(--line);background:var(--card);font-size:13px;text-align:center}
+</style>
+<h1 id="title"></h1>
+<div id="today" class="mute"></div>
+<form id="form"><input id="q" maxlength="40" autocomplete="off"><button id="go"></button></form>
+<main id="out" aria-live="polite"></main>
+<footer id="foot"></footer>
+<script>
+const en=/lang=en/.test(location.search),t=(k,e)=>en?e:k,$=i=>document.getElementById(i);document.documentElement.lang=en?'en':'ko';
+const esc=s=>String(s??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=s=>s?new Intl.DateTimeFormat(en?'en-US':'ko-KR',{timeZone:'Asia/Seoul',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(s))+' KST':'—';
+const dir={UP:t('상승','Up'),DOWN:t('하락','Down'),NEUTRAL:t('중립','Neutral'),INSUFFICIENT:t('근거 부족','Insufficient')};
+const role={timing:t('타이밍','Timing'),trend:t('추세','Trend'),swing:t('스윙','Swing'),regime:t('레짐','Regime')};
+const macro={bonds:t('채권·금리','Bonds and yields'),forex:t('외환·달러','FX and dollar'),vix:t('변동성','Volatility')};
+const ind={up:t('지표 상승','up'),down:t('지표 하락','down'),flat:t('지표 보합','flat')};
+$('title').textContent=t('내 종목 밖의 변화','Beyond the assets I watch');$('go').textContent=t('보기','Show');
+$('q').placeholder=t('종목명 또는 코드 (예: 005930, NVDA, BTC)','Name or ticker (005930, NVDA, BTC)');$('q').setAttribute('aria-label',$('q').placeholder);
+$('foot').textContent=t('상관관계는 인과관계가 아니며 투자 조언이 아닙니다.','Correlation is not causation. Not investment advice.');
+// 백엔드가 없으면(파일만 연 경우) 숫자 대신 까닭을 보여 준다
+const get=u=>fetch(u).then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw new Error(t('이 화면은 백엔드(app.py)와 함께 열어야 합니다.','This page needs its backend (app.py).'));return r.json()});
+get('api/today').then(d=>{
+  $('today').innerHTML=`<div class="row"><span>${t('글로벌 거시 국면','Global macro regime')}</span><b>${esc(d.brief.regime||d.brief.message)}</b></div>`+d.macros.map(m=>`<div class="row"><span>${macro[m.id]}</span><span>${ind[m.indicator]||esc(m.message)}</span></div>`).join('')+`<small>${when(d.brief.as_of)}${d.brief.stale?t(' · 갱신 지연',' · delayed'):''}</small>`;
+}).catch(e=>{$('today').textContent=e.message});
+function link(x){
+  if(x.kind!=='statistical')return `<div class="link"><b>${esc(x.name||x.id)}</b><br><small>${t('정의된 소속 (통계 아님)','Membership by definition, not a statistic')}</small></div>`;
+  return `<div class="link"><b>${esc(x.id)}</b> ${esc(x.name||'')}<br>ρ=${x.value>0?'+':''}${esc(x.value)} · ${t('시차','lag')} ${esc(x.lag)} · n=${esc(x.n)}</div>`;
+}
+function show(q,market){
+  $('out').innerHTML=`<p class="mute">${t('불러오는 중','Loading')}…</p>`;
+  get('api/symbol?q='+encodeURIComponent(q)+(market?'&market='+market:'')).then(d=>{
+    if(d.error){$('out').innerHTML=`<div class="gap">${d.error==='rate_limited'?t('호출 한도에 닿았습니다. 다시 시도할 때까지 ','Rate limit reached. Try again in ')+esc(d.retry_after)+t('초',' s'):esc(d.message)}</div>`;return}
+    if(d.status!=='resolved'){
+      $('out').innerHTML=`<h2>${d.candidates.length?t('어느 종목인가요?','Which one?'):t('찾지 못했습니다','Not found')}</h2>`+d.candidates.map(c=>`<button class="pick" data-id="${esc(c.id)}" data-m="${esc(c.market)}">${esc(c.name)} <small>${esc(c.id)}</small></button>`).join('');return}
+    const own=d.upstream.filter(x=>x.kind!=='statistical'),stats=d.upstream.filter(x=>x.kind==='statistical'),moved=stats.slice(0,5),total=d.upstream_total-own.length;
+    const gaps=d.gaps.filter(g=>g.reason!=='not_applicable');
+    $('out').innerHTML=`<h2>${esc(d.name)} <small>${esc(d.id)}</small></h2>`+d.roles.map(r=>`<div class="row"><span>${role[r.role]||esc(r.role)} <small>${esc(r.interval)}</small></span><b class="${esc(r.direction)}">${dir[r.direction]||esc(r.direction)}</b></div>`).join('')
+      +`<small>${when(d.as_of)}${d.basis==='last_session'?t(' · 직전 거래일 기준',' · last session'):''}${d.stale?t(' · 갱신 실패, 전에 받은 값',' · refresh failed, previous value'):''}</small>`
+      +(own.length?`<h2>${t('속한 묶음','Belongs to')}</h2>`+own.map(link).join(''):'')
+      +`<h2>${t('먼저 움직인 쪽','Moved earlier')}</h2>`+(moved.map(link).join('')||`<p class="mute">${t('받은 연결이 없습니다.','No links received.')}</p>`)
+      +(total>moved.length?`<small>${en?`${moved.length} of ${total} shown`:`전체 ${total}개 중 ${moved.length}개`}</small>`:'')
+      +(gaps.length?`<h2>${t('빠진 것과 까닭','What is missing, and why')}</h2>`+gaps.map(g=>`<div class="gap"><b>${esc(g.section)}: ${esc(g.reason)}</b><br>${esc(g.detail)}</div>`).join(''):'')
+      +`<p class="mute" style="margin-top:18px">${esc(d.notice.disclaimer)}<br>FELPRA · ${esc(d.notice.data_classification)} · ${esc((d.notice._source||{}).data_source)}</p>`;
+  }).catch(e=>{$('out').textContent=e.message});
+}
+$('form').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q)show(q)};
+$('out').onclick=e=>{const b=e.target.closest('.pick');if(b)show(b.dataset.id,b.dataset.m)};
+</script>
+</html>

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["_guide/**", "guide/**", "index.html", "skill/index.html", "sitemap.xml"]
+    paths: ["_guide/**", "guide/**", "developers/**", "index.html", "skill/index.html", "sitemap.xml"]
 
 permissions:
   contents: read

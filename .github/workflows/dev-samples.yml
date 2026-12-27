@@ -1,0 +1,23 @@
+# 개발자 예제(/developers/)를 실제 api.felpra.ai 로 돌려 본다. 예제나 점검 코드가 바뀐 push 와 손으로 실행할 때만 돈다.
+# 점검 코드 = _guide/check_samples.py (무료 호출 약 16회, 키 없음)
+name: dev-samples
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["developers/samples/**", "_guide/check_samples.py", ".github/workflows/dev-samples.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r developers/samples/pickle-mini-app/requirements.txt
+      - run: python _guide/check_samples.py

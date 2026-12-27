@@ -8,8 +8,8 @@
 if (/[?&]utm_source=ig(&|$)/.test(location.search) && /[?&]utm_content=link_in_bio(&|$)/.test(location.search)) location.replace('/start/?from=instagram');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FELPRA — Markets read by cat analysts, every judgment on the record</title>
-<meta name="description" content="FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock, and seals its predictions in a time-stamped, hash-chained ledger before the outcome is known. Ask it from your own AI over MCP, free and without an API key. Not investment advice.">
+<title>FELPRA — Discover what’s changing beyond the assets you watch</title>
+<meta name="description" content="Connect FELPRA to the charts, news and AI you already use. It shows which macro, sector and overseas moves came before the assets you watch, with lag, sample size and data time. Free over MCP, no API key. Not investment advice.">
 <link rel="canonical" href="https://felpra.ai/">
 <meta name="theme-color" content="#0a0c29">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
@@ -17,8 +17,8 @@ if (/[?&]utm_source=ig(&|$)/.test(location.search) && /[?&]utm_content=link_in_b
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FELPRA">
 <meta property="og:url" content="https://felpra.ai/">
-<meta property="og:title" content="FELPRA — 고양이 애널리스트가 읽는 시장">
-<meta property="og:description" content="시장을 24시간 읽고, 모든 판단은 기록으로 남깁니다. 라이브 방송, Threads, 데일리 브리핑, 인스타툰, 그리고 내 AI에 연결하는 무료 MCP.">
+<meta property="og:title" content="FELPRA — 내가 보는 종목 밖에서 시작되는 변화를 발견하세요">
+<meta property="og:description" content="쓰던 차트·뉴스·AI에 연결해, 거시·섹터·해외 시장의 변화가 내 종목과 어떻게 이어지는지 근거와 시각으로 확인하세요. 무료 MCP, API 키 불필요.">
 <meta property="og:image" content="https://felpra.ai/images/opt/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -137,6 +137,7 @@ b,strong{font-weight:600}
 .oqz-header.open .oqz-menu-icon::before{transform:translateY(6px) rotate(45deg)}
 .oqz-header.open .oqz-menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
 .oqz-header a:focus-visible,.oqz-header button:focus-visible,.oqz-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:941px) and (max-width:1080px){.oqz-menu a{padding:0 6px;letter-spacing:.4px}}
 @media (max-width:940px){
   .oqz-header{padding:6px 12px}
   .oqz-header.oqz-hidden{transform:translateY(-100%);box-shadow:none}
@@ -220,6 +221,36 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .go:hover{text-decoration-color:currentColor}
 .gos{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:20px}
 .gos p{color:var(--text-muted);font-size:15px}
+
+/* ── 연결하면 더해지는 것 ── 왼쪽은 이미 가진 화면, 오른쪽은 FELPRA가 붙이는 근거. */
+.add{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,8fr);align-items:stretch;gap:20px;margin-top:32px}
+.add h3{font-size:15px;font-weight:600}
+.have{padding:24px 26px;border:1px solid var(--border);border-radius:4px}
+.have h3{color:var(--text-muted)}
+.tick{margin-top:14px;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.4}
+.tick small{color:var(--text-muted);font-family:var(--font);font-size:14px;font-weight:400}
+.have ul{margin-top:12px;list-style:none}
+.have li{padding:11px 0;border-top:1px solid var(--border);font-size:15px}
+.plus{align-self:center;color:var(--accent);font-size:34px;line-height:1}
+.more-in{padding:24px 26px;border-radius:4px;background:#17454f;color:#fff}
+.more-h{margin-top:14px;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.4}
+.more-in ul{margin-top:12px;list-style:none}
+.more-in li{display:grid;grid-template-columns:4.2em minmax(0,1.4fr) minmax(60px,1fr) 5em 3.6em;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.2);font-size:15px}
+.rho{position:relative;height:8px;background:linear-gradient(90deg,transparent calc(50% - .5px),#fff 0 calc(50% + .5px),transparent 0),rgba(255,255,255,.16)}
+.rho i{position:absolute;top:0;bottom:0}
+.rho .pos{left:50%;background:#f9e5a6}
+.rho .neg{right:50%;background:#8fc6d1}
+.more-in .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.more-note{margin-top:12px;color:#cfe0e4;font-size:13px;line-height:1.7}
+.gives{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;list-style:none}
+.gives h3{font-size:17px;font-weight:600;line-height:1.5}
+.gives p{margin-top:4px;color:var(--text-muted);font-size:15px;line-height:1.7;text-wrap:pretty}
+.with-h{margin-top:44px;font-size:20px;font-weight:600}
+.with{margin-top:12px;border-top:2px solid var(--text);overflow-x:auto}
+.with table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
+.with th,.with td{padding:12px 20px 12px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.with thead th{color:var(--text-muted);font-size:13px;font-weight:400}
+.with tbody th{font-weight:600}
 
 /* ── 데일리 브리핑 ── 캐릭터 없이 표지 한 장으로 보여 준다. */
 .issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:56px;margin-top:32px;padding:28px 32px 30px;border-radius:3px;background:#17454f;color:#fff;text-decoration:none}
@@ -384,8 +415,12 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .hero h1{font-size:clamp(31px,6vw,44px);white-space:normal}
   .hero h1 [data-l="en"]{font-size:1em}
   .hero h1 .nb{display:inline}
+  .hero h1 .wb{display:none}
   .oqz-header:not(.scrolled):not(.open){background:#0a0c29}
   .now-note{margin-left:0}
+  .add{grid-template-columns:minmax(0,1fr);gap:10px}
+  .plus{justify-self:center}
+  .gives{grid-template-columns:repeat(2,minmax(0,1fr))}
   .issue{display:flex;flex-direction:column}
   .issue-in{align-self:stretch;margin-top:26px}
   .issue-go{align-self:flex-start;margin-top:20px}
@@ -406,6 +441,15 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   .now dt{font-size:13px}
   .now dd{font-size:15px}
   .issue{padding:22px 20px 24px}
+  .have,.more-in{padding:20px 18px}
+  .more-in li{grid-template-columns:4.2em minmax(0,1fr) auto auto;gap:4px 10px}
+  .more-in .rho{grid-column:1/-1;grid-row:2}
+  .gives{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px}
+  .with thead{display:none}
+  .with tr,.with th,.with td{display:block}
+  .with tr{padding:12px 0;border-bottom:1px solid var(--border)}
+  .with tbody th,.with td{padding:2px 0;border:0}
+  .with td:nth-child(2){color:var(--text-muted)}
   .facts{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:32px}
   .loop{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
   .win,.win:nth-child(n+4){grid-column:auto}
@@ -479,6 +523,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <a href="https://felpra.ai/#verify" data-anchor="verify" data-xlang><span data-l="en">Verify</span><span data-l="ko">검증</span></a>
     <a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect</span><span data-l="ko">연결</span></a>
     <a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a>
+    <a href="https://felpra.ai/developers/" data-xlang><span data-l="en">Developers</span><span data-l="ko">개발자</span></a>
     <a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">Status</span><span data-l="ko">상태</span></a>
     <a class="oqz-cta" href="https://blog.felpra.ai/en/" data-blog-path=""><span data-l="en">Daily Reads</span><span data-l="ko">데일리 리포트</span></a>
     <div class="oqz-lang" role="group" aria-label="Language"><button id="langEn" type="button" onclick="setLang('en')">EN</button><button id="langKo" type="button" onclick="setLang('ko')">KO</button></div>
@@ -497,8 +542,8 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   <div class="container hero-in">
     <div class="hero-text">
       <p class="hero-tag"><span data-l="en">FELPRA OFFICE, live around the clock</span><span data-l="ko">FELPRA OFFICE, 24시간 라이브</span></p>
-      <h1 id="h-hero"><span data-l="en">Markets read by<br class="nb"> cat analysts,<br>every judgment<br class="nb"> on the record</span><span data-l="ko">고양이 애널리스트가<br class="nb"> 읽는 시장,<br>모든 판단은<br class="nb"> 기록으로 남습니다</span></h1>
-      <p class="hero-lead"><span data-l="en">FELPRA reads macro regimes, market structure, crypto and Korean and US stocks around the clock. Predictions are time-stamped and sealed in a ledger before the outcome is known, and anyone can recompute them.</span><span data-l="ko">FELPRA는 거시 국면과 시장 구조, 코인과 국내·미국 주식을 24시간 읽습니다. 예측은 결과가 나오기 전에 시간을 찍어 원장에 봉인하고, 누구나 다시 계산할 수 있게 공개합니다.</span></p>
+      <h1 id="h-hero"><span data-l="en">Discover what’s changing <br class="wb">beyond the assets you watch.</span><span data-l="ko">내가 보는 종목 밖에서<br>시작되는 변화를<br class="nb"> 발견하세요.</span></h1>
+      <p class="hero-lead"><span data-l="en">FELPRA doesn’t replace your charts, news or financials. Connect it to the tools and AI you already use to see how macro, sector and overseas moves relate to your assets, with the evidence and its time.</span><span data-l="ko">차트·뉴스·재무제표를 대체하지 않습니다. 쓰고 있는 금융 도구와 AI에 연결해, 거시·섹터·해외 시장의 변화가 내 종목과 어떻게 이어지는지 근거와 시각으로 확인하세요.</span></p>
       <div class="cta">
         <a class="btn btn-lamp" href="#connect" data-anchor="connect"><span data-l="en">Connect free via MCP</span><span data-l="ko">MCP로 무료 연결</span> <small><span data-l="en">No API key</span><span data-l="ko">API 키 불필요</span></small></a>
         <a class="btn btn-line" href="https://felpra.ai/live/" data-xlang><span data-l="en">Watch live now</span><span data-l="ko">지금 라이브 보기</span> <small>YouTube</small></a>
@@ -520,8 +565,59 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
   </div>
 </div>
 
+<!-- 연결하면 더해지는 것: 숫자는 2026-12-27 에 무료 MCP(get_symbol_context 005930)로 받은 값이다. 바꿀 때는 조회 날짜도 같이 고친다. -->
+<section class="sec" id="beyond" aria-labelledby="h-beyond">
+  <div class="container">
+    <h2 id="h-beyond"><span data-l="en">Keep your screen. Add the markets around it.</span><span data-l="ko">보던 화면은 그대로, 바깥 시장만 더합니다</span></h2>
+    <p class="sec-lead"><span data-l="en">Take Samsung Electronics. Next to your chart and news, you get the markets that moved a day before it, with the evidence.</span><span data-l="ko">삼성전자를 볼 때를 예로 들면, 차트와 뉴스 옆에 삼성전자보다 하루 먼저 움직인 시장과 그 근거가 붙습니다.</span></p>
+    <div class="add">
+      <div class="have">
+        <h3><span data-l="en">What you have now</span><span data-l="ko">지금 보는 화면</span></h3>
+        <p class="tick"><span data-l="en">Samsung Electronics</span><span data-l="ko">삼성전자</span> <small>005930</small></p>
+        <ul>
+          <li><span data-l="en">Price chart</span><span data-l="ko">가격 차트</span></li>
+          <li><span data-l="en">Company news</span><span data-l="ko">종목 뉴스</span></li>
+          <li><span data-l="en">Financials</span><span data-l="ko">재무제표</span></li>
+        </ul>
+      </div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="more-in">
+        <h3><span data-l="en">What FELPRA adds</span><span data-l="ko">FELPRA가 더하는 것</span></h3>
+        <p class="more-h"><span data-l="en">Markets that moved one day earlier</span><span data-l="ko">하루 먼저 움직인 시장</span></p>
+        <ul>
+          <li><b>EWY</b> <span><span data-l="en">Korea ETF listed in the US</span><span data-l="ko">미국 상장 한국 ETF</span></span><i class="rho" aria-hidden="true"><i class="pos" style="width:19.4%"></i></i><span class="num">ρ +0.389</span><span class="num">n 190</span></li>
+          <li><b>^VIX</b> <span><span data-l="en">S&amp;P 500 volatility</span><span data-l="ko">S&amp;P 500 변동성</span></span><i class="rho" aria-hidden="true"><i class="neg" style="width:15.8%"></i></i><span class="num">ρ −0.315</span><span class="num">n 193</span></li>
+          <li><b>^VXN</b> <span><span data-l="en">Nasdaq 100 volatility</span><span data-l="ko">나스닥 100 변동성</span></span><i class="rho" aria-hidden="true"><i class="neg" style="width:14.9%"></i></i><span class="num">ρ −0.298</span><span class="num">n 190</span></li>
+          <li><b>PL=F</b> <span><span data-l="en">Platinum futures</span><span data-l="ko">백금 선물</span></span><i class="rho" aria-hidden="true"><i class="pos" style="width:14.8%"></i></i><span class="num">ρ +0.297</span><span class="num">n 222</span></li>
+          <li><b>HG=F</b> <span><span data-l="en">Copper futures</span><span data-l="ko">구리 선물</span></span><i class="rho" aria-hidden="true"><i class="pos" style="width:13.8%"></i></i><span class="num">ρ +0.276</span><span class="num">n 224</span></li>
+        </ul>
+        <p class="more-note"><span data-l="en">Looked up on December 27, 2026. Correlation (ρ) and sample size (n) of daily returns over 365 days; the 5 strongest of 13 statistical links. Past association only, not a cause or a future direction.</span><span data-l="ko">2026년 12월 27일 조회. 최근 365일 일간 수익률의 상관(ρ)과 표본(n)이며, 통계 링크 13개 중 상관이 큰 5개입니다. 과거의 관계일 뿐 원인이나 앞으로의 방향을 뜻하지 않습니다.</span></p>
+      </div>
+    </div>
+    <ul class="gives">
+      <li><h3><span data-l="en">Links between markets</span><span data-l="ko">시장 간 연결 관계</span></h3><p><span data-l="en">Ties a stock to its sector and to the macro indicators, ETFs and commodities worth checking with it.</span><span data-l="ko">종목이 속한 업종과, 함께 살펴볼 거시 지표·ETF·원자재를 이어 줍니다.</span></p></li>
+      <li><h3><span data-l="en">What moved first</span><span data-l="ko">선행·후행 관찰</span></h3><p><span data-l="en">States what moved earlier and by how long, with lag, correlation and sample size.</span><span data-l="ko">무엇이 얼마나 먼저 움직였는지 시차, 상관, 표본 수로 적습니다.</span></p></li>
+      <li><h3><span data-l="en">Compared with past changes</span><span data-l="ko">과거의 같은 변화와 비교</span></h3><p><span data-l="en">When a regime changes, see how often the same change held for three days or more. If there are too few cases, it says so.</span><span data-l="ko">시장 국면이 바뀌면, 과거에 같은 변화가 사흘 이상 이어진 비율을 함께 봅니다. 사례가 적으면 표본 부족이라고 답합니다.</span></p></li>
+      <li><h3><span data-l="en">Evidence and data time</span><span data-l="ko">근거와 기준 시각</span></h3><p><span data-l="en">Gives the data time and whether it is intraday or last session, and says why anything is missing.</span><span data-l="ko">자료 시각과 장중·직전 거래일 여부를 밝히고, 비어 있는 항목은 까닭을 적습니다.</span></p></li>
+    </ul>
+    <h3 class="with-h"><span data-l="en">Using it with your tools</span><span data-l="ko">쓰던 도구와 함께 쓰는 법</span></h3>
+    <div class="with" tabindex="0" role="region" aria-labelledby="h-beyond"><table>
+      <thead><tr><th scope="col"><span data-l="en">Your tool</span><span data-l="ko">쓰던 도구</span></th><th scope="col"><span data-l="en">What you see there</span><span data-l="ko">거기서 보는 것</span></th><th scope="col"><span data-l="en">What to ask FELPRA next</span><span data-l="ko">FELPRA에 이어서 묻는 것</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span data-l="en">TradingView or broker charts</span><span data-l="ko">TradingView·증권사 차트</span></th><td><span data-l="en">Price and volume</span><span data-l="ko">가격과 거래량의 움직임</span></td><td><span data-l="en">Did any market move before this stock?</span><span data-l="ko">이 종목보다 먼저 움직인 시장이 있나?</span></td></tr>
+        <tr><th scope="row"><span data-l="en">News</span><span data-l="ko">뉴스</span></th><td><span data-l="en">What happened</span><span data-l="ko">무슨 일이 있었는지</span></td><td><span data-l="en">Did the related macro indicators and sector change too?</span><span data-l="ko">관련된 거시 지표와 업종의 상태도 바뀌었나?</span></td></tr>
+        <tr><th scope="row"><span data-l="en">Financials</span><span data-l="ko">재무제표</span></th><td><span data-l="en">Results and balance sheet</span><span data-l="ko">회사의 실적과 체력</span></td><td><span data-l="en">What is changing outside the company?</span><span data-l="ko">회사 밖에서는 지금 무엇이 달라지고 있나?</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="gos">
+      <a class="go" href="#connect" data-anchor="connect"><span data-l="en">Connect it to your AI</span><span data-l="ko">내 AI에 연결하기</span></a>
+      <a class="go" href="https://felpra.ai/developers/" data-xlang><span data-l="en">Build it into your own screen</span><span data-l="ko">내 화면에 직접 붙이기</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 데일리 브리핑: 전문 자료라 캐릭터를 두지 않는다. 시장이 어느 쪽인지는 여기서 말하지 않고, 들어가서 보게 한다(호의 제목에도 결론이 들어 있어 싣지 않는다) -->
-<section class="sec" id="briefing" aria-labelledby="h-brief">
+<section class="sec sec-pale" id="briefing" aria-labelledby="h-brief">
   <div class="container">
     <h2 id="h-brief"><span data-l="en">A briefing twice a day, with the evidence</span><span data-l="ko">하루 두 번, 근거까지 적는 데일리 브리핑</span></h2>
     <p class="sec-lead"><span data-l="en">What moved in Korean, US and crypto markets, and what to check next. Out every day at 08:00 and 16:30 Korea time.</span><span data-l="ko">국내·미국·코인 시장에서 무엇이 움직였고 다음에 무엇을 확인할지 정리합니다. 매일 오전 8시와 오후 4시 30분에 나옵니다.</span></p>
@@ -545,7 +641,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 </section>
 
 <!-- 채널 -->
-<section class="sec sec-pale" id="channels" aria-labelledby="h-ch">
+<section class="sec" id="channels" aria-labelledby="h-ch">
   <div class="container">
     <h2 id="h-ch"><span data-l="en">Five windows on one story</span><span data-l="ko">하나의 이슈가 흐르는 다섯 개의 창</span></h2>
     <p class="sec-lead"><span data-l="en">Notice it on the live stream, get it in brief on Threads, read the evidence in the briefing. Pick up the unfamiliar words from the comics, and ask your own AI when you want more.</span><span data-l="ko">라이브에서 알아채고, Threads로 짧게 받고, 브리핑에서 근거를 읽습니다. 낯선 말은 만화로 익히고, 더 궁금하면 내 AI로 직접 물어봅니다.</span></p>
@@ -594,7 +690,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 </section>
 
 <!-- 팀: 이름과 대표색은 캐릭터 설정(Content Studio)과 같다. 성격과 대사도 거기서 확정한 글을 줄이거나 그대로 옮겼다. -->
-<section class="sec" id="team" aria-labelledby="h-team">
+<section class="sec sec-pale" id="team" aria-labelledby="h-team">
   <div class="container">
     <h2 id="h-team"><span data-l="en">Every market has its own analyst</span><span data-l="ko">시장마다 담당이 따로 있습니다</span></h2>
     <p class="sec-lead"><span data-l="en">A tiger, seven cats and a crow, each at their own place in the FELPRA OFFICE, each reading the market they look after. On the live stream you can watch them work and talk.</span><span data-l="ko">호랑이 하나, 고양이 일곱, 까마귀 하나. 저마다 FELPRA OFFICE의 자기 자리에서 맡은 시장을 읽습니다. 라이브 방송에서 이 친구들이 일하고 이야기하는 모습을 볼 수 있습니다.</span></p>
@@ -637,7 +733,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 </section>
 
 <!-- 검증 -->
-<section class="sec sec-pale" id="verify" aria-labelledby="h-verify">
+<section class="sec" id="verify" aria-labelledby="h-verify">
   <div class="container">
     <h2 id="h-verify"><span data-l="en">The record over the claim</span><span data-l="ko">말보다 기록</span></h2>
     <p class="sec-lead"><span data-l="en">FELPRA does not sell buy or sell calls. It publishes time-stamped judgments and their evidence, hits and misses alike, so that anyone can recompute them.</span><span data-l="ko">FELPRA는 매수·매도 결론을 팔지 않습니다. 시간을 찍은 판단과 근거를 맞힌 것과 틀린 것 모두 공개하고, 누구나 다시 계산할 수 있게 합니다.</span></p>
@@ -674,7 +770,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 </section>
 
 <!-- 연결 -->
-<section class="sec" id="connect" aria-labelledby="h-conn">
+<section class="sec sec-pale" id="connect" aria-labelledby="h-conn">
   <div class="container">
     <h2 id="h-conn"><span data-l="en">Connect the AI you already use, then just ask</span><span data-l="ko">쓰던 AI에 연결하고, 평소 말투로 물어보세요</span></h2>
     <p class="sec-lead"><span data-l="en">FELPRA is a remote MCP server. Paste one address and you can ask from Claude, ChatGPT, Cursor or VS Code.</span><span data-l="ko">FELPRA는 원격 MCP 서버입니다. 주소 하나를 붙여 넣으면 Claude·ChatGPT·Cursor·VS Code에서 바로 물어볼 수 있습니다.</span></p>
@@ -759,6 +855,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <div>
       <p class="oqz-footer-h"><span data-l="en">Developers &amp; legal</span><span data-l="ko">개발자·약관</span></p>
       <ul>
+        <li><a href="https://felpra.ai/developers/" data-xlang><span data-l="en">Build with FELPRA</span><span data-l="ko">개발자 가이드</span></a></li>
         <li><a href="https://github.com/felpra-ai/felpra-trading-mcp" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
         <li><a href="https://pypi.org/project/felpra-trading-mcp/" target="_blank" rel="noopener noreferrer">PyPI ↗</a></li>
         <li><a href="https://felpra.ai/privacy" data-xlang><span data-l="en">Privacy</span><span data-l="ko">개인정보처리방침</span></a></li>
@@ -904,7 +1001,7 @@ var home = (function () {
   var doc = document, root = doc.documentElement;
   var BLOG = 'https://blog.felpra.ai/', HEALTH = 'https://api.felpra.ai/health';
   var POLL = 60000, GRACE = 5 * POLL, FRESH = 6 * 3600000;       // 1분마다 확인, 마지막 정상값은 5분까지, 국면 엔진은 6시간 안에 갱신됐으면 가동 중
-  var TITLES = { en: 'FELPRA — Markets read by cat analysts, every judgment on the record', ko: 'FELPRA — 고양이 애널리스트가 읽는 시장, 모든 판단은 기록으로' };
+  var TITLES = { en: 'FELPRA — Discover what’s changing beyond the assets you watch', ko: 'FELPRA — 내가 보는 종목 밖에서 시작되는 변화를 발견하세요' };
   var health = null, goodAt = 0, tried = false, issue = null;
 
   function $(id) { return doc.getElementById(id); }

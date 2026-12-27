@@ -6,6 +6,8 @@
 | 파일 | 하는 일 |
 |---|---|
 | `content.json` | 모든 글(한국어·영어), 메뉴, AI별 카드·절차, 질문 예시, FAQ, 공식 문서 출처와 확인 날짜 |
+| `developers.json` | 개발자 화면(`/developers/`)의 글과 메뉴. 글 형식은 `content.json` 과 같다 |
+| `check_samples.py` | 개발자 예제를 실제 MCP 로 돌려 본다(무료 호출 약 16회). `dev-samples.yml` 이 예제가 바뀐 push 때 돌린다 |
 | `comics.json` | 발행 승인된 인스타툰 회차 목록(지금 0회) |
 | `build.py` | 페이지 생성 · `sitemap.xml` 의 가이드 줄 갱신 · 인스타툰 목록 검사 |
 | `fonts.py` | 모든 화면이 쓰는 글씨체 선언 `/fonts.css` 를 만든다. 글씨체나 굵기를 바꿀 때만 손으로 돌린다 |
@@ -39,6 +41,13 @@
 2. `pages["<이름>"]` 를 만든다 — 기존 AI 페이지 하나를 복사해 `card`(시작하기 화면의 카드), `blocks`, `sources`, `verified` 를 채운다.
 3. 시작하기 화면의 카드는 `card` 가 있는 페이지에서 자동으로 생긴다. 로고 대신 글자 배지(`mark`)를 쓴다 — 상표 사용 허락 없이 회사 로고를 넣지 않는다.
 4. 인스타툰을 붙일 수 있게 하려면 `build.py` 의 `GUIDE_SLUGS` 에도 넣는다.
+
+## 개발자 화면 (`/developers/`)
+
+- 글은 `developers.json`, 예제 코드는 `developers/samples/` 가 정본이다. 페이지의 코드 칸은 `build.py` 가 그 파일을 그대로 싣는다.
+- `pickle-mini-app/felpra_client.py` 는 사본이다 — `samples/felpra_client.py` 를 고치고 `build.py` 를 돌린다.
+- 화면 그림(`images/dev/`)과 관계 표의 숫자에는 조회 날짜가 적혀 있다. 다시 받으면 날짜도 같이 고친다.
+- 첫 화면 `#beyond` 의 링크 숫자도 같은 날 조회한 값이다(`index.html`).
 
 ## 인스타툰 (콘텐츠 스튜디오 → 사이트)
 

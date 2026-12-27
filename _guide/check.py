@@ -174,7 +174,13 @@ def check_build() -> list[Result]:
         if p.is_file() and p.suffix in {".html", ".json", ".txt", ".svg"}:
             for m in PRIVATE.finditer(p.read_text(encoding="utf-8", errors="replace")):
                 leaks.append(f"{p.relative_to(ROOT).as_posix()}: {m.group(0)}")
-    out.append(Result("privacy", "guide/ 안 내부 주소", "review" if leaks else "ok",
+    # 개발자 화면은 예제가 여는 localhost 주소를 안내하므로 그 말만 빼고 본다.
+    for p in sorted((ROOT / "developers").rglob("*")):
+        if p.is_file() and p.suffix in {".html", ".py", ".txt"}:
+            for m in PRIVATE.finditer(p.read_text(encoding="utf-8", errors="replace")):
+                if m.group(0).lower() not in {"localhost", "127.0.0.1"}:
+                    leaks.append(f"{p.relative_to(ROOT).as_posix()}: {m.group(0)}")
+    out.append(Result("privacy", "guide/·developers/ 안 내부 주소", "review" if leaks else "ok",
                       "내부 주소가 공개 페이지에 있다" if leaks else "", leaks[:20]))
     return out
 

@@ -3,10 +3,12 @@
 
 입력(게시되지 않는다 — Jekyll 은 밑줄로 시작하는 폴더를 내보내지 않는다):
   _guide/content.json  가이드 내용(한·영) · 연결 주소 · 확인 날짜 · 공식 문서 출처
+  _guide/developers.json  개발자 화면(/developers/) 내용 — 글 형식은 content.json 과 같다
   _guide/comics.json   발행 승인된 인스타툰 회차 목록(없으면 이미지 칸을 만들지 않는다)
 출력:
   guide/**/index.html  가이드 페이지(정적 HTML — 두 언어가 모두 들어 있어 JS 없이도 읽힌다)
-  sitemap.xml          guide 항목만 다시 쓴다(다른 항목은 그대로)
+  developers/**/index.html  개발자 화면. 예제 코드는 developers/samples/ 의 파일을 그대로 싣는다
+  sitemap.xml          guide·developers 항목만 다시 쓴다(다른 항목은 그대로)
   나머지 화면          공유 머리·꼬리(oqz:tokens / boot / chrome-*)만 index.html 것으로 맞춘다. 본문은 건드리지 않는다
 
 공유 머리·꼬리의 원본은 index.html 이다 — 거기서 고치고 이 파일을 돌리면 모든 화면이 같아진다.
@@ -179,12 +181,19 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def page_url(site: dict, slug: str) -> str:
-    return site["base"] + "/guide/" + (slug + "/" if slug else "")
+DEV = "developers"  # 이 이름으로 시작하는 slug 는 /guide/ 가 아니라 /developers/ 아래에 놓인다
+
+
+def is_dev(slug: str) -> bool:
+    return slug == DEV or slug.startswith(DEV + "/")
 
 
 def page_path(slug: str) -> str:
-    return "/guide/" + (slug + "/" if slug else "")
+    return f"/{slug}/" if is_dev(slug) else "/guide/" + (slug + "/" if slug else "")
+
+
+def page_url(site: dict, slug: str) -> str:
+    return site["base"] + page_path(slug)
 
 
 # ── 블록 렌더러 ──────────────────────────────────────────────────────────────
@@ -214,9 +223,10 @@ class Renderer:
         label = x.bi("p", c["label"], ' class="cmd-label"') if c.get("label") else ""
         text = c["text"]
         evt = c.get("evt", "code_copy")
+        wrap = " wrap" if c.get("wrap") else ""
         if isinstance(text, dict):
             body = "".join(
-                f'<div class="cmd-wrap" data-l="{l}"><pre class="cmd" id="{cid}-{l}">{esc(x.fmt(text[l]))}</pre>'
+                f'<div class="cmd-wrap" data-l="{l}"><pre class="cmd{wrap}" id="{cid}-{l}">{esc(x.fmt(text[l]))}</pre>'
                 f'{self.copy_button(cid + "-" + l, evt)}</div>' for l in LANGS)
         else:
             body = (f'<div class="cmd-wrap"><pre class="cmd" id="{cid}">{esc(x.fmt(text))}</pre>'
@@ -325,7 +335,7 @@ class Renderer:
         head = "".join(f"<th scope=col>{x.s(c)}</th>" for c in b["cols"])
         rows = "".join("<tr>" + "".join((f"<th scope=row>{x.s(c)}</th>" if j == 0 else f"<td>{x.s(c)}</td>") for j, c in enumerate(r)) + "</tr>" for r in b["rows"])
         return (f'<section class="g-sec" id="{b.get("id", "compare")}"><h2><span class="num">{self.sec_n:02d}</span>{x.s(b["h"])}</h2>'
-                f'<div class="tbl-wrap"><table class="cmp"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<div class="tbl-wrap{" wide" if b.get("wide") else ""}"><table class="cmp"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
                 f'{self.note(b)}</section>')
 
     def link(self, it: dict, cls: str = "") -> str:
@@ -349,6 +359,31 @@ class Renderer:
         h = f'<h2><span class="num">{self.sec_n:02d}</span>{x.s(b["h"])}</h2>' if b.get("h") else ""
         p = x.bi("p", b["p"]) if b.get("p") else ""
         return f'<section class="g-sec" id="{b.get("id", "links-" + str(self.sec_n))}">{h}{p}<ul class="lnks">{items}</ul>{self.note(b)}</section>'
+
+    def b_image(self, b: dict) -> str:
+        """화면 그림 — 언어마다 따로 둔다. src 의 {l} 자리에 ko/en 이 들어간다."""
+        x = self.x
+        figs = "".join(
+            f'<figure class="shot" data-l="{l}" lang="{l}"><img src="{esc(b["src"].replace("{l}", l))}" alt="{esc(x.plain(b["alt"], l))}" '
+            f'width="{b["width"]}" height="{b["height"][l]}" loading="lazy" decoding="async"><figcaption>{x.t(b["caption"], l)}</figcaption></figure>'
+            for l in LANGS)
+        return f'<div class="shots{" narrow" if b.get("narrow") else ""}">{figs}</div>'
+
+    def b_files(self, b: dict) -> str:
+        """예제 파일을 접어서 싣는다 — 글이 아니라 developers/samples/ 의 실제 파일이 정본이다."""
+        x = self.x
+        self.sec_n += 1
+        out = []
+        for f in b["items"]:
+            cid = self._id("file")
+            href = "/developers/samples/" + f["path"]
+            text = _read(os.path.join(ROOT, DEV, "samples", f["path"]))
+            out.append(
+                f'<details class="faq"><summary><span><code>{esc(f["path"])}</code> {x.s(f["desc"])}</span></summary><div class="faq-a">'
+                f'<p><a href="{href}" download>{x.u("file_download")}</a></p>'
+                f'<div class="cmd-wrap"><pre class="cmd tall" id="{cid}" tabindex="0">{esc(text)}</pre>{self.copy_button(cid, "code_copy")}</div></div></details>')
+        return (f'<section class="g-sec" id="{b.get("id", "files")}"><h2><span class="num">{self.sec_n:02d}</span>{x.s(b["h"])}</h2>'
+                f'{x.bi("p", b["p"]) if b.get("p") else ""}{"".join(out)}{self.note(b)}</section>')
 
     def b_callout(self, b: dict) -> str:
         x = self.x
@@ -578,6 +613,12 @@ table.cmp tbody th{font-weight:600;white-space:nowrap}
 .cv-dialog::backdrop{background:rgba(0,0,0,.82)}
 .cv-dialog img{display:block;width:auto;max-width:96vw;height:auto;max-height:88vh;border-radius:4px}
 .cv-dialog .btn{display:flex;margin:10px auto 0;background:var(--bg)}
+.shots{margin:0 0 28px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:4px}
+.shots.narrow .shot{max-width:380px}
+.shot figcaption{margin-top:8px;color:var(--text-muted);font-size:14px;line-height:1.7}
+.cmd.tall{max-height:520px;overflow:auto}
+.cmd.wrap{padding:52px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:960px){
   .g-wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:72px 20px 16px}
   .g-nav{position:static;margin:0 -20px 24px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
@@ -588,6 +629,7 @@ table.cmp tbody th{font-weight:600;white-space:nowrap}
   .g-nav a[aria-current="page"]{padding-left:0;box-shadow:inset 0 -2px 0 var(--accent)}
 }
 @media(max-width:768px){
+  .tbl-wrap.wide table{min-width:660px}
   .cards,.ex-grid,.steps3,.lnks{grid-template-columns:minmax(0,1fr)}
   .steps3{gap:0}
   .steps3 li{padding:14px 0;border-bottom:1px solid var(--border)}
@@ -627,7 +669,7 @@ function setLang(lang) {
 setLang(document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ko');
 guideEvent('guide_view');
 (function () {
-  var a = document.querySelectorAll('.oqz-header a[href^="https://felpra.ai/guide/"]');
+  var a = document.querySelectorAll('.oqz-header a[href^="https://felpra.ai' + GUIDE.root + '"]');
   for (var i = 0; i < a.length; i++) a[i].setAttribute('aria-current', 'page');
 })();
 
@@ -749,15 +791,16 @@ def json_ld(x: Ctx, slug: str, page: dict, nav_labels: dict) -> str:
     site = x.site
     url = page_url(site, slug)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "FELPRA", "item": site["base"] + "/"},
-              {"@type": "ListItem", "position": 2, "name": x.plain(x.ui["guide_menu"], "ko"), "item": page_url(site, "")}]
-    if slug:
+              {"@type": "ListItem", "position": 2, "name": x.plain(x.ui["dev_menu" if is_dev(slug) else "guide_menu"], "ko"),
+               "item": page_url(site, DEV if is_dev(slug) else "")}]
+    if slug not in ("", DEV):
         crumbs.append({"@type": "ListItem", "position": 3, "name": x.plain(nav_labels[slug], "ko"), "item": url})
     graph = [{"@type": "BreadcrumbList", "itemListElement": crumbs}]
     base = {
         "@id": url + "#page", "url": url, "name": x.plain(page["seo_title"], "ko"),
         "alternateName": x.plain(page["seo_title"], "en"),
         "description": x.plain(page["description"], "ko"), "inLanguage": ["ko", "en"],
-        "dateModified": page.get("verified", {}).get("docs") or site["verified_on"],
+        "dateModified": page.get("verified", {}).get("docs") or page.get("updated") or site["verified_on"],
         "isPartOf": {"@type": "WebSite", "name": "FELPRA", "url": site["base"] + "/"},
         "publisher": {"@type": "Organization", "name": "FELPRA", "url": site["base"] + "/",
                       "logo": site["base"] + "/images/opt/logo-128.webp"},
@@ -794,10 +837,12 @@ def render_page(x: Ctx, slug: str, pages: dict, nav: list, chrome: dict, comics:
     site = x.site
     url = page_url(site, slug)
     nav_labels = {n["slug"]: n["label"] for n in nav}
+    root = DEV if is_dev(slug) else ""
+    menu = "dev_menu" if root else "guide_menu"
     r = Renderer(x, slug, page, comics, release)
     body = r.render_blocks(pages, nav)
 
-    titles = {l: x.plain(page["seo_title"], l) + (" — FELPRA" if slug else "") for l in LANGS}
+    titles = {l: x.plain(page["seo_title"], l) + (" — FELPRA" if slug != root else "") for l in LANGS}
     desc = x.plain(page["description"], "ko") + " " + x.plain(page["description"], "en")
 
     # 가이드 메뉴 — 페이지가 있는 것만(인스타툰은 발행 회차가 생겨야 나타난다).
@@ -811,10 +856,10 @@ def render_page(x: Ctx, slug: str, pages: dict, nav: list, chrome: dict, comics:
             group = n.get("group")
         cur = ' aria-current="page"' if n["slug"] == slug else ""
         items.append(f'<li><a href="{page_path(n["slug"])}"{cur}>{x.s(n["label"])}</a></li>')
-    gnav = f'<nav class="g-nav" aria-label="FELPRA guide"><p class="g-nav-h">{x.u("guide_menu")}</p><ul>{"".join(items)}</ul></nav>'
+    gnav = f'<nav class="g-nav" aria-label="FELPRA {"developers" if root else "guide"}"><p class="g-nav-h">{x.u(menu)}</p><ul>{"".join(items)}</ul></nav>'
 
     crumb = f'<a href="https://felpra.ai/" data-xlang>FELPRA</a> › '
-    crumb += (f'<a href="/guide/">{x.u("guide_menu")}</a> › {x.s(nav_labels[slug])}' if slug else x.u("guide_menu"))
+    crumb += (f'<a href="{page_path(root)}">{x.u(menu)}</a> › {x.s(nav_labels[slug])}' if slug != root else x.u(menu))
 
     ver = page.get("verified") or {}
     badges = []
@@ -854,13 +899,13 @@ def render_page(x: Ctx, slug: str, pages: dict, nav: list, chrome: dict, comics:
     lead = "".join(x.bi("p", p, ' class="lead"') for p in (page["lead"] if isinstance(page["lead"], list) else [page["lead"]]))
 
     meta_js = json.dumps({
-        "slug": slug or "start", "titles": titles,
+        "slug": slug or "start", "root": page_path(root), "titles": titles,
         "copyMsg": {"ok": {l: x.plain(x.ui["copied_status"], l) for l in LANGS},
                     "fail": {l: x.plain(x.ui["copy_failed"], l) for l in LANGS}},
         "close": {l: x.plain(x.ui["close"], l) for l in LANGS},
     }, ensure_ascii=False)
 
-    og_type = "website" if not slug else "article"
+    og_type = "website" if slug == root else "article"
     script = SCRIPT % {"meta": meta_js}
     head = f"""<!DOCTYPE html>
 <html lang="ko" data-lang="ko" data-theme="dark">
@@ -890,7 +935,7 @@ def render_page(x: Ctx, slug: str, pages: dict, nav: list, chrome: dict, comics:
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link href="https://felpra.ai/fonts.css" rel="stylesheet">
 <!--
-  felpra.ai/guide{page_path(slug)[6:]}: GENERATED by _guide/build.py from _guide/content.json — edit the JSON, then rebuild.
+  felpra.ai{page_path(slug)}: GENERATED by _guide/build.py from _guide/{"developers" if root else "content"}.json — edit the JSON, then rebuild.
   Both languages are in the HTML (data-l="ko" / data-l="en"); the shared oqz:boot script picks one (without
   JavaScript the page shows Korean, its static default). Shares the oqz:tokens / oqz:boot / oqz:chrome blocks with every page.
 -->
@@ -969,9 +1014,24 @@ def build(check: bool = False) -> int:
         else:
             outputs[slug] = render_page(x, slug, pages, nav, chrome, comics, release)
 
+    # 개발자 화면: 내용만 다른 파일에 있고 만드는 법은 같다.
+    dev = json.loads(_read(os.path.join(SRC, "developers.json")))
+    x.ui = {**x.ui, **dev["ui"]}
+    for page in dev["pages"].values():
+        page["updated"] = dev["updated"]
+    for slug in dev["pages"]:
+        outputs[slug] = render_page(x, slug, dev["pages"], dev["nav"], chrome, [], release)
+
     changed = []
+    # 피클 미니앱 폴더는 통째로 옮겨 쓰므로 공통 클라이언트의 사본을 둔다.
+    client, copy = (os.path.join(ROOT, DEV, "samples", *p) for p in (("felpra_client.py",), ("pickle-mini-app", "felpra_client.py")))
+    if not os.path.isfile(copy) or _read(copy) != _read(client):
+        changed.append(os.path.relpath(copy, ROOT))
+        if not check:
+            with open(copy, "w", encoding="utf-8", newline="\n") as f:
+                f.write(_read(client))
     for slug, text in outputs.items():
-        path = os.path.join(OUT, slug, "index.html") if slug else os.path.join(OUT, "index.html")
+        path = os.path.join(ROOT, *page_path(slug).strip("/").split("/"), "index.html")
         old = _read(path) if os.path.isfile(path) else None
         if old != text:
             changed.append(os.path.relpath(path, ROOT))
@@ -1003,13 +1063,14 @@ def build(check: bool = False) -> int:
                     if not os.listdir(os.path.dirname(p)):
                         os.rmdir(os.path.dirname(p))
 
-    # sitemap: guide 항목만 다시 쓴다.
+    # sitemap: guide·developers 항목만 다시 쓴다.
     sm_path = os.path.join(ROOT, "sitemap.xml")
     sm = _read(sm_path)
-    sm_new = re.sub(r"  <url><loc>https://felpra\.ai/guide/[^<]*</loc><lastmod>[^<]*</lastmod></url>\n", "", sm)
+    sm_new = re.sub(r"  <url><loc>https://felpra\.ai/(?:guide|developers)/[^<]*</loc><lastmod>[^<]*</lastmod></url>\n", "", sm)
     lines = "".join(
         f"  <url><loc>{page_url(x.site, s)}</loc><lastmod>{(pages[s].get('verified') or {}).get('docs') or x.site['verified_on']}</lastmod></url>\n"
         for s in [n["slug"] for n in nav if n["slug"] in pages])
+    lines += "".join(f"  <url><loc>{page_url(x.site, n['slug'])}</loc><lastmod>{dev['updated']}</lastmod></url>\n" for n in dev["nav"])
     sm_new = sm_new.replace("</urlset>", lines + "</urlset>")
     if sm_new != sm:
         changed.append("sitemap.xml")
