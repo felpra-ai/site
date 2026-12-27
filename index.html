@@ -663,7 +663,6 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <div class="status" id="status">
       <h3><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></h3>
       <dl>
-        <div><dt><span data-l="en">Macro regime engine</span><span data-l="ko">거시 국면 엔진</span></dt><dd class="st" id="stRegime">—</dd><dd id="stRegimeMore"></dd></div>
         <div><dt><span data-l="en">Prediction ledger</span><span data-l="ko">예측 원장</span></dt><dd class="st" id="stLedger">—</dd><dd><span data-l="en">sealed daily</span><span data-l="ko">하루 단위로 봉인</span></dd></div>
         <div><dt><span data-l="en">MCP server</span><span data-l="ko">MCP 서버</span></dt><dd class="st" id="stMcp">—</dd><dd id="stMcpMore"></dd></div>
         <div><dt><span data-l="en">Responses</span><span data-l="ko">응답 상태</span></dt><dd class="st" id="stServe">—</dd><dd id="stServeMore"></dd></div>
@@ -903,7 +902,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 var home = (function () {
   var doc = document, root = doc.documentElement;
   var BLOG = 'https://blog.felpra.ai/', HEALTH = 'https://api.felpra.ai/health';
-  var POLL = 60000, GRACE = 5 * POLL, FRESH = 6 * 3600000;       // 1분마다 확인, 마지막 정상값은 5분까지, 국면 엔진은 6시간 안에 갱신됐으면 가동 중
+  var POLL = 60000, GRACE = 5 * POLL;       // 1분마다 확인, 마지막 정상값은 5분까지
   var TITLES = { en: 'FELPRA — Markets read by cat analysts, every judgment on the record', ko: 'FELPRA — 고양이 애널리스트가 읽는 시장, 모든 판단은 기록으로' };
   var health = null, goodAt = 0, tried = false, issue = null;
 
@@ -921,12 +920,6 @@ var home = (function () {
     return ko() ? s : s + ' KST';
   }
   function asOf(ms) { return ms ? t('As of ' + kst(ms) + '.', kst(ms) + ' 기준.') : ''; }
-  function ago(ms) {
-    var m = Math.max(0, Math.floor((Date.now() - ms) / 60000)), h = Math.floor(m / 60);
-    if (m < 1) return t('updated just now', '방금 갱신');
-    if (h < 1) return t('updated ' + m + ' min ago', m + '분 전 갱신');
-    return t('updated ' + h + ' h ago', h + '시간 전 갱신');
-  }
 
   function showHealth() {
     var d = health, late = d && Date.now() - goodAt > GRACE;
@@ -934,19 +927,16 @@ var home = (function () {
     if (!d) {
       if (!tried) return;                                          // 첫 응답을 기다리는 동안은 —
       put('nowServer', delayed);
-      ['stRegime', 'stLedger', 'stMcp', 'stServe'].forEach(function (id) { put(id, delayed); });
+      ['stLedger', 'stMcp', 'stServe'].forEach(function (id) { put(id, delayed); });
       return;
     }
-    var seen = Date.parse((d.regime || {}).updated_at) || 0;
     var fine = d.status === 'live' && d.serving_ok === true && d.degraded !== true;
     var tools = typeof d.tools_count === 'number' ? d.tools_count : null;
     put('nowTools', tools === null ? '—' : t(String(tools), tools + '개'));
     put('nowServer', late ? delayed : fine ? t('OK', '정상') : t('Checking', '점검 중'));
     put('nowAt', asOf(Date.parse(d.timestamp)));
 
-    var fresh = seen && Date.now() - seen < FRESH, ledger = d.predictions && typeof d.predictions.active_count === 'number';
-    put('stRegime', late ? delayed : fresh ? t('Running', '가동 중') : t('Late', '갱신 늦음'), late ? '' : fresh ? 'ok' : 'bad');
-    put('stRegimeMore', seen ? ago(seen) : '');
+    var ledger = d.predictions && typeof d.predictions.active_count === 'number';
     put('stLedger', late ? delayed : ledger && fine ? t('Recording', '기록 중') : t('Checking', '점검 중'), late ? '' : ledger && fine ? 'ok' : 'bad');
     put('stMcp', late ? delayed : d.status === 'live' ? t('Running', '가동 중') : t('Checking', '점검 중'), late ? '' : d.status === 'live' ? 'ok' : 'bad');
     put('stMcpMore', tools === null ? '' : t(tools + ' tools', '도구 ' + tools + '개'));
