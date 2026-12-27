@@ -254,6 +254,12 @@ table.cmp tbody th{font-weight:600;white-space:nowrap}
 .cv-dialog::backdrop{background:rgba(0,0,0,.82)}
 .cv-dialog img{display:block;width:auto;max-width:96vw;height:auto;max-height:88vh;border-radius:4px}
 .cv-dialog .btn{display:flex;margin:10px auto 0;background:var(--bg)}
+/* 글 자리가 좁으면 복사 단추를 코드 윗줄에 둔다. 코드 위에 띄우면 옆으로 넘치는 줄의 글자를 덮는다 */
+@media(max-width:1100px){
+  .cmd-wrap{display:flex;flex-direction:column-reverse;border-radius:4px;background:var(--card-bg)}
+  .cmd-wrap .cmd{padding:4px 14px 16px}
+  .cmd-wrap .copy-btn{position:static;align-self:flex-end;margin:5px 5px 0}
+}
 @media(max-width:960px){
   .g-wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:72px 20px 16px}
   .g-nav{position:static;margin:0 -20px 24px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
