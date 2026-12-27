@@ -80,7 +80,7 @@ b,strong{font-weight:600}
 .turner,.loud{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--mid);border-radius:4px;background:transparent;color:var(--text);font-family:var(--font);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:border-color .2s}
 .turner{gap:8px;padding:3px 12px;flex:0 1 auto;font-size:14px;line-height:1.3;white-space:normal;text-align:left;text-wrap:balance}
 .turner::after,.loud::after{content:"";position:absolute;inset:-6px -4px}
-.turner:hover,.loud:hover{border-color:currentColor}
+@media(hover:hover){.turner:hover,.loud:hover{border-color:currentColor}}  /* 손가락으로 누른 뒤에 테두리가 진하게 남지 않게 */
 .turner:focus-visible,.loud:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .to-tall,.turned .to-wide{display:none}
 .turned .to-tall{display:inline}
@@ -183,17 +183,20 @@ b,strong{font-weight:600}
   .live-on .stage{flex:1;min-width:0;height:auto;min-height:0}
   .live-on .turn{flex:none;min-height:0;padding:0 2px 0 6px}
   .live-on .loud{flex-direction:column;gap:3px;width:48px;min-height:68px;padding:6px 0;border-color:#4a4a4a;color:#e6e6e6;font-size:13px;font-weight:500;line-height:1.3;white-space:normal;text-align:center}
+  .live-on:lang(en) .loud{width:52px;font-size:12px}
   .live-on .loud svg{color:inherit}
   .loud::after{inset:0}
 }
-/* 눌러서 가로로 보기: 화면이 돌아가지 않는 휴대전화에서 방송 칸을 통째로 돌려 화면을 채운다. 실제로 눕혀지면 위의 규칙이 대신한다. */
+/* 눌러서 가로로 보기: 화면이 돌아가지 않는 휴대전화에서 방송 칸을 통째로 돌려 화면을 채운다. 실제로 눕혀지면 위의 규칙이 대신한다.
+   position:fixed 로 띄우면 아이폰 사파리가 위아래 띠를 검게 칠한 채 돌아오지 않는다. */
 @media(orientation:portrait){
   .turned.live-on,.turned.live-on body{background:#000;overflow:hidden}
   .turned.live-on .oqz-header,.turned.live-on .after,.turned.live-on .oqz-footer{display:none}
-  .turned.live-on main{position:fixed;top:0;left:100%;display:flex;flex-direction:row-reverse;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
+  .turned.live-on main{position:absolute;top:0;left:100%;display:flex;flex-direction:row-reverse;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
   .turned.live-on .stage{flex:1;min-width:0;height:auto;min-height:0}
   .turned.live-on .turn{flex:none;flex-direction:column;justify-content:center;gap:14px;min-height:0;padding:0 4px 0 6px}
   .turned.live-on .turner,.turned.live-on .loud{flex:none;flex-direction:column;gap:3px;width:48px;min-height:72px;padding:6px 0;border-color:#4a4a4a;color:#e6e6e6;font-size:13px;font-weight:500;line-height:1.3;white-space:normal;text-align:center}
+  .turned.live-on:lang(en) .turner,.turned.live-on:lang(en) .loud{width:52px;font-size:12px}
   .turned.live-on .turner svg,.turned.live-on .loud svg{color:inherit}
 }
 </style>
