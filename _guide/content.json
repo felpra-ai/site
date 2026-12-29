@@ -433,7 +433,7 @@
         {"t": "examples", "id": "examples", "items": [
           {"id": "ex-markets", "cat": {"ko": "전체 시장", "en": "All markets"},
             "q": {"ko": "FELPRA로 오늘 코인·국내 주식·미국 주식 시장을 한 번에 요약해 줘.", "en": "Use FELPRA to summarize today's crypto, Korean and US stock markets in one go."},
-            "expect": {"ko": "세 시장의 위치지도 판단(역할별 방향), 거시 레짐, 진행 중인 예측 수를 한 번에 요약합니다.", "en": "One summary of the position map readings (direction per role) in all three markets, the macro regime and the number of open predictions."},
+            "expect": {"ko": "세 시장의 위치지도 판단(역할별 방향), 거시 레짐, 진행 중인 예측 수를 한 번에 요약합니다. 지금은 자료를 확인하는 동안 거시 레짐이 비어 있습니다.", "en": "One summary of the position map readings (direction per role) in all three markets, the macro regime and the number of open predictions. For now the macro regime is blank while its source data is being checked."},
             "tools": ["get_daily_brief"],
             "time": {"ko": "시장마다 기준 시각이 다릅니다(data_as_of_by_market). 장이 닫힌 시장은 basis가 last_session입니다.", "en": "Each market has its own time (data_as_of_by_market); a closed market shows basis last_session."}},
           {"id": "ex-kr", "cat": {"ko": "국내 주식", "en": "Korean stocks"},
@@ -458,7 +458,7 @@
             "time": {"ko": "국내 주식은 장중 5분마다 다시 계산합니다. 장이 닫혀 있으면 마지막 확정 봉 기준입니다.", "en": "Korean stocks are recomputed every 5 minutes in session; when closed, the last closed bar is used."}},
           {"id": "ex-macro", "cat": {"ko": "거시경제", "en": "Macro"},
             "q": {"ko": "FELPRA로 지금 금리·채권 쪽 거시 레짐을 알려 줘.", "en": "Use FELPRA to show the current macro regime for rates and bonds."},
-            "expect": {"ko": "채권 범주의 레짐과 점수, 전체 거시 레짐(위험 선호·회피)을 보여 줍니다. 범주는 채권·원자재·외환·VIX·신용·유동성·인플레이션·에너지 8가지입니다.", "en": "The bonds category's regime and score and the overall macro regime (risk-on or risk-off). There are eight categories: bonds, commodities, forex, VIX, credit, liquidity, inflation and energy."},
+            "expect": {"ko": "채권 범주의 레짐과 점수, 전체 거시 레짐(위험 선호·회피)을 보여 줍니다. 범주는 채권·원자재·외환·VIX·신용·유동성·인플레이션·에너지 8가지입니다. 지금은 자료를 확인하는 동안 외환과 VIX만 값이 나오고, 나머지 여섯 범주와 전체 거시 레짐은 비어 있습니다.", "en": "The bonds category's regime and score and the overall macro regime (risk-on or risk-off). There are eight categories: bonds, commodities, forex, VIX, credit, liquidity, inflation and energy. For now only forex and VIX return a value; the other six and the overall macro regime are blank while their source data is being checked."},
             "tools": ["get_macro_context"],
             "time": {"ko": "거시 레짐은 하루 한 번 갱신됩니다. 답의 as_of 날짜를 확인합니다.", "en": "Macro regimes update once a day; check the as_of date."}},
           {"id": "ex-news", "cat": {"ko": "뉴스", "en": "News"},
