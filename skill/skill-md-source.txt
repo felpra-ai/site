@@ -11,7 +11,7 @@ description: Market context from FELPRA Trading Intelligence, a remote MCP serve
 license: MIT
 metadata:
   author: FELPRA
-  version: "1.3.7"
+  version: "1.3.8"
 ---
 
 # FELPRA Trading Intelligence
@@ -29,8 +29,8 @@ The server address and the setup for any client are in `references/connect.md`.
 ## Before the first call
 
 - The tools appear under whatever name the user gave the connector (`…get_daily_brief`,
-  `…get_symbol_context`). Match on the tool name, not the prefix. The free plan lists 16 tools and
-  every recipe in this skill runs on those; a Pro key lists more.
+  `…get_symbol_context`). Match on the tool name, not the prefix. The server lists 16 tools with
+  no key, and every recipe in this skill runs on those. FELPRA is free-only for now.
 - If no FELPRA tool is available, say the connector is not connected and offer the steps in
   `references/connect.md`. There is no "what FELPRA says" without a call — do not reconstruct one from
   the web or from this skill.
@@ -67,12 +67,11 @@ The server address and the setup for any client are in `references/connect.md`.
    `INSUFFICIENT` means the role had too little evidence to read; it is not `NEUTRAL`. In
    `get_symbol_context` check a role's `evidence_state` before its `direction`: an insufficient role
    still shows `direction: "NEUTRAL"`.
-4. **No hit rate is published for these readings, so state none.** As of 2026-12-22 that holds on
-   every plan. FELPRA's measured hit-rate tables (macro prediction accuracy, signal and sector
-   calibration) are Pro tools and describe other outputs. Asked "how
-   accurate is it?" on the free plan, say that no hit rate is published there, and offer what can be
-   checked: the prediction ledger and its hash chain (W7). A tally you make from ledger rows is your
-   own arithmetic without a baseline — regimes are sticky, so always guessing the common outcome
+4. **No hit rate is published for these readings, so state none.** FELPRA does not
+   publish its measured hit-rate tables either (macro prediction accuracy, signal and sector
+   calibration); those describe other outputs. Asked "how accurate is it?", say that no hit rate is
+   published, and offer what can be checked: the prediction ledger and its hash chain (W7). A tally you
+   make from ledger rows is your own arithmetic without a baseline — regimes are sticky, so always guessing the common outcome
    already scores high. Leave it out. If a response does carry a hit rate, repeat it only with its
    baseline, sample size and dates.
 5. **The old signal engine is history.** It was stopped on 2026-12-11 and the position map replaced it.
@@ -222,16 +221,16 @@ response:
 | `horizon_bars` | integer | the span, in bars of that role's interval, the reading is about — not a forecast window with a known hit rate |
 | `resolution.status` | `resolved` / `ambiguous` / `not_covered` | entity lookup; on `ambiguous` re-call once with a candidate or ask — never guess |
 | `meta.basis` | `intraday` / `last_session` / `delayed` / `always_open` / `per_market` / `not_applicable` / `intraday_unverified` | time basis of the number you quote |
-| `reliability.verdict` (groups) | `skill` / `near_baseline` / `below_baseline` / `insufficient` | past structure calls vs their baseline; the free plan shows the verdict and `n`, not the rate |
+| `reliability.verdict` (groups) | `skill` / `near_baseline` / `below_baseline` / `insufficient` | past structure calls vs their baseline; the response shows the verdict and `n`; the rate is not published |
 | `validation.verdict` (links) | `SIGNIFICANT` / `NOT_SIGNIFICANT` | forward test of the pool named in `validation.scope` |
 | `gaps[].reason` | `engine_retired`, `stale`, `not_linked`, `data_unavailable`, … | why a section is empty |
 | `freshness.components.*` | `ok` `on_time` `pending` `market_closed` (healthy) / `stale` `late` `empty` `unknown` (degraded) / `retired` (stopped on purpose) | pipeline health |
 
 ## Errors and recovery
 
-- **`tier_blocked_pro` (HTTP 403)** — a Pro tool on a free connection. Do not retry it. Say that part
-  is on the Pro plan, once and without selling it, and answer from the free tools.
-  `tier_blocked_internal` means the tool is not offered on any public plan, a Pro key included.
+- **`tier_blocked_pro` (HTTP 403)** — the tool is not offered on the public plan. Do not retry it.
+  Say that part is not published, once, and answer from the tools `tools/list` shows. Do not send the
+  user to request a key: none are issued now. `tier_blocked_internal` means the same.
 - **`account_required` (HTTP 401)** — only `get_account_status` without a connected account. Not a
   data failure; skip that tool unless the user asks about their own plan or quota.
 - **HTTP 429 with `Retry-After`** — quota exhausted. Wait the stated seconds, answer from what you
@@ -255,6 +254,6 @@ response:
 | `references/x402-and-limits.md` | quota accounting, TTLs, degradation policy |
 | `references/connect.md` | the server address, connecting a client, or calling the server without MCP |
 
-Written against server `2.0.0` as served to the free plan on 2026-12-25 (16 tools, position map rules
+Written against server `2.0.0` as served without a key on 2026-12-29 (16 tools, position map rules
 `candle-roles/1`). If the live tool list or a response disagrees with these files, the live server is
 right — follow it and say what differed.

@@ -199,7 +199,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
   <div class="section-label">Legal</div>
   <h1 class="section-title">Privacy Policy</h1>
   <p class="section-desc">FELPRA Trading Intelligence — MCP Server, API &amp; Website</p>
-  <div class="doc-meta">Last updated 2026-12-26 · Effective 2026-12-26</div>
+  <div class="doc-meta">Last updated 2026-12-29 · Effective 2026-12-29</div>
 
   <div class="toc">
     <a href="#en-purpose">Purpose</a><a href="#en-items">Items</a><a href="#en-retention">Retention</a>
@@ -228,15 +228,15 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <li>Check problems you report: we keep the responses we sent, so the <code>request_id</code> of a response shows
         exactly what you received.</li>
         <li>Measure aggregate usage (which tools are called, by which client type) to improve the product.</li>
-        <li>Enforce access tiers, attribute usage to API keys, and issue and manage the API keys you request.</li>
+        <li>Enforce access tiers and attribute usage to API keys. We do not currently issue API keys to outside users.</li>
         <li>If you choose to connect an AI app to a FELPRA account (OAuth): create a free account when you choose
         <strong>Connect free</strong>, authenticate the account, issue, refresh and revoke the app's access tokens, and apply
         limits per account.</li>
       </ul>
       <p>Anonymous use needs no account or consent screen. Request logs and stored responses are processed on the basis of our legitimate
       interest in operating and securing the service, limited to what is reasonably necessary (PIPA Art. 15(1)(6); GDPR
-      Art. 6(1)(f)). The contact email of an API-key holder is processed to issue and manage the key you asked for, and
-      account-connection data is processed to provide the connection you asked for (PIPA Art. 15(1)(4); GDPR
+      Art. 6(1)(f)). Account-connection data
+      is processed to provide the connection you asked for (PIPA Art. 15(1)(4); GDPR
       Art. 6(1)(b)). Connecting an account is optional; anonymous use continues to work without it.</p>
       <p>We do <strong>not</strong> sell your data, build advertising profiles, use request logs or stored responses to train AI models, or make
       automated decisions about you based on them.</p>
@@ -284,7 +284,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <code>other</code>.</dd></div>
         <div class="field"><dt>Traffic classification</dt><dd>A derived label (crawler / operator-self-test / external) used to
         keep aggregate usage statistics honest.</dd></div>
-        <div class="field"><dt>Contact email (API-key holders only)</dt><dd>Provided by you when you ask for an API key.</dd></div>
       </dl>
       <p>If you connect an AI app to a FELPRA account (optional), we also process:</p>
       <dl class="fields">
@@ -303,7 +302,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         e.g. 203.0.113.x) and time are written to our server log. The API key you type on the sign-in screen is only checked against our key list — it is
         <strong>never stored or logged</strong>.</dd></div>
       </dl>
-      <p>Of these, the IP address, the derived session key, the API-key fingerprint, the contact email and the account
+      <p>Of these, the IP address, the derived session key, the API-key fingerprint and the account
       identifier are personal information or can identify you in combination; the other fields describe the request, not you. Stored response contents
       describe market data, not you, but are linked to the request that received them. Visiting <code>felpra.ai</code> does not send us any personal information (see
       sections 06 and 08).</p>
@@ -322,7 +321,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <li><strong>Server logs</strong> — IP addresses are written with the last part masked (e.g. 203.0.113.x). Logs are
         emptied after at most <strong>90 days</strong> (earlier if they grow past 200 MB); the last 20 MB of the previous
         period, masked the same way, is kept until the next rotation.</li>
-        <li><strong>Contact email of an API-key holder</strong> — until the key is revoked or you ask us to delete it.</li>
         <li><strong>Response contents</strong> — up to <strong>90 days</strong> after the same response was last sent, then
         deleted. The request record keeps only a fingerprint (hash) of the response, which cannot be used to rebuild it.</li>
         <li><strong>Account connection (if you connect an AI app)</strong> — sign-in codes: deleted within 1 day after use or
@@ -487,7 +485,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="en-changes">
       <h2><span class="num">14</span>Changes</h2>
-      <p>This policy takes effect on 2026-12-26. Change on 2026-12-26: described the YouTube player on the live page (felpra.ai/live) and the cookies it stores — section 08. Change on 2026-12-25: corrected the service description — paper-trading records (trades, positions and P&amp;L) are no longer provided — and the place of publication (no change to how personal information is processed). Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
+      <p>This policy takes effect on 2026-12-29. Change on 2026-12-29: stated that we do not currently issue API keys to outside users, and removed the contact email of API-key holders — sections 01–03. Change on 2026-12-26: described the YouTube player on the live page (felpra.ai/live) and the cookies it stores — section 08. Change on 2026-12-25: corrected the service description — paper-trading records (trades, positions and P&amp;L) are no longer provided — and the place of publication (no change to how personal information is processed). Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to how personal information is processed). Change on 2026-11-11: identifying request fields are kept up to 90 days
       (IP address and session key: 12 months to 90 days; user-agent, protocol session ID, API-key fingerprint, account
       identifier and search keyword now have the same limit), server logs mask IP addresses and are emptied within 90
       days, API keys are stored only as hashes, and incident notification is described — sections 02, 03 and 07
@@ -513,7 +511,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
   <div class="section-label">법적 고지</div>
   <h1 class="section-title">개인정보 처리방침</h1>
   <p class="section-desc">FELPRA 트레이딩 인텔리전스 — MCP 서버, API 및 웹사이트</p>
-  <div class="doc-meta">최종 수정 2026-12-26 · 시행 2026-12-26</div>
+  <div class="doc-meta">최종 수정 2026-12-29 · 시행 2026-12-29</div>
 
   <div class="toc">
     <a href="#ko-purpose">처리 목적</a><a href="#ko-items">처리 항목</a><a href="#ko-retention">보유 기간</a>
@@ -541,13 +539,12 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <li>이용자가 신고한 문제의 확인 — 보낸 응답을 보관해, 응답의 <code>request_id</code> 로 이용자가 실제로 받은 내용을 다시
         봅니다.</li>
         <li>제품 개선을 위한 집계 사용량 측정(어떤 tool 이 어떤 클라이언트에서 호출되는지).</li>
-        <li>접근 등급 적용, API 키별 사용량 집계, 이용자가 요청한 API 키의 발급·관리.</li>
+        <li>접근 등급 적용, API 키별 사용량 집계. 현재 외부에 API 키를 발급하지 않습니다.</li>
         <li>이용자가 선택한 경우 AI 앱과 FELPRA 계정의 연결(OAuth): <strong>무료로 연결</strong>을 선택하면 무료 계정 생성, 계정 인증,
         앱 접근 토큰의 발급·갱신·폐기, 계정 단위 이용 한도 적용.</li>
       </ul>
       <p>익명 이용에는 회원가입이나 동의 절차가 필요하지 않습니다. 요청 로그와 보관한 응답은 서비스 운영·보안이라는 정당한 이익을 달성하기 위해
-      합리적으로 필요한 범위에서 「개인정보 보호법」 제15조 제1항 제6호에 근거하여 처리합니다. API 키 보유자의 연락 이메일은 이용자가
-      요청한 키를 발급·관리하기 위해, 계정 연결 정보는 이용자가 요청한 연결을 제공하기 위해 같은 조 제1항 제4호에 근거하여 처리합니다.
+      합리적으로 필요한 범위에서 「개인정보 보호법」 제15조 제1항 제6호에 근거하여 처리합니다. 계정 연결 정보는 이용자가 요청한 연결을 제공하기 위해 같은 조 제1항 제4호에 근거하여 처리합니다.
       계정 연결은 선택 사항이며, 연결하지 않아도 익명 이용은 그대로 가능합니다.</p>
       <p>개인정보를 판매하거나 광고 프로필을 만들지 <strong>않으며</strong>, 요청 로그와 보관한 응답을 AI 모델 학습이나 이용자에 대한 자동화된 결정에
       사용하지 않습니다.</p>
@@ -584,7 +581,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         헤더, 세션 내 호출 순서, 요청·응답 크기, 그리고 이용한 연결 URL 에 붙어 있는 경우 유입 표시(<code>ref</code> —
         고정 목록의 값, 예: <code>quickstart</code>. 목록 밖 값은 <code>other</code> 로만 기록).</dd></div>
         <div class="field"><dt>트래픽 분류</dt><dd>집계 통계를 정직하게 유지하기 위한 파생 라벨(크롤러 / 운영자 자체 점검 / 외부).</dd></div>
-        <div class="field"><dt>연락 이메일(API 키 보유자만)</dt><dd>API 키를 신청할 때 이용자가 제공합니다.</dd></div>
       </dl>
       <p>AI 앱을 FELPRA 계정에 연결하는 경우(선택)에는 다음 정보도 처리합니다.</p>
       <dl class="fields">
@@ -599,7 +595,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         남깁니다. 로그인 화면에 입력한 API 키는
         등록된 키와 대조하는 데에만 쓰며 <strong>저장하거나 기록하지 않습니다</strong>.</dd></div>
       </dl>
-      <p>이 중 IP 주소, 파생 세션 키, API 키 지문, 연락 이메일, 계정 식별자는 개인정보이거나 다른 정보와 결합하여 이용자를 식별할 수 있는 정보이며,
+      <p>이 중 IP 주소, 파생 세션 키, API 키 지문, 계정 식별자는 개인정보이거나 다른 정보와 결합하여 이용자를 식별할 수 있는 정보이며,
       나머지는 이용자가 아니라 요청을 설명하는 정보입니다. 보관한 응답 내용은 이용자가 아니라 시장 데이터를 담지만, 그 응답을 받은 요청 기록과 연결됩니다. <code>felpra.ai</code>
       방문만으로 FELPRA에 전달되는 개인정보는 없습니다(06·08 참조).</p>
     </section>
@@ -614,7 +610,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         보관합니다. 90일이 지나면 이용자를 식별하지 않으며 API 키나 계정과도 연결되지 않습니다.</li>
         <li><strong>서버 로그</strong> — IP 주소는 끝자리를 가려(예: 203.0.113.x) 기록합니다. 로그는 최대 <strong>90일</strong>
         (200MB 를 넘으면 그 전에) 뒤 비우며, 직전 기간의 마지막 20MB 는 같은 방식으로 가린 채 다음 회전까지 남습니다.</li>
-        <li><strong>API 키 보유자의 연락 이메일</strong> — 키를 폐기하거나 이용자가 삭제를 요청할 때까지.</li>
         <li><strong>응답 내용</strong> — 같은 응답을 마지막으로 보낸 때부터 <strong>최대 90일</strong>, 이후 삭제합니다. 요청 기록에는
         응답을 복원할 수 없는 지문(해시)만 남습니다.</li>
         <li><strong>계정 연결 정보(AI 앱을 연결한 경우)</strong> — 로그인 코드: 사용 또는 만료 후 1일 이내 삭제 · 토큰 해시: 만료·폐기 후 7일
@@ -756,7 +751,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="ko-changes">
       <h2><span class="num">14</span>개인정보 처리방침의 변경</h2>
-      <p>본 방침은 2026년 12월 26일부터 시행합니다. 2026-12-26 변경: 방송 화면(felpra.ai/live)의 유튜브 재생기와 그 재생기가 저장하는 쿠키를 적음 — 08절. 2026-12-25 변경: 서비스 설명 정정 — 가상매매의 매매 내역·포지션·손익을 더는 제공하지 않음 — 및 게시 주소 정리(개인정보 처리 방식은 바뀌지 않음). 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
+      <p>본 방침은 2026년 12월 29일부터 시행합니다. 2026-12-29 변경: 현재 외부에 API 키를 발급하지 않음을 밝히고, API 키 보유자의 연락 이메일 항목을 뺌 — 01~03절. 2026-12-26 변경: 방송 화면(felpra.ai/live)의 유튜브 재생기와 그 재생기가 저장하는 쿠키를 적음 — 08절. 2026-12-25 변경: 서비스 설명 정정 — 가상매매의 매매 내역·포지션·손익을 더는 제공하지 않음 — 및 게시 주소 정리(개인정보 처리 방식은 바뀌지 않음). 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(개인정보 처리 항목·목적·기간은 바뀌지 않음). 2026-11-11 변경: 요청 기록의 식별 항목을 최대 90일까지만 보관(IP 주소·세션 키
       12개월 → 90일, User-agent·프로토콜 세션 ID·API 키 지문·계정 식별자·검색어도 같은 기한), 서버 로그의 IP 주소 가림과
       90일 안 비움, API 키 해시 보관, 사고 통지 절차 — 02·03·07절(12절 예시 추가). 2026-11-04 변경: 요청 기록에 응답의 <code>request_id</code> 를
       함께 남기고, 신고된 문제 확인을 위해 보낸 응답 내용을 최대 90일 보관(자유 입력 인자는 가림) — 01~04·07절. 2026-10-19 변경: 서비스 설명 정정 — 실시간 시세로 계산한 시장 정보이며 매매 내역·
@@ -784,7 +779,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
         <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing &amp; limits — FELPRA</title>
-<meta name="description" content="FELPRA remote MCP server pricing and rate limits: free tier with no API key (1,500 calls/day), Pro tier 50,000 calls/day. The free tier covers market context, position-map readings, and the prediction ledger with its hash chain; Pro adds hit-rate tables and correlation maps. 요금 및 호출 한도.">
+<meta name="description" content="FELPRA remote MCP server limits: free, no API key, 1,500 calls/day and 60 per minute.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://felpra.ai/pricing">
 <link rel="icon" href="https://felpra.ai/images/opt/favicon-64.png" type="image/png">
@@ -213,21 +213,20 @@ pre.snippet{margin:0 0 14px;padding:14px 16px;border-radius:4px;background:var(-
     and P&amp;L) are not provided (<code>data_classification=research_information_only</code>).</div>
   <div class="policy">
     <table class="plan">
-      <thead><tr><th></th><th>Free (default)</th><th>Pro</th></tr></thead>
+      <thead><tr><th></th><th>Free</th></tr></thead>
       <tbody>
-        <tr><th scope="row">API key</th><td>Not required</td><td>Required — <a href="https://felpra.ai/keys" data-xlang>get a key</a></td></tr>
-        <tr><th scope="row">Daily calls</th><td>1,500 per IP</td><td>50,000 per key</td></tr>
-        <tr><th scope="row">Burst</th><td>60 / min</td><td>200 / min</td></tr>
-        <tr><th scope="row">Tools &amp; resources</th><td>16 tools: market context, position-map readings, and the prediction ledger with its daily hash chain (active and resolved predictions, ledger integrity).</td><td>Everything in Free, plus the hit-rate tables (prediction accuracy, signal and sector calibration) and correlation / lead-lag maps.</td></tr>
-        <tr><th scope="row">Price</th><td>$0</td><td>Metered billing launches after our public SLA gate is met. Early access: <a href="mailto:contact@felpra.ai">contact@felpra.ai</a></td></tr>
+        <tr><th scope="row">API key</th><td>Not required</td></tr>
+        <tr><th scope="row">Daily calls</th><td>1,500 per IP</td></tr>
+        <tr><th scope="row">Burst</th><td>60 / min</td></tr>
+        <tr><th scope="row">Tools &amp; resources</th><td>16 tools: market context, position-map readings, and the prediction ledger with its daily hash chain (active and resolved predictions, ledger integrity).</td></tr>
+        <tr><th scope="row">Price</th><td>$0</td></tr>
       </tbody>
     </table>
+    <p class="lead">FELPRA is free-only for now. Pro will be announced separately once more learning is done and data reliability is higher.</p>
     <section id="en-why">
       <h2><span class="num">01</span>What stays free</h2>
-      <p>The record itself is never paywalled. Before anyone pays, an AI agent can check each prediction against its
-        recorded outcome (<code>get_resolved_predictions</code>) and recompute the daily hash chain (<code>get_ledger_integrity</code>).
-        Pro adds the <strong>hit-rate tables</strong> computed from that record, plus <strong>more data and volume</strong>:
-        correlation / lead-lag maps and higher call limits.</p>
+      <p>The record itself is never paywalled. An AI agent can check each prediction against its
+        recorded outcome (<code>get_resolved_predictions</code>) and recompute the daily hash chain (<code>get_ledger_integrity</code>).</p>
     </section>
     <section id="en-quota">
       <h2><span class="num">02</span>Quota signals</h2>
@@ -252,21 +251,20 @@ pre.snippet{margin:0 0 14px;padding:14px 16px;border-radius:4px;background:var(-
     (<code>data_classification=research_information_only</code>).</div>
   <div class="policy">
     <table class="plan">
-      <thead><tr><th></th><th>무료(기본)</th><th>Pro</th></tr></thead>
+      <thead><tr><th></th><th>무료</th></tr></thead>
       <tbody>
-        <tr><th scope="row">API 키</th><td>필요 없음</td><td>필요 — <a href="https://felpra.ai/keys" data-xlang>키 받기</a></td></tr>
-        <tr><th scope="row">일일 호출</th><td>IP당 1,500회</td><td>키당 50,000회</td></tr>
-        <tr><th scope="row">순간 한도</th><td>분당 60회</td><td>분당 200회</td></tr>
-        <tr><th scope="row">툴·리소스</th><td>16개 툴: 시장 맥락, 위치지도 판단, 예측 원장과 일일 해시 체인(진행 중·판정된 예측·원장 무결성).</td><td>무료의 전부 + 적중률 표(예측 정확도·시그널과 섹터 보정)와 상관·선후행 지도.</td></tr>
-        <tr><th scope="row">가격</th><td>0원</td><td>공개 SLA 기준을 충족한 뒤 사용량 기반 과금을 시작합니다. 사전 신청: <a href="mailto:contact@felpra.ai">contact@felpra.ai</a></td></tr>
+        <tr><th scope="row">API 키</th><td>필요 없음</td></tr>
+        <tr><th scope="row">일일 호출</th><td>IP당 1,500회</td></tr>
+        <tr><th scope="row">순간 한도</th><td>분당 60회</td></tr>
+        <tr><th scope="row">툴·리소스</th><td>16개 툴: 시장 맥락, 위치지도 판단, 예측 원장과 일일 해시 체인(진행 중·판정된 예측·원장 무결성).</td></tr>
+        <tr><th scope="row">가격</th><td>0원</td></tr>
       </tbody>
     </table>
+    <p class="lead">지금 FELPRA는 무료로만 제공합니다. Pro는 학습을 더 하고 데이터 신뢰도를 높인 뒤 따로 알려 드립니다.</p>
     <section id="ko-why">
       <h2><span class="num">01</span>무엇이 무료인가요?</h2>
-      <p>기록 자체는 유료로 막지 않습니다. AI 에이전트는 비용을 내기 전에 예측마다 기록된 결과를 확인하고
-        (<code>get_resolved_predictions</code>) 일일 해시 체인을 다시 계산할 수 있습니다(<code>get_ledger_integrity</code>).
-        Pro는 그 기록으로 계산한 <strong>적중률 표</strong>와 <strong>추가 데이터·호출량</strong>을 더합니다:
-        상관·선후행 지도와 더 높은 호출 한도.</p>
+      <p>기록 자체는 유료로 막지 않습니다. AI 에이전트는 예측마다 기록된 결과를 확인하고
+        (<code>get_resolved_predictions</code>) 일일 해시 체인을 다시 계산할 수 있습니다(<code>get_ledger_integrity</code>).</p>
     </section>
     <section id="ko-quota">
       <h2><span class="num">02</span>호출 한도 신호</h2>
@@ -294,7 +292,6 @@ pre.snippet{margin:0 0 14px;padding:14px 16px;border-radius:4px;background:var(-
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
         <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>

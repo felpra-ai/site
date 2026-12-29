@@ -198,7 +198,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
   <div class="section-label">Legal</div>
   <h1 class="section-title">Terms of Service</h1>
   <p class="section-desc">FELPRA Trading Intelligence — MCP Server &amp; API</p>
-  <div class="doc-meta">Last updated 2026-12-26 · Effective 2026-12-26</div>
+  <div class="doc-meta">Last updated 2026-12-29 · Effective 2026-12-29</div>
 
   <div class="toc">
     <a href="#en-service">Service</a><a href="#en-advice">Not advice</a><a href="#en-clients">AI clients</a>
@@ -207,6 +207,13 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
     <a href="#en-suspension">Suspension</a><a href="#en-changes">Changes</a><a href="#en-law">Governing law</a>
     <a href="#en-contact">Contact</a>
   </div>
+
+  <div class="note"><strong>Terms update (2026-12-29).</strong> On 2026-12-19 FELPRA removed its measured hit-rate tables from public
+  responses, and since 2026-12-25 paper-trading results, open positions, decision logs, trade history and bulk export are not
+  provided. Section 05 of these Terms was updated on 2026-12-25 to match, and on 2026-12-29 the Pro tier listing was withdrawn to make
+  clear that only the Free tier is offered for now. Pro will be announced separately once more learning is done and data
+  reliability is higher. We are sorry we did not announce these changes in advance. The Free tier stays available with no API key,
+  up to 1,500 calls a day. Questions: <a href="mailto:contact@felpra.ai">contact@felpra.ai</a></div>
 
   <p class="lead">By connecting to <code>api.felpra.ai</code> — directly, or through an AI client acting on your behalf —
   you agree to these Terms. If you operate an AI client or integration that connects to FELPRA, you accept them on behalf
@@ -266,16 +273,15 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="en-access">
       <h2><span class="num">05</span>Access, API keys and rate limits</h2>
-      <dl class="fields">
-        <div class="field"><dt>Free — no key</dt><dd>1,500 requests per day · 60 per minute · core and verification tools</dd></div>
-        <div class="field"><dt>Pro — API key</dt><dd>50,000 requests per day · 200 per minute · adds hit-rate tables and correlation maps</dd></div>
-      </dl>
+      <p>FELPRA currently offers the Free tier only. The Free tier needs no API key, allows 1,500 requests per day and 60 per
+      minute, and includes the core context tools and the prediction ledger verification tools (open and resolved predictions
+      and their daily hash chain). Paper-trading results, open positions, decision logs, trade history and bulk export are not
+      provided. If a paid tier opens, its terms will be published before they take effect.</p>
       <ul>
-        <li>Requests without a key use the Free tier. A request with an <strong>invalid, inactive or expired key is rejected</strong> with HTTP 401 and a <code>WWW-Authenticate</code> header; it is not silently downgraded.</li>
-        <li>The tools available depend on the tier. The Free tier includes the core tools and the tools that check the prediction ledger (active and resolved predictions, ledger integrity). Pro adds the hit-rate tables (prediction accuracy, signal and sector calibration) and correlation / lead-lag maps. Trade history, paper-trading positions, decision logs and bulk export are not provided on any tier. Tool names that were replaced keep working as hidden aliases and name their replacement in <code>_meta.deprecated</code>.</li>
+        <li>A request with an <strong>invalid, inactive or expired key is rejected</strong> with HTTP 401 and a <code>WWW-Authenticate</code> header; it is not silently downgraded.</li>
+        <li>Tool names that were replaced keep working as hidden aliases and name their replacement in <code>_meta.deprecated</code>.</li>
         <li>Exceeding a limit returns HTTP 429 with a <code>Retry-After</code> header. Current limits are reported in <code>X-RateLimit-*</code> response headers.</li>
-        <li>API keys are issued to the requester, must be kept confidential and must not be shared or resold. We may revoke a key that is misused or exposed.</li>
-        <li>The Free tier is free of charge. Terms for paid (Pro) access or metered billing will be published before they take effect; unpaid Pro access may be suspended.</li>
+        <li>The Free tier is free of charge.</li>
         <li>Tiers and limits may change; material changes are announced before they take effect.</li>
       </ul>
     </section>
@@ -323,7 +329,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="en-changes">
       <h2><span class="num">11</span>Changes</h2>
-      <p>These Terms take effect on 2026-12-26. Change on 2026-12-26: noted that the YouTube Terms of Service also apply to the live page (felpra.ai/live) — section 04. Change on 2026-12-25: trade history, paper-trading positions, decision logs and bulk export are no longer provided on any tier, and the hit-rate tables are on the Pro tier — sections 02 and 05. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
+      <p>These Terms take effect on 2026-12-29. Change on 2026-12-29: the Pro tier listing was withdrawn and it is made clear that only the Free tier is offered — section 05. Change on 2026-12-26: noted that the YouTube Terms of Service also apply to the live page (felpra.ai/live) — section 04. Change on 2026-12-25: trade history, paper-trading positions, decision logs and bulk export are no longer provided on any tier, and the hit-rate tables are on the Pro tier — sections 02 and 05. Change on 2026-11-27: the service name is now FELPRA (펠프라); it is served at felpra.ai, api.felpra.ai and blog.felpra.ai, with contact@felpra.ai as the contact address. The previous service name and addresses keep working for a transition period and redirect here or are covered by this same document (no change to your rights or obligations). Change on 2026-11-10 (announced 2026-11-03):
       the tools available now depend on the tier — section 05 (the Free tier keeps the core tools and every track-record verification
       tool, with trade history delayed 24 hours after the close; Pro adds operational data). Change on 2026-10-19: clarified that signal scores are computed from live market prices
       and that only trade, position and P&amp;L figures are paper trading — sections 01–03 (no change to your rights or
@@ -356,7 +362,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
   <div class="section-label">법적 고지</div>
   <h1 class="section-title">이용약관</h1>
   <p class="section-desc">FELPRA 트레이딩 인텔리전스 — MCP 서버 및 API</p>
-  <div class="doc-meta">최종 수정 2026-12-26 · 시행 2026-12-26</div>
+  <div class="doc-meta">최종 수정 2026-12-29 · 시행 2026-12-29</div>
 
   <div class="toc">
     <a href="#ko-service">서비스</a><a href="#ko-advice">투자자문 아님</a><a href="#ko-clients">AI 클라이언트</a>
@@ -365,6 +371,12 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
     <a href="#ko-suspension">이용 제한</a><a href="#ko-changes">변경</a><a href="#ko-law">준거법</a>
     <a href="#ko-contact">연락처</a>
   </div>
+
+  <div class="note"><strong>이용약관 변경 안내 (2026-12-29).</strong> FELPRA는 2026년 12월 19일 측정된 적중률 표를 공개 응답에서 내렸고,
+  2026년 12월 25일부터 모의매매 결과, 열린 포지션, 결정 기록, 체결 이력과 대량 내보내기를 제공하지 않습니다. 이에 맞춰 이용약관
+  제5조를 2026년 12월 25일 고쳤고, 2026년 12월 29일에는 Pro 등급 안내를 내려 지금은 Free 등급만 제공한다는 점을 밝혔습니다. Pro는 학습을
+  더 하고 데이터 신뢰도를 높인 뒤 따로 알려 드리겠습니다. 미리 알려 드리지 못한 점 양해 부탁드립니다. Free 등급은 API 키 없이 하루
+  1,500회까지 그대로 쓰실 수 있습니다. 문의: <a href="mailto:contact@felpra.ai">contact@felpra.ai</a></div>
 
   <p class="lead"><code>api.felpra.ai</code>에 직접 또는 이용자를 대신하는 AI 클라이언트를 통해 연결하면 본 약관에 동의한
   것으로 봅니다. FELPRA에 연결하는 AI 클라이언트나 연동 서비스를 운영하는 경우, 해당 클라이언트를 대표하여 본 약관에
@@ -424,17 +436,15 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="ko-access">
       <h2><span class="num">05</span>접근, API 키 및 호출 제한</h2>
-      <dl class="fields">
-        <div class="field"><dt>Free — 키 없음</dt><dd>하루 1,500회 · 분당 60회 · 핵심·검증 툴</dd></div>
-        <div class="field"><dt>Pro — API 키</dt><dd>하루 50,000회 · 분당 200회 · 적중률 표와 상관 지도 추가</dd></div>
-      </dl>
+      <p>지금 FELPRA는 Free 등급만 제공합니다. Free 등급은 API 키 없이 하루 1,500회, 분당 60회까지 쓸 수 있고, 핵심 맥락 툴과
+      예측 원장 검증 툴(진행 중·해소된 예측과 일일 해시 체인)을 포함합니다. 모의매매 결과, 열린 포지션, 결정 기록, 체결 이력과
+      대량 내보내기는 제공하지 않습니다. 유료 등급을 열 때는 조건을 시행 전에 공개합니다.</p>
       <ul>
-        <li>키 없이 보낸 요청은 Free 등급으로 처리됩니다. <strong>유효하지 않거나 비활성·만료된 키로 보낸 요청은 거부</strong>되며
+        <li><strong>유효하지 않거나 비활성·만료된 키로 보낸 요청은 거부</strong>되며
         HTTP 401과 <code>WWW-Authenticate</code> 헤더가 반환됩니다(무료 등급으로 조용히 낮춰 처리하지 않습니다).</li>
-        <li>쓸 수 있는 툴은 등급에 따라 다릅니다. Free 등급에는 핵심 툴과 예측 원장을 확인하는 툴(진행 중·판정된 예측, 원장 무결성)이 포함됩니다. Pro는 적중률 표(예측 정확도·시그널과 섹터 보정)와 상관·선후행 지도를 더합니다. 체결 이력, 가상매매 포지션, 결정 기록, 일괄 내보내기는 어느 등급에서도 제공하지 않습니다. 이름이 바뀐 툴은 숨김 별칭으로 계속 동작하며 <code>_meta.deprecated</code>에 대체 툴을 알려 줍니다.</li>
+        <li>이름이 바뀐 툴은 숨김 별칭으로 계속 동작하며 <code>_meta.deprecated</code>에 대체 툴을 알려 줍니다.</li>
         <li>제한을 초과하면 HTTP 429와 <code>Retry-After</code> 헤더가 반환됩니다. 현재 한도는 <code>X-RateLimit-*</code> 응답 헤더로 안내됩니다.</li>
-        <li>API 키는 요청자에게 발급되며 비밀로 유지해야 하고, 공유·재판매할 수 없습니다. 오용되거나 노출된 키는 폐기할 수 있습니다.</li>
-        <li>Free 등급은 무료입니다. 유료(Pro) 이용이나 사용량 기반 과금 조건은 시행 전에 공개하며, 미납 시 Pro 이용이 중지될 수 있습니다.</li>
+        <li>Free 등급은 무료입니다.</li>
         <li>등급과 한도는 변경될 수 있으며, 중대한 변경은 시행 전에 알립니다.</li>
       </ul>
     </section>
@@ -480,7 +490,7 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
 
     <section id="ko-changes">
       <h2><span class="num">11</span>약관 변경</h2>
-      <p>본 약관은 2026년 12월 26일부터 시행합니다. 2026-12-26 변경: 방송 화면(felpra.ai/live)에 YouTube 서비스 약관도 적용됨을 적음 — 04조. 2026-12-25 변경: 체결 이력·가상매매 포지션·결정 기록·일괄 내보내기를 어느 등급에서도 제공하지 않고, 적중률 표는 Pro 등급에서 제공함 — 02·05조. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
+      <p>본 약관은 2026년 12월 29일부터 시행합니다. 2026-12-29 변경: Pro 등급 안내를 내리고 Free 등급만 제공함을 밝힘 — 05조. 2026-12-26 변경: 방송 화면(felpra.ai/live)에 YouTube 서비스 약관도 적용됨을 적음 — 04조. 2026-12-25 변경: 체결 이력·가상매매 포지션·결정 기록·일괄 내보내기를 어느 등급에서도 제공하지 않고, 적중률 표는 Pro 등급에서 제공함 — 02·05조. 2026-11-27 변경: 서비스 이름을 FELPRA(펠프라)로 바꾸고 주소를 felpra.ai·api.felpra.ai·blog.felpra.ai 로, 연락처를 contact@felpra.ai 로 옮김. 이전 서비스 이름과 주소는 전환 기간 동안 계속 운영하며 새 주소로 이동하거나 이 문서를 그대로 적용합니다(이용자의 권리·의무는 바뀌지 않음). 2026-11-10 변경(2026-11-03 공지):
       쓸 수 있는 툴이 등급에 따라 달라집니다 — 05조(Free 등급은 핵심 툴과 모든 기록 검증 툴을 유지하며 체결 이력은 청산 후 24시간 뒤부터 보이고,
       Pro는 운영 데이터를 더함). 2026-10-19 변경: 신호 점수는 실시간 시세로 계산하며 매매 내역·포지션·손익만
       가상매매임을 명확히 함 — 01~03조(이용자의 권리·의무 변경 없음). 변경 사항은 상단의 날짜를 갱신하여 알리며,
@@ -518,7 +528,6 @@ code{padding:1px 5px;border-radius:3px;background:var(--panel-bg);font-family:va
         <li><a href="https://felpra.ai/#connect" data-anchor="connect" data-xlang><span data-l="en">Connect via MCP</span><span data-l="ko">MCP로 연결</span></a></li>
         <li><a href="https://felpra.ai/guide/" data-xlang><span data-l="en">Guide</span><span data-l="ko">이용 가이드</span></a></li>
         <li><a href="https://felpra.ai/pricing" data-xlang><span data-l="en">Pricing &amp; limits</span><span data-l="ko">요금·호출 한도</span></a></li>
-        <li><a href="https://felpra.ai/keys" data-xlang><span data-l="en">API keys</span><span data-l="ko">API 키</span></a></li>
         <li><a href="https://felpra.ai/#status" data-anchor="status" data-xlang><span data-l="en">System status</span><span data-l="ko">시스템 상태</span></a></li>
       </ul>
     </div>
